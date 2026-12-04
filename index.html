@@ -1011,6 +1011,7 @@
       var streamTail=document.getElementById("stream-tail");
       var milestones=Array.prototype.slice.call(document.querySelectorAll(".milestone"));
       var stepThresholds=[.2,.5,.7,.9,1];
+      var logBatchSize=4;
       var track=document.querySelector(".scroll-track");
       var logLane=document.querySelector(".log-lane");
       var owl=document.getElementById("ascii-owl");
@@ -1060,7 +1061,9 @@
           endZoneActive=false;
         }
         var ratio=endZoneActive?1:rawRatio;
-        var linesToShow=ratio>0?logArray.length:0;
+        var linesToShow=ratio>=1
+          ? logArray.length
+          : Math.floor(ratio*logArray.length/logBatchSize)*logBatchSize;
         if(linesToShow!==lastRenderedLines){
           canvas.innerHTML=decorateLog(logArray.slice(0,linesToShow));
           lastRenderedLines=linesToShow;
