@@ -379,6 +379,7 @@
       letter-spacing:-.12px;
       white-space:normal;
     }
+    #pallas-canvas .log-batch{display:block}
     #pallas-canvas .log-entry{
       display:block;
       min-height:0;
@@ -1016,7 +1017,7 @@
       var logLane=document.querySelector(".log-lane");
       var owl=document.getElementById("ascii-owl");
       var renderFrame=null;
-      var lastRenderedLines=-1;
+      var lastRenderedBatchCount=-1;
       var lastProgressValue=-1;
       var owlRevealTimer=null;
       var owlRevealed=false;
@@ -1062,13 +1063,28 @@
           endZoneActive=false;
         }
         var ratio=endZoneActive?1:rawRatio;
-        var linesToShow=ratio>=1
-          ? logArray.length
-          : Math.floor(ratio*logArray.length/logBatchSize)*logBatchSize;
-        if(linesToShow!==lastRenderedLines){
-          canvas.innerHTML=decorateLog(logArray.slice(0,linesToShow));
-          lastRenderedLines=linesToShow;
+        var tracePosition=ratio*logArray.length;
+        var lastBatchIndex=Math.ceil(logArray.length/logBatchSize)-1;
+        var activeBatchIndex=Math.min(lastBatchIndex,Math.floor(tracePosition/logBatchSize));
+        var batchCount=ratio===0?0:activeBatchIndex+1;
+        if(batchCount!==lastRenderedBatchCount){
+          var batches=[];
+          for(var batchIndex=0;batchIndex<batchCount;batchIndex++){
+            var batchStart=batchIndex*logBatchSize;
+            var batchEnd=Math.min(batchStart+logBatchSize,logArray.length);
+            batches.push('<span class="log-batch">'+decorateLog(logArray.slice(batchStart,batchEnd))+'</span>');
+          }
+          canvas.innerHTML=batches.join("");
+          lastRenderedBatchCount=batchCount;
         }
+        var activeBatch=canvas.lastElementChild;
+        if(activeBatch){
+          var batchProgress=ratio>=1
+            ? 1
+            : Math.max(0,Math.min(1,(tracePosition-activeBatchIndex*logBatchSize)/logBatchSize));
+          activeBatch.style.clipPath="inset(0 0 "+((1-batchProgress)*100)+"% 0)";
+        }
+        var linesToShow=Math.floor(tracePosition);
         var progressValue=endZoneActive?100:Math.min(99,Math.round(ratio*100));
         var progressChanged=progressValue!==lastProgressValue;
         if(progressChanged){
