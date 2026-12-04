@@ -800,20 +800,20 @@
         <article class="digest-row">
           <h3 class="digest-topic">POSTPARTUM BP RECHECK (DAY 3–10)</h3>
           <span class="digest-arrow" aria-hidden="true">→</span>
-          <p class="digest-result">3 synthetic records past Day +10 without documented follow-up BP (for nurse chart review)</p>
+          <p class="digest-result">1 complete-source synthetic delivery at Day +45 with no valid BP panel in the 72h–240h window; missed rechecks=1</p>
         </article>
         <article class="digest-row">
           <h3 class="digest-topic">HEDIS POSTPARTUM WINDOW (DAY 7–84)</h3>
           <span class="digest-arrow" aria-hidden="true">→</span>
-          <p class="digest-result">5 synthetic records passing Day +45 without scheduled postpartum encounter (for front-desk booking)</p>
+          <p class="digest-result">No allowlist-qualified visit by Day +45: approaching_deadline=true; overdue_gap=false. Appointment scheduling is not evaluated.</p>
         </article>
         <article class="digest-row">
-          <h3 class="digest-topic">CHARTING RECONCILIATION (CDI &gt;= 0.70)</h3>
+          <h3 class="digest-topic">SOURCE COMPLETENESS / VALIDATION</h3>
           <span class="digest-arrow" aria-hidden="true">→</span>
-          <p class="digest-result">2 synthetic records with severe-range intake BP (&gt;= 160/110) lacking reconciled order in preliminary 240m window</p>
+          <p class="digest-result">Without a complete-source attestation, absence-based metrics stay unavailable; invalid BP components reject the input instead of counting as a recheck.</p>
         </article>
       </div>
-      <p class="digest-note">Illustrative synthetic counts and records only; this preview demonstrates report format, not clinical validation.</p>
+      <p class="digest-note">One source-complete synthetic fixture, with metrics matching the tested postpartum digest; this is not a live browser run or clinical validation.</p>
     </section>
 
     <section class="lane filters" aria-label="Retrospective outpatient review rules">
@@ -836,19 +836,19 @@
           <span class="axis node">INPUT // SYNTHETIC</span>
           <div class="workspace-grid">
             <div class="log-lane">
-              <div class="log-heading"><span>SYNTHETIC FIXTURE / RULE TRACE</span><strong id="stream-state">IDLE</strong></div>
+              <div class="log-heading"><span>PREAUTHORED SYNTHETIC FIXTURE / RULE TRACE</span><strong id="stream-state">IDLE</strong></div>
               <div class="log-shell">
                 <pre aria-live="polite"><code id="pallas-canvas"></code></pre>
                 <div class="log-footer"><span>SYNTHETIC TRACE / NO PATIENT DATA</span><span id="stream-tail">SCROLL TO REVIEW</span></div>
               </div>
               <div id="diagnostic-report" style="display:none;border-top:1px dashed #10b981;margin-top:1.5rem;padding-top:1rem;color:#10b981;font-family:monospace;font-size:11px;line-height:1.5;box-sizing:border-box;">
-                <div>[LOCAL_AUDIT_REPORT] SYNTHETIC RULE TRACE COMPLETE</div>
+                <div>[LOCAL_AUDIT_REPORT] SYNTHETIC POSTPARTUM DIGEST COMPLETE</div>
                 <div>──────────────────────────────────────────────────────────────────</div>
-                <div>SOURCE :: SYNTHETIC FIXTURE / NO PATIENT DATA</div>
-                <div>POSTPARTUM_BP_WINDOW :: DAY 3–10 / RETROSPECTIVE</div>
-                <div>HEDIS_FOLLOW_UP_WINDOW :: DAY 7–84</div>
-                <div>DATA_QUALITY :: MISSING OR INVALID VALUES REMAIN UNKNOWN</div>
-                <div>REVIEW_STATE :: [i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)</div>
+                <div>SOURCE :: COMPLETE SYNTHETIC FHIR BUNDLE / NO PATIENT DATA</div>
+                <div>BP_RECHECK :: MISSED = 1 / NO VALID BP IN DAY 3–10 WINDOW</div>
+                <div>HEDIS_DAY_45 :: APPROACHING = TRUE / OVERDUE = FALSE</div>
+                <div>LIMITS :: SCHEDULE STATUS NOT EVALUATED / NO PATIENT ALERT OR EHR WRITE-BACK</div>
+                <div>REVIEW_STATE :: RETROSPECTIVE AGGREGATE / HUMAN REVIEW</div>
               </div>
               <div id="ascii-owl" aria-label="Pallas Engine decorative illustration" aria-hidden="true">
                 <svg style="display:none" viewBox="0 0 520 420" role="img" aria-label="HUD line-art owl holding an olive sprig">
@@ -982,25 +982,25 @@
     "use strict";
     (function(){
       var logArray = [
-        "[DEMO] SYNTHETIC FIXTURE / NO PATIENT DATA",
-        "execution=local  outbound_patient_data=none  ehr_writeback=false",
-        "input=synthetic_fixture  resource_model=FHIR_R4",
-        "schema=validated  required_fields=present",
-        "timestamps=parseable  invalid_records=quarantined",
-        "bounds=validated  invalid_values=quarantined",
-        "missing_values=unknown  guessed_values=none",
-        "delivery_anchor=Day_0  event_dates=relative_offsets",
-        "postpartum_evidence=explicit  encounter_only_eligibility=false",
-        "BP_follow_up_window=Day_3_to_Day_10",
-        "open_window=not_counted_as_missed",
-        "HEDIS_follow_up_window=Day_7_to_Day_84",
-        "HEDIS_eligibility=explicit_codes_only  empty_allowlist=fails_closed",
-        "CDI_review_threshold=0.70  non_diagnostic",
-        "outpatient_gates=240m/480m  preliminary_pending_OBGYN_calibration",
-        "incomplete_source=unknown  no_normal_value_substitution=true",
-        "output=aggregate_retrospective_care_gap_digest",
-        "review=human  diagnosis=none  clinical_alerts=none",
-        "resource_writeback=none  patient_data_egress=none",
+        "[DEMO] SYNTHETIC FHIR BUNDLE / NO PATIENT DATA",
+        "trace_source=preauthored  engine_execution=not_run_in_browser",
+        "source_complete=attested  batch_cutoff=Day_45",
+        "delivery=delivery-001  allowlist_match=explicit",
+        "eligible_delivery_count=1  quarantine_reasons=0",
+        "BP_window=72h_to_240h  Day_3_to_Day_10",
+        "valid_BP_panels_in_window=0",
+        "window_closed=true  cutoff_after_Day_10=true",
+        "missed_72hr_bp_rechecks=1",
+        "HEDIS_window=calendar_Day_7_to_Day_84",
+        "qualifying_follow_up_encounters_by_Day_45=0",
+        "approaching_hedis_deadline=true",
+        "hedis_postpartum_gaps=false  overdue_after_Day_84=false",
+        "scheduling_status=not_evaluated",
+        "output=aggregate_retrospective_digest  eligible_deliveries=1",
+        "source_complete=false  absence_metrics=unknown",
+        "invalid_BP_components=quarantined  metric_unavailable=true",
+        "diagnosis=none  clinical_alerts=none  treatment_advice=none",
+        "ehr_writeback=none  patient_data_egress=none",
         "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
       ];
       var canvas=document.getElementById("pallas-canvas");
