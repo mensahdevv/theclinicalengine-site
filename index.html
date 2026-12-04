@@ -693,29 +693,51 @@
       .digest-row{grid-template-columns:1fr;gap:.45rem}
       .digest-arrow{display:none}
       .filter-grid{grid-template-columns:repeat(2,1fr)}
+      .sticky{
+        height:100vh;
+        height:100svh;
+        min-height:100vh;
+        min-height:100svh;
+        align-items:stretch;
+      }
       .workspace{
-        min-height:1080px !important;
-        padding:2rem 1rem !important;
+        height:100%;
+        min-height:0 !important;
+        padding:4.5rem .75rem .75rem !important;
         grid-template-columns:minmax(0,1fr) !important;
+        grid-template-rows:minmax(0,1fr) auto;
         gap:0 !important;
+        align-items:stretch !important;
       }
-      .workspace{padding-top:5.25rem !important}
-      .workspace-topline{top:1rem;left:1rem;right:1rem;align-items:flex-start;flex-direction:column;gap:.35rem}
+      .workspace-topline{top:.75rem;left:.75rem;right:.75rem;align-items:center;gap:.5rem;padding-bottom:.5rem;font-size:8px}
       .log-lane{
-        min-height:560px;
+        min-height:0;
         padding-right:0;
-        padding-bottom:2rem;
+        padding-bottom:0;
         border-right:0 !important;
-        border-bottom:1px dashed rgba(30,64,175,.25);
       }
-      .control-lane{padding:2rem .75rem 0}
+      .log-heading{gap:.35rem;margin-bottom:.4rem;font-size:9px}
+      .log-shell{display:flex;flex:1 1 0;min-height:0;flex-direction:column}
+      .log-shell pre{height:auto;min-height:0;flex:1 1 0;margin:.4rem .4rem 0}
+      .log-footer{gap:.4rem;margin:.4rem .5rem .25rem;padding-top:.35rem;font-size:8px}
+      #pallas-canvas{font-size:9px;line-height:1.2}
+      #pallas-canvas .log-entry{min-height:0;padding:.08rem .2rem;line-height:1.15}
+      #diagnostic-report{display:none !important}
+      #ascii-owl{top:2.25rem;width:100%;min-height:0;height:calc(100% - 2.25rem);padding-right:0}
+      #ascii-owl .owl-hud{width:min(360px,90%)}
+      .control-lane{padding:.4rem .25rem 0}
+      .control-lane .milestones{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8rem;font-size:8px;line-height:1.15}
+      .milestone{grid-template-columns:1.5em minmax(0,1fr);column-gap:.25rem;min-height:0;padding:.12rem 0}
+      .percent{font-size:2.2rem !important;margin:.2rem 0 !important}
+      .percent-sign{font-size:1rem}
+      .progress-track{margin-top:.3rem}
+      .status{min-height:0;margin:.3rem 0;font-size:8px;line-height:1.2}
+      .control-rule{margin:.35rem 0}
+      .control-kicker{font-size:8px}
       .cta{margin-top:3rem;padding:2.5rem 0}
       .safeharbor-flow{grid-template-columns:1fr}
       .cta-contact{align-items:flex-start;flex-direction:column;gap:1rem}
       footer{padding-bottom:2rem}
-      .status{font-size:11px}
-      #pallas-canvas{font-size:10px}
-      .milestone{grid-template-columns:2.2em minmax(0,1fr) auto}
     }
   </style>
   <link rel="stylesheet" href="assets/site.css">
@@ -1038,7 +1060,7 @@
           endZoneActive=false;
         }
         var ratio=endZoneActive?1:rawRatio;
-        var linesToShow=Math.floor(ratio*logArray.length);
+        var linesToShow=ratio>0?logArray.length:0;
         if(linesToShow!==lastRenderedLines){
           canvas.innerHTML=decorateLog(logArray.slice(0,linesToShow));
           lastRenderedLines=linesToShow;
