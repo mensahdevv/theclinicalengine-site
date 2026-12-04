@@ -375,19 +375,18 @@
       display:block;
       counter-reset:trace-line;
       font-size:12px;
-      line-height:1.4;
+      line-height:1.05;
       letter-spacing:-.12px;
-      white-space:pre;
-      text-shadow:0 0 8px rgba(248,250,252,.12);
+      white-space:normal;
     }
     #pallas-canvas .log-entry{
       display:block;
-      min-height:1.65rem;
-      overflow:hidden;
-      padding:.25rem;
+      min-height:0;
+      overflow:visible;
+      padding:.1rem .25rem;
       border-bottom:1px solid rgba(30,64,175,.22);
-      text-overflow:ellipsis;
-      white-space:nowrap;
+      overflow-wrap:anywhere;
+      white-space:normal;
       counter-increment:trace-line;
     }
     #pallas-canvas .log-entry::before{
@@ -602,7 +601,7 @@
     .percent.completed{color:var(--green) !important}
     .percent-sign{font-size:1.5rem;color:var(--muted);letter-spacing:0}
     .progress-track{height:2px;margin-top:1.25rem;background:var(--blue-line)}
-    .progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#f87171,#10b981);transition:width .12s linear}
+    .progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#f87171,#10b981)}
     .status{min-height:2.5rem;margin:1rem 0;color:var(--red);font-size:11px;line-height:1.5}
     .control-rule{margin:1rem 0 .75rem;border:0;border-top:1px solid var(--blue-line)}
     .milestones{display:grid;gap:0;color:var(--muted);    font-size:12px;
@@ -722,6 +721,7 @@
       .log-footer{gap:.4rem;margin:.4rem .5rem .25rem;padding-top:.35rem;font-size:8px}
       #pallas-canvas{font-size:9px;line-height:1.2}
       #pallas-canvas .log-entry{min-height:0;padding:.08rem .2rem;line-height:1.15}
+      #pallas-canvas .log-break{display:none}
       #diagnostic-report{display:none !important}
       #ascii-owl{top:2.25rem;width:100%;min-height:0;height:calc(100% - 2.25rem);padding-right:0}
       #ascii-owl .owl-hud{width:min(360px,90%)}
@@ -1044,6 +1044,7 @@
             .replace(/&/g,"&amp;")
             .replace(/</g,"&lt;")
             .replace(/>/g,"&gt;")
+            .replace(/  /g,'<br class="log-break">  ')
             .replace(/(0x[0-9A-Fa-f]+)/g,'<span class="address">$1</span>')
             .replace(/(\[(?:DEMO|LOCAL_AUDIT_REPORT)\])/g,'<span class="node">$1</span>')
             .replace(/(\[i\])/g,'<span class="target">$1</span>');
