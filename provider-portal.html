@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pallas Engine security architecture, local evaluation boundaries, sponsor controls, and preliminary regulatory positioning.">
+  <meta name="theme-color" content="#050b12">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Compliance &amp; Security | Pallas Engine</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="site-body">
+  <a class="site-skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-shell site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="Pallas Engine home">
+        <img class="site-brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true">
+        <span>THE <span class="site-brand-accent">PALLAS</span> ENGINE</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Reach us</a>
+        <a href="provider-portal.html" aria-current="page">Compliance &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-shell site-main" id="main-content">
+    <section class="site-hero">
+      <p class="site-eyebrow">04 / ARCHITECTURE &amp; ASSURANCE</p>
+      <h1>Security posture, <span>with boundaries stated.</span></h1>
+      <p>This page summarizes repository engineering evidence and the controls that remain sponsor-owned. It is not a security certification, HIPAA assessment, legal opinion, FDA determination, or production-readiness approval.</p>
+    </section>
+
+    <section class="site-section site-callout" aria-labelledby="egress-heading">
+      <h2 id="egress-heading">Local execution and egress boundary</h2>
+      <p><strong>0-EGRESS applies only to the local synthetic evaluation path:</strong> synthetic inputs are processed locally, with no patient data sent from that demonstration. This does not describe a live Athenahealth connection, which necessarily requires approved network access to the sponsor-authorized FHIR endpoint.</p>
+      <p><strong>This project is not approved for athenahealth Go-Live.</strong> The public website has no provider login, clinician worklist, or cloud-hosted PHI portal. Any future sponsor deployment requires environment-specific architecture, security, privacy, legal, and clinical review before real data is accessed.</p>
+    </section>
+
+    <section class="site-section" aria-labelledby="controls-heading">
+      <h2 class="site-section-heading" id="controls-heading">Repository controls and verification</h2>
+      <div class="site-grid">
+        <article class="site-card">
+          <span class="site-card-value">READ-ONLY FHIR R4</span>
+          <h3>Least-privilege access</h3>
+          <p>Repository transports use read-only data access and do not write clinical resources. Sponsor authorization, permitted resources, identity, and credentials must be approved and configured for each deployment.</p>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">321 PASSING TESTS</span>
+          <h3>Deterministic software checks</h3>
+          <p>The latest root test run reported 321 passed and 3 skipped. Tests verify implementation behavior; they do not establish clinical validity, effectiveness, security certification, or operational readiness.</p>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">FAIL-CLOSED FHIR R4</span>
+          <h3>Input validation</h3>
+          <p>Converter regression tests cover missing or unparseable timestamps and out-of-bounds inputs; invalid values are quarantined instead of guessed.</p>
+        </article>
+      </div>
+      <p class="site-copy" style="margin-top:1rem">Scope-count note: the checked-in SMART authorization example verifies two scopes (Patient and MedicationRequest). The sponsor-approved resource scope is deployment-specific; this site does not assert an unverified seven-scope count.</p>
+    </section>
+
+    <section class="site-section" aria-labelledby="data-heading">
+      <h2 class="site-section-heading" id="data-heading">Data handling and deployment gates</h2>
+      <div class="site-grid">
+        <article class="site-card">
+          <h3>Fail-closed data quality</h3>
+          <p>Missing, malformed, stale, throttled, authentication-failed, or schema-drifted source data must remain unknown or quarantined—not become a guessed normal value. Logs and aggregate reports are designed to avoid raw clinical values and note prose.</p>
+        </article>
+        <article class="site-card">
+          <h3>Sponsor-controlled production safeguards</h3>
+          <p>Hosting isolation, TLS, identity and MFA, secret management, shared session storage, retention, monitoring, incident response, backup/restore, BAA chain, and HIPAA risk analysis require sponsor approval and verification.</p>
+        </article>
+        <article class="site-card">
+          <h3>No unattended clinical action</h3>
+          <p>The intended use is retrospective documentation review with human verification in the EHR. No write-back, diagnosis, triage, emergency response, treatment recommendation, or interruptive clinical alert is represented here.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-section site-callout" aria-labelledby="reg-heading">
+      <p class="site-eyebrow">04 / SECURITY &amp; REGULATORY ATTESTATION</p>
+      <h2 id="reg-heading">Security &amp; Regulatory Attestation</h2>
+      <p>The regulatory positioning is a preliminary engineering assessment intended to support counsel's review under 21st Century Cures Act §3060. It is not a legal determination, FDA clearance, or claim that a particular deployment qualifies as non-device CDS. Sponsor counsel must assess actual intended use, users, data, workflow, and claims.</p>
+      <p>The MIMIC-IV FHIR R4 source audit covered 100 patients, including 1,260 BP observations, 17,552 medication requests, 4,506 conditions, and 1,197 complete BP panels. It is an aggregate source inventory with zero Pallas engine evaluations—not postpartum outcome or outpatient-representativeness validation.</p>
+      <p>Any future clinical-data evaluation remains subject to sponsor security, privacy, legal, and OB/GYN clinical approval. The outpatient 240m/480m escalation and persistence settings are preliminary engineering parameters pending OB/GYN clinical calibration. Clinical co-author adjudication must define how a subsequent normotensive reading resets or resolves an earlier severe-range persistence window in ambulatory practice.</p>
+      <p>See the repository's <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/FDA_CDS_SELF_ASSESSMENT.md">FDA CDS self-assessment</a>, <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/VENDOR_SECURITY_PACKET.md">vendor security packet</a>, and <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/ENGINE_RUN_DIGEST.md">engine run digest</a> for engineering context and sponsor requirements.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-shell">
+      <p class="site-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
+    </div>
+  </footer>
+</body>
+</html>

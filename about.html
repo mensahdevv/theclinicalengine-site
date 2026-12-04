@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About the Pallas Engine's read-only, retrospective outpatient maternal care continuity review prototype and its current limits.">
+  <meta name="theme-color" content="#050b12">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>About | Pallas Engine</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="site-body">
+  <a class="site-skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-shell site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="Pallas Engine home">
+        <img class="site-brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true">
+        <span>THE <span class="site-brand-accent">PALLAS</span> ENGINE</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="contact.html">Reach us</a>
+        <a href="provider-portal.html">Compliance &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-shell site-main" id="main-content">
+    <section class="site-hero">
+      <p class="site-eyebrow">01 / SYSTEM ORIENTATION</p>
+      <h1>Clinical information for <span>continuity of care.</span></h1>
+      <p>The Pallas Engine is a read-only clinical informatics prototype. Current implemented postpartum audit rules organize documented follow-up into a retrospective review; they do not establish whether care occurred or replace a clinician's assessment.</p>
+    </section>
+
+    <section class="site-section" aria-labelledby="scope-heading">
+      <h2 class="site-section-heading" id="scope-heading">Current review scope</h2>
+      <div class="site-grid">
+        <article class="site-card">
+          <span class="site-card-value">72 hours–Day 10</span>
+          <h3>Postpartum blood-pressure rechecks</h3>
+          <p>Counts a valid recheck in the Day 3–10 window. Absence is not counted as missed while the window is open; results require a complete, validated source.</p>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">Days 7–84</span>
+          <h3>HEDIS Timely Postpartum Care</h3>
+          <p>Uses explicit, clinic-approved postpartum eligibility evidence. An encounter alone does not qualify, and an empty code allowlist fails closed.</p>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">CDI ≥ 0.70</span>
+          <h3>Engineering review marker</h3>
+          <p>A repository threshold for documentary-state review—not a diagnosis, clinical alert, validated care standard, or patient-outcome measure.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-section" aria-labelledby="boundaries-heading">
+      <h2 class="site-section-heading" id="boundaries-heading">What it does—and does not—do</h2>
+      <div class="site-grid">
+        <article class="site-card">
+          <h3>Read-only, deterministic processing</h3>
+          <p>Repository logic parses and validates approved records, represents missing or malformed evidence as unknown or quarantined, and produces retrospective states for human review.</p>
+        </article>
+        <article class="site-card">
+          <h3>Asynchronous team review</h3>
+          <p>A concise retrospective digest helps outpatient teams focus on documented follow-up across prenatal and postpartum care.</p>
+        </article>
+        <article class="site-card">
+          <h3>No live clinical workflow</h3>
+          <p>This public site is not a clinician portal. The prototype does not provide diagnosis, triage, emergency response, treatment recommendations, interruptive alerts, or EHR write-back.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-section site-callout" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Evidence is not clinical validation</h2>
+      <p>The repository's 321-test verification suite checks specified software behavior. Synthetic benchmark results describe generated data only.</p>
+      <p>See <a href="provider-portal.html">Compliance &amp; Security</a> for architecture, sponsor gates, and regulatory limitations.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-shell">
+      <p class="site-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
+    </div>
+  </footer>
+</body>
+</html>

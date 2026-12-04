@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pallas Engine | Outpatient Maternal Care Continuity</title>
+  <meta name="description" content="A read-only clinical informatics prototype for retrospective outpatient prenatal and postpartum care-continuity review. Local evaluation, explicit data-quality limits, and no clinical alerts.">
+  <meta name="theme-color" content="#050b12">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <style>
+    :root{
+      --black:#000;
+      --white:#f8fafc;
+      --muted:#64748b;
+      --line:#1e293b;
+      --navy:#091a2e;
+      --grid:#1a365d;
+      --blue-line:#162d4a;
+      --red:#f87171;
+      --amber:#f59e0b;
+      --green:#10b981;
+    }
+    @keyframes coinRingRotate{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+    *{box-sizing:border-box}
+    html{background:var(--black);scroll-behavior:smooth}
+    body{
+      margin:0;
+      position:relative;
+      isolation:isolate;
+      background:
+        radial-gradient(circle at 50% 8%,rgba(15,45,78,.28),transparent 34rem),
+        linear-gradient(180deg,#02070d 0%,var(--black) 28%,#02070d 100%);
+      color:var(--white);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      font-size:14px;
+      line-height:1.45;
+      text-align:left;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.22;
+      background-image:linear-gradient(rgba(56,189,248,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.08) 1px,transparent 1px);
+      background-size:48px 48px;
+      mask-image:linear-gradient(to bottom,black,transparent 72%);
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:10;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.28) 100%),
+        linear-gradient(90deg,rgba(2,7,13,.18),transparent 18%,transparent 82%,rgba(2,7,13,.18));
+      mix-blend-mode:multiply;
+    }
+    a{color:inherit;text-decoration:none}
+    .lane{width:calc(100% - 4rem);max-width:1000px;margin:0 auto}
+    .bar{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:2rem;
+      border-bottom:1px solid rgba(56,189,248,.2);
+      position:relative;
+      animation:cinematicIn .9s ease both;
+    }
+    .bar::after{
+      content:"SYSTEM // OUTPATIENT CARE CONTINUITY";
+      position:absolute;
+      bottom:-1.55rem;
+      left:0;
+      color:rgba(100,116,139,.65);
+      font-size:9px;
+      letter-spacing:.14em;
+    }
+    .brand{font-size:12px;letter-spacing:.16em;font-weight:700}
+    .brand span{color:var(--red)}
+    nav{display:flex;gap:1.5rem;color:var(--muted);font-size:11px}
+    nav a{position:relative;transition:color .2s ease}
+    nav a::before{content:"//";margin-right:.35rem;color:rgba(100,116,139,.45)}
+    nav a:hover{color:var(--white)}
+    .hero{
+      position:relative;
+      padding:8rem 0 4rem;
+      border-left:1px solid rgba(56,189,248,.22);
+      padding-left:2rem;
+      animation:cinematicIn 1s .12s ease both;
+    }
+    .hero::before{
+      content:"01 / SIGNAL ORIENTATION";
+      display:block;
+      margin-bottom:1.25rem;
+      color:var(--green);
+      font-size:10px;
+      letter-spacing:.16em;
+    }
+    h1{
+      max-width:760px;
+      margin:0;
+      color:var(--white);
+      font-size:clamp(2.3rem,5.8vw,5.2rem);
+      font-weight:500;
+      letter-spacing:-.085em;
+      line-height:1.02;
+      text-wrap:balance;
+    }
+    h1 .accent{color:var(--red)}
+    .hero p{max-width:720px;margin:2rem 0 0;padding-left:1rem;border-left:2px solid var(--red);color:#94a3b8;font-size:13px;line-height:1.8}
+    .benchmarks{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      padding:2.25rem 0;
+      background:linear-gradient(90deg,rgba(9,26,46,.7),transparent);
+      box-shadow:0 1px 0 rgba(56,189,248,.04);
+      animation:cinematicIn 1s .22s ease both;
+    }
+    .benchmark{position:relative;min-width:0;padding:0 1.25rem;border-left:1px solid var(--line)}
+    .benchmark:first-child{padding-left:1rem;border-left:0}
+    .benchmark::before{content:"";display:block;width:24px;height:2px;margin-bottom:1rem;background:var(--red)}
+    .benchmark:nth-child(2)::before{background:var(--green)}
+    .benchmark:nth-child(3)::before{background:#38bdf8}
+    .benchmark:nth-child(4)::before{background:var(--amber)}
+    .workflow{padding:1rem 0 2rem}
+    .workflow-label::before{content:"02"}
+    .site-attestation .section-label::before{content:"04"}
+    .workflow-heading{max-width:760px;margin:0 0 1.5rem;color:var(--white);font-size:clamp(1.5rem,3vw,2.25rem);font-weight:400;letter-spacing:-.05em;line-height:1.15}
+    .workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .workflow-card{position:relative;min-width:0;padding:1.35rem;border:1px solid var(--line);background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
+    .workflow-card:not(:last-child)::after{content:"→";position:absolute;z-index:1;top:1.2rem;right:-.8rem;display:grid;width:1.5rem;height:1.5rem;place-items:center;background:#02070d;color:var(--green);font-size:1.1rem}
+    .workflow-step{margin:0 0 .85rem;color:var(--green);font-size:10px;letter-spacing:.13em}
+    .workflow-card h3{margin:0;color:var(--white);font-size:15px;font-weight:500;line-height:1.4}
+    .workflow-card p:last-child{margin:.75rem 0 0;color:#94a3b8;font-size:11px;line-height:1.7}
+    .digest-preview{margin-top:1rem;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(56,189,248,.3);border-left:3px solid var(--green);background:linear-gradient(145deg,rgba(9,26,46,.94),rgba(2,7,13,.97));box-shadow:inset 0 0 28px rgba(14,116,144,.08)}
+    .digest-label{margin:0 0 .75rem;color:var(--green);font-size:10px;letter-spacing:.15em}
+    .digest-heading{margin:0 0 1.25rem;color:var(--white);font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:500;letter-spacing:-.04em}
+    .digest-rows{border-top:1px solid var(--line)}
+    .digest-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.45fr);align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+    .digest-topic{color:#38bdf8;font-size:10px;font-weight:600;letter-spacing:.08em}
+    .digest-arrow{color:var(--green);font-size:1.1rem}
+    .digest-result{margin:0;color:#cbd5e1;font-size:12px;line-height:1.65}
+    .digest-note{margin:1rem 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+    .filters .section-label::before{content:"03"}
+    .metric{display:block;color:var(--white);font-size:clamp(.95rem,1.9vw,2rem);font-weight:700;line-height:1.08;letter-spacing:-.055em;white-space:nowrap;overflow:visible}
+    .label{display:block;margin-top:.75rem;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .filters{padding:4rem 0 5rem}
+    .section-label{display:flex;align-items:center;gap:.75rem;margin:0 0 1.25rem;color:var(--muted);font-size:11px;letter-spacing:.16em}
+    .section-label::before{content:"02";color:var(--red)}
+    .section-label::after{content:"";height:1px;flex:1;background:var(--line)}
+    .filter-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+    .filter{
+      position:relative;
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      padding:1rem;
+      border:1px solid rgba(30,41,59,.9);
+      background:linear-gradient(135deg,rgba(9,26,46,.72),rgba(2,7,13,.45));
+      color:var(--white);
+      font-size:12px;
+      transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+      overflow:hidden;
+    }
+    .filter::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(105deg,transparent 35%,rgba(56,189,248,.1) 50%,transparent 65%);
+      transform:translateX(-120%);
+      transition:transform .7s ease;
+    }
+    .filter:hover::before{transform:translateX(120%)}
+    .filter::after{content:"";position:absolute;right:.75rem;top:.55rem;width:5px;height:5px;border:1px solid rgba(56,189,248,.55);border-radius:50%}
+    .filter:hover{z-index:1;border-color:rgba(56,189,248,.6);background:rgba(14,43,70,.8);color:#fff;transform:translateY(-2px)}
+    .filter.empty{color:transparent;background:transparent}
+    .filter.empty::after{display:none}
+    .scroll-track{height:340vh}
+    .sticky{
+      position:sticky;
+      top:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+    }
+    .workspace{
+      position:relative;
+      left:50%;
+      width:calc(100vw - 8px) !important;
+      max-width:none;
+      margin-left:calc(-50vw + 8px);
+      min-height:740px !important;
+      display:grid !important;
+      grid-template-columns:minmax(0,78%) minmax(0,22%) !important;
+      gap:0 !important;
+      padding:3rem 2rem !important;
+      box-sizing:border-box !important;
+      align-items:start !important;
+      background:#091a2e !important;
+      background-image:
+        linear-gradient(rgba(30,64,175,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,64,175,.08) 1px,transparent 1px);
+      background-size:20px 20px !important;
+      border:1px solid rgba(30,64,175,.35) !important;
+      border-radius:4px !important;
+      box-shadow:0 0 30px rgba(30,64,175,.12),inset 0 0 40px rgba(0,0,0,.6) !important;
+      overflow:hidden;
+    }
+    .workspace::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(115deg,transparent 25%,rgba(56,189,248,.045) 48%,transparent 70%),
+        radial-gradient(ellipse at 30% 45%,rgba(14,116,144,.1),transparent 44%);
+      background-size:180% 100%,100% 100%;
+      background-position:0 0,0 0;
+    }
+    .workspace::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      top:0;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--green),transparent);
+      opacity:.75;
+      animation:toplinePulse 4s ease-in-out infinite;
+    }
+    .crosshair{
+      position:absolute;
+      z-index:2;
+      width:12px;
+      height:12px;
+      color:transparent;
+      border-color:#38bdf8;
+      border-style:solid;
+      border-width:0;
+      line-height:1;
+      pointer-events:none;
+    }
+    #ascii-owl .owl-ring{
+      position:absolute;
+      z-index:2;
+      width:69%;
+      aspect-ratio:1;
+      border:1px dashed rgba(16,185,129,.72);
+      border-left-color:transparent;
+      border-right-color:rgba(56,189,248,.68);
+      border-radius:50%;
+      box-shadow:0 0 12px rgba(16,185,129,.18);
+      animation:coinRingRotate 18s linear infinite;
+      pointer-events:none;
+    }
+    #ascii-owl .owl-ring::before,
+    #ascii-owl .owl-ring::after{
+      content:"";
+      position:absolute;
+      width:7px;
+      height:7px;
+      border:1px solid var(--green);
+      border-radius:50%;
+      top:50%;
+      transform:translateY(-50%);
+    }
+    #ascii-owl .owl-ring::before{left:-4px}
+    #ascii-owl .owl-ring::after{right:-4px}
+    .crosshair.tl{top:-1px;left:-1px;border-width:2px 0 0 2px}
+    .crosshair.tr{top:-1px;right:-1px;border-width:2px 2px 0 0}
+    .crosshair.bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+    .crosshair.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+    .axis{
+      position:absolute;
+      z-index:2;
+      color:rgba(100,116,139,.65);
+      font-size:9px;
+      letter-spacing:.08em;
+      pointer-events:none;
+    }
+    .axis.loc{top:1.5rem;left:3rem}
+    .axis.node{right:3rem;bottom:1.5rem}
+    .axis.frame{left:3rem;bottom:1.5rem}
+    .workspace-topline{
+      position:absolute;
+      top:1.5rem;
+      left:2rem;
+      right:2rem;
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:1.5rem;
+      padding-bottom:1rem;
+      border-bottom:1px solid var(--blue-line);
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.12em;
+    }
+    .workspace-topline strong{color:var(--white);font-weight:400}
+    .workspace-topline .live{color:var(--green)}
+    .workspace-grid{
+      display:contents;
+    }
+    .log-lane{
+      position:relative;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      min-height:650px;
+      padding-right:2rem;
+      border-right:1px dashed rgba(30,64,175,.25) !important;
+    }
+    .log-heading{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:1rem;
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.08em;
+    }
+    .log-heading strong{color:var(--red);font-weight:400}
+    .log-shell{
+      position:relative;
+      min-height:620px;
+      overflow:hidden;
+      border-left:1px solid var(--blue-line);
+      border-top:1px solid var(--blue-line);
+      border-bottom:1px solid var(--blue-line);
+      background:
+        linear-gradient(rgba(56,189,248,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(56,189,248,.018) 1px,transparent 1px),
+        rgba(0,0,0,.24);
+      background-size:100% 21px,21px 100%,auto;
+      box-shadow:inset 0 0 36px rgba(0,0,0,.36);
+    }
+    .log-shell::after{
+      content:"";
+      position:absolute;
+      top:0;
+      bottom:0;
+      left:0;
+      width:3px;
+      background:linear-gradient(var(--red),var(--blue-line) 22%,var(--blue-line) 78%,var(--green));
+      opacity:.9;
+      pointer-events:none;
+    }
+    .log-shell::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(180deg,rgba(248,250,252,.1),transparent 12%,transparent 88%,rgba(248,250,252,.08)),
+        repeating-linear-gradient(180deg,transparent 0,transparent 20px,rgba(56,189,248,.035) 21px);
+    }
+    .log-shell pre{
+      height:540px;
+      margin:1.5rem 1.5rem 0;
+      overflow:hidden;
+      color:var(--white);
+    }
+    #pallas-canvas{
+      display:block;
+      counter-reset:trace-line;
+      font-size:12px;
+      line-height:1.4;
+      letter-spacing:-.12px;
+      white-space:pre;
+      text-shadow:0 0 8px rgba(248,250,252,.12);
+    }
+    #pallas-canvas .log-entry{
+      display:block;
+      min-height:1.65rem;
+      overflow:hidden;
+      padding:.25rem;
+      border-bottom:1px solid rgba(30,64,175,.22);
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      counter-increment:trace-line;
+    }
+    #pallas-canvas .log-entry::before{
+      content:counter(trace-line,decimal-leading-zero) " // ";
+      color:var(--muted);
+      text-shadow:none;
+    }
+    #pallas-canvas .node{color:#38bdf8}
+    #pallas-canvas .address{color:#facc15}
+    #pallas-canvas .target{color:#fb923c}
+    .log-footer{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      margin:1.25rem;
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:.04em;
+      border-top:1px solid rgba(30,64,175,.32);
+      padding-top:.75rem;
+    }
+    .log-footer span:last-child{color:var(--red)}
+    .log-lane .log-heading,
+    .log-lane #pallas-canvas,
+    .log-lane .log-footer,
+    .log-lane #diagnostic-report{
+      opacity:1;
+      transform:translateY(0);
+      transition:opacity .2s ease-out,transform .2s ease-out;
+    }
+    .log-lane.owl-revealed .log-heading,
+    .log-lane.owl-revealed #pallas-canvas,
+    .log-lane.owl-revealed .log-footer,
+    .log-lane.owl-revealed #diagnostic-report{
+      opacity:0;
+      transform:translateY(-8px);
+    }
+    #ascii-owl{
+      display:flex;
+      position:absolute;
+      top:3.25rem;
+      left:0;
+      width:calc(100% - 2rem);
+      min-height:620px;
+      padding-right:2rem;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      color:var(--green);
+      text-align:center;
+      opacity:0;
+      visibility:visible;
+      transform:translateY(12px);
+      transition:opacity .24s ease-out,transform .24s ease-out;
+      pointer-events:none;
+    }
+    .log-lane.owl-revealed #ascii-owl{
+      opacity:1;
+      transform:translateY(0);
+    }
+    #ascii-owl .owl-hud{
+      position:relative;
+      display:grid;
+      place-items:center;
+      margin:0;
+      width:min(520px,88%);
+      aspect-ratio:1.34;
+      border:1px solid rgba(16,185,129,.42);
+      border-radius:2px;
+      background:
+        linear-gradient(rgba(16,185,129,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(16,185,129,.055) 1px,transparent 1px),
+        radial-gradient(circle at 50% 48%,rgba(16,185,129,.14),transparent 56%);
+      background-size:18px 18px,18px 18px,auto;
+      box-shadow:0 0 0 1px rgba(16,185,129,.08),0 0 28px rgba(16,185,129,.12),inset 0 0 32px rgba(16,185,129,.1);
+      overflow:hidden;
+    }
+    #ascii-owl .owl-hud::before{
+      content:"";
+      position:absolute;
+      inset:1rem;
+      border:1px dashed rgba(16,185,129,.5);
+      border-radius:1px;
+      box-shadow:0 0 0 1px rgba(16,185,129,.12);
+    }
+    #ascii-owl .owl-hud::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(16,185,129,.11) 5px,transparent 6px);
+      mix-blend-mode:screen;
+      pointer-events:none;
+    }
+    #ascii-owl .owl-hud img{
+      position:relative;
+      z-index:1;
+      width:80%;
+      height:80%;
+      object-fit:contain;
+      opacity:.92;
+      filter:sepia(1) saturate(2.2) hue-rotate(88deg) brightness(.72) contrast(1.35) drop-shadow(0 0 12px rgba(16,185,129,.55));
+      mix-blend-mode:screen;
+    }
+    #ascii-owl .hud-tick{
+      position:absolute;
+      z-index:2;
+      width:14px;
+      height:14px;
+      border-color:var(--green);
+      opacity:.8;
+    }
+    #ascii-owl .hud-tick.tl{top:8%;left:8%;border-top:1px solid;border-left:1px solid}
+    #ascii-owl .hud-tick.tr{top:8%;right:8%;border-top:1px solid;border-right:1px solid}
+    #ascii-owl .hud-tick.bl{bottom:8%;left:8%;border-bottom:1px solid;border-left:1px solid}
+    #ascii-owl .hud-tick.br{bottom:8%;right:8%;border-bottom:1px solid;border-right:1px solid}
+    #ascii-owl .hud-label{
+      position:absolute;
+      z-index:3;
+      color:rgba(16,185,129,.8);
+      font-size:8px;
+      letter-spacing:.12em;
+    }
+    #ascii-owl .hud-label.top{top:3%;left:50%;transform:translateX(-50%)}
+    #ascii-owl .hud-label.bottom{bottom:3%;left:50%;transform:translateX(-50%)}
+    #ascii-owl .hud-label.side-left,
+    #ascii-owl .hud-label.side-right{
+      top:50%;
+      writing-mode:vertical-rl;
+      transform:translateY(-50%);
+      font-size:7px;
+      opacity:.65;
+    }
+    #ascii-owl .hud-label.side-left{left:2.5%}
+    #ascii-owl .hud-label.side-right{right:2.5%;transform:translateY(-50%) rotate(180deg)}
+    #ascii-owl .release-message{
+      max-width:520px;
+      margin-top:.75rem;
+      padding-top:.75rem;
+      border-top:1px solid rgba(16,185,129,.3);
+      color:rgba(248,250,252,.9);
+      font-size:11px;
+      line-height:1.6;
+      letter-spacing:.04em;
+    }
+    #ascii-owl .release-message strong{
+      display:block;
+      margin-bottom:.35rem;
+      color:var(--green);
+      font-size:10px;
+      font-weight:400;
+      letter-spacing:.14em;
+    }
+    #ascii-owl .release-message span{
+      display:block;
+      margin:0;
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:.02em;
+    }
+    #ascii-owl span{
+      display:block;
+      margin-top:1.5rem;
+      color:rgba(16,185,129,.72);
+      font-size:10px;
+      letter-spacing:.18em;
+    }
+    #diagnostic-report{
+      display:none;
+      border-top:1px dashed var(--green);
+      margin-top:1.5rem;
+      padding-top:1rem;
+      overflow-wrap:anywhere;
+      color:var(--green);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      font-size:11px;
+      line-height:1.5;
+    }
+    @keyframes cinematicIn{
+      from{opacity:0;transform:translateY(14px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes toplinePulse{
+      0%,100%{opacity:.3}
+      50%{opacity:.9}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+    }
+    .control-lane{
+      min-width:0;
+      padding:7rem 2rem 0;
+      border-left:0;
+      display:flex;
+      flex-direction:column;
+    }
+    .control-lane .percent-readout{order:2}
+    .control-lane .progress-track{order:3}
+    .control-lane .status{order:4}
+    .control-lane .control-rule{order:5}
+    .control-lane .control-kicker{order:6}
+    .control-lane .milestones{order:1}
+    .control-kicker{color:var(--muted);font-size:11px;letter-spacing:.12em}
+    .percent{
+      font-size:3.5rem !important;
+      font-weight:800 !important;
+      line-height:.9 !important;
+      color:#ffffff !important;
+      letter-spacing:-.06em !important;
+      display:block !important;
+      margin-bottom:.5rem !important;
+    }
+    .percent.completed{color:var(--green) !important}
+    .percent-sign{font-size:1.5rem;color:var(--muted);letter-spacing:0}
+    .progress-track{height:2px;margin-top:1.25rem;background:var(--blue-line)}
+    .progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#f87171,#10b981);transition:width .12s linear}
+    .status{min-height:2.5rem;margin:1rem 0;color:var(--red);font-size:11px;line-height:1.5}
+    .control-rule{margin:1rem 0 .75rem;border:0;border-top:1px solid var(--blue-line)}
+    .milestones{display:grid;gap:0;color:var(--muted);    font-size:12px;
+    overflow-wrap:anywhere;line-height:1.4}
+    .milestone{
+      display:grid;
+      grid-template-columns:2.2em minmax(0,1fr) auto;
+      align-items:start;
+      column-gap:.35rem;
+      min-height:3.8rem;
+      padding:.65rem 0;
+      border-bottom:1px solid rgba(30,64,175,.25);
+    }
+    .milestone.active{color:var(--white)}
+    .milestone.done{color:var(--green)}
+    .milestone .mark{display:block;width:auto;color:inherit}
+    .milestone .milestone-label{color:inherit;overflow-wrap:anywhere}
+    .cta{
+      position:relative;
+      margin-top:5rem;
+      padding:3rem 0 3.5rem;
+      border-top:1px solid rgba(56,189,248,.25);
+      border-bottom:1px solid var(--line);
+    }
+    .cta::before{
+      content:"05 / COLLABORATE";
+      position:absolute;
+      top:-.65rem;
+      left:0;
+      padding-right:1rem;
+      background:#02070d;
+      color:var(--green);
+      font-size:10px;
+      letter-spacing:.16em;
+    }
+    .cta-kicker{margin:0 0 .75rem;color:var(--green);font-size:10px;letter-spacing:.16em}
+    .cta h2{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:400;letter-spacing:-.06em;line-height:1.05}
+    .cta-copy{max-width:760px;margin:1rem 0 1.5rem;color:#94a3b8;font-size:12px;line-height:1.7}
+    .safeharbor-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
+    .safeharbor-step{min-width:0;padding:1.25rem;background:linear-gradient(145deg,rgba(13,29,43,.97),rgba(7,17,27,.98))}
+    .safeharbor-step-index{display:block;margin-bottom:.75rem;color:var(--green);font-size:10px;letter-spacing:.14em}
+    .safeharbor-step h3{margin:0 0 .65rem;color:var(--white);font-size:14px;font-weight:500;line-height:1.4}
+    .safeharbor-step p{margin:0;color:#a8b7c5;font-size:11px;line-height:1.7}
+    .cta-contact{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem}
+    .cta a{
+      display:inline-flex;
+      align-items:center;
+      gap:1rem;
+      flex:0 0 auto;
+      padding:.9rem 1rem;
+      border:1px solid rgba(245,158,11,.45);
+      color:var(--amber);
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+    }
+    .cta a::before{content:"[ LINK ]";color:rgba(245,158,11,.65);font-size:9px}
+    .cta a:hover{background:rgba(245,158,11,.1);border-color:var(--amber);color:var(--white);transform:translateY(-2px)}
+    .cta-meta{margin:0;color:var(--muted);font-size:9px;line-height:1.8;letter-spacing:.08em}
+    footer{display:block;padding:2rem 0 4rem;border-top:0;color:var(--muted);font-size:10px}
+    footer a{color:rgba(56,189,248,.72);transition:color .2s ease}
+    footer a:hover{color:#38bdf8}
+    .footer-copy{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+    .footer-copy a{white-space:nowrap}
+    .site-attestation{padding:3rem 0 1rem;border-top:1px solid var(--line)}
+    .site-attestation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
+    .site-attestation-card{min-width:0;padding:1.35rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
+    .site-attestation-card h2{margin:0 0 .75rem;color:var(--white);font-size:14px;font-weight:500;letter-spacing:.02em}
+    .site-attestation-card p{margin:.65rem 0 0;color:#a8b7c5;font-size:11px;line-height:1.75}
+    .site-attestation-card strong{color:var(--white)}
+    .site-attestation-card a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
+    .site-attestation-wide{grid-column:1/-1}
+    .site-skip-link{position:absolute;z-index:20;top:.5rem;left:.5rem;padding:.6rem .8rem;transform:translateY(-160%);border:1px solid #38bdf8;background:#02070d;color:#fff}
+    .site-skip-link:focus{transform:translateY(0)}
+    a:focus-visible{outline:2px solid #7dd3fc;outline-offset:4px}
+    @media(max-width:760px){.site-attestation-grid{grid-template-columns:1fr}.site-attestation-wide{grid-column:auto}.site-footer-contacts{justify-content:flex-start;margin-top:1rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    @media(max-width:760px){
+      .lane{width:min(100% - 2rem,1000px)}
+      .bar{gap:1rem;align-items:flex-start;padding:1.25rem 0;flex-direction:column}
+      nav{gap:1rem}
+      .hero{padding:3rem 0 2rem}
+      .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 0}
+      .benchmark:nth-child(3){padding-left:1rem;border-left:0}
+      .workflow-grid{grid-template-columns:1fr;gap:1rem}
+      .workflow-card:not(:last-child)::after{content:"↓";top:auto;right:1.2rem;bottom:-1.25rem}
+      .digest-row{grid-template-columns:1fr;gap:.45rem}
+      .digest-arrow{display:none}
+      .filter-grid{grid-template-columns:repeat(2,1fr)}
+      .workspace{
+        min-height:1080px !important;
+        padding:2rem 1rem !important;
+        grid-template-columns:minmax(0,1fr) !important;
+        gap:0 !important;
+      }
+      .workspace{padding-top:5.25rem !important}
+      .workspace-topline{top:1rem;left:1rem;right:1rem;align-items:flex-start;flex-direction:column;gap:.35rem}
+      .log-lane{
+        min-height:560px;
+        padding-right:0;
+        padding-bottom:2rem;
+        border-right:0 !important;
+        border-bottom:1px dashed rgba(30,64,175,.25);
+      }
+      .control-lane{padding:2rem .75rem 0}
+      .cta{margin-top:3rem;padding:2.5rem 0}
+      .safeharbor-flow{grid-template-columns:1fr}
+      .cta-contact{align-items:flex-start;flex-direction:column;gap:1rem}
+      footer{padding-bottom:2rem}
+      .status{font-size:11px}
+      #pallas-canvas{font-size:10px}
+      .milestone{grid-template-columns:2.2em minmax(0,1fr) auto}
+    }
+  </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="site-skip-link" href="#main-content">Skip to main content</a>
+  <header class="lane bar">
+    <a class="site-brand" href="index.html" aria-label="Pallas Engine home">
+      <img class="site-brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true">
+      <span>THE <span class="site-brand-accent">PALLAS</span> ENGINE</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Reach us</a>
+      <a href="provider-portal.html">Compliance &amp; Security</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="lane hero">
+      <h1>Outpatient maternal care continuity, made <span class="accent">reviewable.</span></h1>
+      <p>Identify missed 72-hour to Day 10 postpartum blood-pressure rechecks, approaching HEDIS Day 7–84 care gaps, and asynchronous charting discrepancies—using a deterministic, read-only clinical informatics engine built for local execution; its synthetic evaluation path avoids cloud PHI exposure and physician alert fatigue.</p>
+    </section>
+
+    <section class="lane benchmarks" aria-label="Platform benchmarks">
+      <div class="benchmark"><span class="metric">0-EGRESS</span><span class="label">Local synthetic evaluation only</span></div>
+      <div class="benchmark"><span class="metric">READ-ONLY FHIR R4</span><span class="label">Least-privilege, sponsor-authorized access</span></div>
+      <div class="benchmark"><span class="metric">321 PASSING</span><span class="label">Deterministic verification tests</span></div>
+      <div class="benchmark"><span class="metric">FHIR R4 ADAPTER</span><span class="label">Fail-closed ingestion checks</span></div>
+    </section>
+
+    <section class="lane workflow" aria-labelledby="workflow-heading">
+      <p class="section-label workflow-label">HOW RETROSPECTIVE REVIEW WORKS</p>
+      <h2 class="workflow-heading" id="workflow-heading">A clear path from source records to focused follow-up review.</h2>
+      <div class="workflow-grid">
+        <article class="workflow-card">
+          <p class="workflow-step">01 // LOCAL READ-ONLY INGESTION</p>
+          <h3>Validate the approved record set</h3>
+          <p>Process approved FHIR R4 data locally. Missing, malformed, or unparseable evidence stays unknown or quarantined.</p>
+        </article>
+        <article class="workflow-card">
+          <p class="workflow-step">02 // DETERMINISTIC TEMPORAL RULES</p>
+          <h3>Apply defined postpartum windows</h3>
+          <p>Evaluate Day 3–10 blood-pressure follow-up and HEDIS Timely Postpartum Care Days 7–84 using explicit eligibility evidence.</p>
+        </article>
+        <article class="workflow-card">
+          <p class="workflow-step">03 // RETROSPECTIVE CARE-GAP DIGEST</p>
+          <h3>Support asynchronous team review</h3>
+          <p>Summarize documented follow-up gaps for outpatient OB/GYN teams to review asynchronously—without interruptive physician alerts or cloud PHI egress in the local evaluation path.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lane digest-preview" aria-labelledby="digest-heading">
+      <p class="digest-label">SYNTHETIC SAMPLE DELIVERABLE // ZERO REAL PATIENT DATA</p>
+      <h2 class="digest-heading" id="digest-heading">Sample Retrospective Care-Gap Digest (Synthetic Preview)</h2>
+      <div class="digest-rows">
+        <article class="digest-row">
+          <h3 class="digest-topic">POSTPARTUM BP RECHECK (DAY 3–10)</h3>
+          <span class="digest-arrow" aria-hidden="true">→</span>
+          <p class="digest-result">3 synthetic records past Day +10 without documented follow-up BP (for nurse chart review)</p>
+        </article>
+        <article class="digest-row">
+          <h3 class="digest-topic">HEDIS POSTPARTUM WINDOW (DAY 7–84)</h3>
+          <span class="digest-arrow" aria-hidden="true">→</span>
+          <p class="digest-result">5 synthetic records passing Day +45 without scheduled postpartum encounter (for front-desk booking)</p>
+        </article>
+        <article class="digest-row">
+          <h3 class="digest-topic">CHARTING RECONCILIATION (CDI &gt;= 0.70)</h3>
+          <span class="digest-arrow" aria-hidden="true">→</span>
+          <p class="digest-result">2 synthetic records with severe-range intake BP (&gt;= 160/110) lacking reconciled order in preliminary 240m window</p>
+        </article>
+      </div>
+      <p class="digest-note">Illustrative synthetic counts and records only; this preview demonstrates report format, not clinical validation.</p>
+    </section>
+
+    <section class="lane filters" aria-label="Retrospective outpatient review rules">
+      <p class="section-label">OUTPATIENT CONTINUITY / RETROSPECTIVE REVIEW</p>
+      <div class="filter-grid">
+        <div class="filter">Postpartum BP follow-up: 72 hours–Day 10</div>
+        <div class="filter">HEDIS Timely Postpartum Care: Days 7–84</div>
+        <div class="filter">CDI normalized review marker: ≥ 0.70</div>
+        <div class="filter">Missing or malformed evidence: unknown / quarantine</div>
+      </div>
+    </section>
+
+    <section class="scroll-track" aria-label="Synthetic retrospective audit trace">
+      <div class="sticky">
+        <div class="lane workspace">
+          <div class="workspace-topline"><span><strong>LOCAL SYNTHETIC AUDIT / NO LIVE EHR DATA</strong></span><span class="live">● RETROSPECTIVE / NO CLINICAL ALERTS</span></div>
+          <span class="crosshair tl">+</span><span class="crosshair tr">+</span><span class="crosshair bl">+</span><span class="crosshair br">+</span>
+          <span class="axis loc">RULE_SET // POSTPARTUM</span>
+          <span class="axis frame">RENDER_MODE // DEMO</span>
+          <span class="axis node">INPUT // SYNTHETIC</span>
+          <div class="workspace-grid">
+            <div class="log-lane">
+              <div class="log-heading"><span>SYNTHETIC FIXTURE / RULE TRACE</span><strong id="stream-state">IDLE</strong></div>
+              <div class="log-shell">
+                <pre aria-live="polite"><code id="pallas-canvas"></code></pre>
+                <div class="log-footer"><span>SYNTHETIC TRACE / NO PATIENT DATA</span><span id="stream-tail">SCROLL TO REVIEW</span></div>
+              </div>
+              <div id="diagnostic-report" style="display:none;border-top:1px dashed #10b981;margin-top:1.5rem;padding-top:1rem;color:#10b981;font-family:monospace;font-size:11px;line-height:1.5;box-sizing:border-box;">
+                <div>[LOCAL_AUDIT_REPORT] SYNTHETIC RULE TRACE COMPLETE</div>
+                <div>──────────────────────────────────────────────────────────────────</div>
+                <div>SOURCE :: SYNTHETIC FIXTURE / NO PATIENT DATA</div>
+                <div>POSTPARTUM_BP_WINDOW :: DAY 3–10 / RETROSPECTIVE</div>
+                <div>HEDIS_FOLLOW_UP_WINDOW :: DAY 7–84</div>
+                <div>DATA_QUALITY :: MISSING OR INVALID VALUES REMAIN UNKNOWN</div>
+                <div>REVIEW_STATE :: [i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)</div>
+              </div>
+              <div id="ascii-owl" aria-label="Pallas Engine decorative illustration" aria-hidden="true">
+                <svg style="display:none" viewBox="0 0 520 420" role="img" aria-label="HUD line-art owl holding an olive sprig">
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="238" cy="210" r="178" stroke-width="1" opacity=".28"/>
+                    <circle cx="238" cy="210" r="158" stroke-width="1" opacity=".55"/>
+                    <circle cx="238" cy="210" r="139" stroke-width="2" opacity=".85"/>
+                    <path d="M238 29v28M238 363v28M57 210h28M391 210h28" stroke-width="2"/>
+                    <path d="M238 42v10M238 378v10M70 210h10M396 210h10M110 82l12 12M352 326l12 12M110 338l12-12M352 94l12-12" stroke-width="2"/>
+                    <path d="M76 155a178 178 0 0 1 55-82M345 73a178 178 0 0 1 55 82M400 265a178 178 0 0 1-55 82M131 347a178 178 0 0 1-55-82" stroke-width="5" opacity=".9"/>
+                    <path d="M106 196h30M340 196h30M223 75v28M223 317v28" stroke-width="1" opacity=".65"/>
+                    <path d="M145 279c11-52 25-96 58-119 24-17 57-17 79 2 25 21 35 58 30 92-6 42-37 69-82 72-38 3-68-14-85-47z" stroke-width="3"/>
+                    <path d="M185 167c-17-17-16-44 1-61 18-18 50-19 69-3 18 15 22 42 9 62" stroke-width="3"/>
+                    <circle cx="187" cy="143" r="30" stroke-width="3"/>
+                    <circle cx="250" cy="143" r="30" stroke-width="3"/>
+                    <circle cx="187" cy="143" r="11" stroke-width="2"/>
+                    <circle cx="250" cy="143" r="11" stroke-width="2"/>
+                    <path d="M213 150l18 16-19 18-18-17z" stroke-width="3"/>
+                    <path d="M159 218c24 3 43 14 57 32M151 238c25 3 45 15 59 34M145 259c23 3 41 13 55 29" stroke-width="2"/>
+                    <path d="M275 204c20 18 29 42 27 70M292 218c16 18 22 37 19 58" stroke-width="2"/>
+                    <path d="M183 291c4 26 3 44-8 67M233 294c2 26 1 46-9 68" stroke-width="3"/>
+                    <path d="M175 358c-16 1-28 8-39 19 18-5 31-4 45 2M224 360c-12 3-23 10-32 20 18-5 31-3 43 4" stroke-width="3"/>
+                    <path d="M278 164c28 2 52 13 69 31 13 13 22 27 37 33" stroke-width="2"/>
+                    <path d="M375 228c16-13 29-15 44-8M378 233c13 1 23 7 33 17M387 224c5-15 14-25 29-31" stroke-width="2"/>
+                    <path d="M405 210c-10 6-18 14-22 25M419 193c-8 5-14 12-18 21" stroke-width="2"/>
+                    <path d="M428 71h59M428 80h37M428 89h48M428 333h59M428 342h37M428 351h48" stroke-width="1"/>
+                    <path d="M32 113h55M32 122h36M32 131h45M32 295h55M32 304h36M32 313h45" stroke-width="1"/>
+                  </g>
+                  <g fill="currentColor" opacity=".82">
+                    <circle cx="151" cy="190" r="3"/><circle cx="164" cy="200" r="3"/><circle cx="177" cy="210" r="3"/>
+                    <circle cx="190" cy="220" r="3"/><circle cx="203" cy="230" r="3"/><circle cx="216" cy="240" r="3"/>
+                    <path d="M303 278l10 12-10 12-10-12zM319 295l10 12-10 12-10-12z"/>
+                  </g>
+                  <g fill="currentColor" font-family="ui-monospace,monospace" font-size="9" letter-spacing="2">
+                    <text x="31" y="42">PAL-LAS // HUD-04</text>
+                    <text x="364" y="408">OPTIC LOCK</text>
+                    <text x="31" y="408">OWL_SIG // 0xA19F</text>
+                  </g>
+                </svg>
+                <div class="owl-hud" aria-hidden="true">
+                  <span class="hud-tick tl"></span><span class="hud-tick tr"></span>
+                  <span class="hud-tick bl"></span><span class="hud-tick br"></span>
+                  <span class="owl-ring"></span>
+                  <span class="hud-label top">PAL-LAS // OPTIC HUD</span>
+                  <img src="assets/owl-medallion.png" alt=""/>
+                  <span class="hud-label bottom">OWL_SIG // 0xA19F</span>
+                  <span class="hud-label side-left">ILLUSTRATION / DECORATIVE</span>
+                  <span class="hud-label side-right">LOCAL DEMO / NO ALERTS</span>
+                </div>
+                <div class="release-message">
+                  <strong>SYNTHETIC RULE TRACE // COMPLETE</strong>
+                </div>
+              </div>
+            </div>
+            <aside class="control-lane">
+              <div class="percent-readout"><span id="percent" class="percent">0</span><span class="percent-sign">%</span></div>
+              <div class="progress-track"><span id="progress-meter"></span></div>
+              <div id="status" class="status">SCROLL TO REVIEW THE SYNTHETIC TRACE</div>
+              <hr class="control-rule">
+              <div class="control-kicker">SYNTHETIC RULE TRACE STEPS</div>
+              <div id="milestones" class="milestones">
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Synthetic input and schema checks</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Timestamp and source-completeness checks</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Postpartum BP and HEDIS day-window rules</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Explicit eligibility and unknown-state handling</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Aggregate retrospective review output</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lane site-attestation" id="security-attestation" aria-labelledby="attestation-title">
+      <p class="section-label">SECURITY &amp; REGULATORY ATTESTATION</p>
+      <div class="site-attestation-grid">
+        <article class="site-attestation-card">
+          <h2 id="attestation-title">Local evaluation, bounded claims.</h2>
+          <p><strong>0-EGRESS applies to the local synthetic evaluation path only.</strong> That demonstration processes synthetic inputs locally and sends no patient data. It is not a claim that an approved live Athenahealth connection has no network traffic.</p>
+          <p>The public site has no clinician login or cloud-hosted PHI portal. Any future real-data workflow requires sponsor-approved hosting, authorization, security/privacy review, and clinical sign-off.</p>
+        </article>
+        <article class="site-attestation-card">
+          <h2>Read-only FHIR R4 architecture</h2>
+          <p>The repository documents least-privilege read access; the sponsor must authorize the actual resource scope. The checked-in SMART example demonstrates two scopes (Patient and MedicationRequest), so this site does not claim a verified seven-scope count.</p>
+          <p>Evaluation is retrospective documentation support only. No diagnosis, triage, interruptive alert, treatment recommendation, or EHR write-back is claimed.</p>
+        </article>
+        <article class="site-attestation-card site-attestation-wide">
+          <h2>Engineering evidence and limits</h2>
+          <p>The 321-test suite verifies repository behavior, not clinical validity. The MIMIC-IV FHIR R4 source audit covered 100 patients, including 1,260 BP observations, 17,552 medication requests, 4,506 conditions, and 1,197 complete BP panels. It is an aggregate source inventory with zero Pallas engine evaluations—not postpartum outcome or outpatient-representativeness validation.</p>
+          <p>The CDI ≥ 0.70 value is an engineering review threshold. The 240m/480m outpatient escalation and persistence values are preliminary engineering parameters pending OB/GYN clinical calibration. Clinical co-author adjudication will define how a subsequent normotensive reading resets or resolves an earlier severe-range persistence window in ambulatory practice.</p>
+          <p>Any 21st Century Cures Act §3060 non-device framing is preliminary engineering context, not a legal determination, FDA clearance, or production approval. See the <a href="provider-portal.html">Compliance &amp; Security brief</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lane cta" aria-label="Safe Harbor and research collaboration">
+      <div class="cta-intro">
+        <p class="cta-kicker">COMPLIMENTARY // $0 SAFE HARBOR AUDIT</p>
+        <h2>Start with a focused, low-friction retrospective review.</h2>
+        <p class="cta-copy">Outpatient practices can review the workflow without EHR integration. Any export must be properly de-identified and approved by the clinic before secure transfer.</p>
+      </div>
+      <div class="safeharbor-flow" aria-label="Three-step Safe Harbor audit flow">
+        <article class="safeharbor-step">
+          <span class="safeharbor-step-index">01 // EXPORT</span>
+          <h3>5-Minute Safe Harbor CSV Export</h3>
+          <p>Strip all 18 HIPAA identifier categories and use relative day offsets only. For a properly de-identified, clinic-approved export, a BAA or EHR integration is generally not required; clinic privacy staff or counsel must verify before release.</p>
+        </article>
+        <article class="safeharbor-step">
+          <span class="safeharbor-step-index">02 // REVIEW</span>
+          <h3>48-Hour Clinic Care-Gap Summary PDF</h3>
+          <p>Within 48 hours of receiving a complete, validated export, return the retrospective PDF directly to the clinic through its approved secure channel—not email.</p>
+        </article>
+        <article class="safeharbor-step">
+          <span class="safeharbor-step-index">03 // COLLABORATE</span>
+          <h3>Optional IEEE/AMIA Co-Authorship</h3>
+          <p>Clinical co-authors may help adjudicate outpatient thresholds and explore research collaboration. Authorship is optional and subject to mutual agreement and contribution.</p>
+        </article>
+      </div>
+      <div class="cta-contact">
+        <p class="cta-meta">COLLABORATION :: SAFE HARBOR AUDIT &amp; RESEARCH<br>ROUTE :: OUTPATIENT PRACTICE / CLINICAL CO-AUTHOR</p>
+        <a href="mailto:mensah@theclinicalengine.com">Contact us →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lane">
+    <p class="footer-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
+  </footer>
+
+  <script>
+    "use strict";
+    (function(){
+      var logArray = [
+        "[DEMO] SYNTHETIC FIXTURE / NO PATIENT DATA",
+        "execution=local  outbound_patient_data=none  ehr_writeback=false",
+        "input=synthetic_fixture  resource_model=FHIR_R4",
+        "schema=validated  required_fields=present",
+        "timestamps=parseable  invalid_records=quarantined",
+        "bounds=validated  invalid_values=quarantined",
+        "missing_values=unknown  guessed_values=none",
+        "delivery_anchor=Day_0  event_dates=relative_offsets",
+        "postpartum_evidence=explicit  encounter_only_eligibility=false",
+        "BP_follow_up_window=Day_3_to_Day_10",
+        "open_window=not_counted_as_missed",
+        "HEDIS_follow_up_window=Day_7_to_Day_84",
+        "HEDIS_eligibility=explicit_codes_only  empty_allowlist=fails_closed",
+        "CDI_review_threshold=0.70  non_diagnostic",
+        "outpatient_gates=240m/480m  preliminary_pending_OBGYN_calibration",
+        "incomplete_source=unknown  no_normal_value_substitution=true",
+        "output=aggregate_retrospective_care_gap_digest",
+        "review=human  diagnosis=none  clinical_alerts=none",
+        "resource_writeback=none  patient_data_egress=none",
+        "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
+      ];
+      var canvas=document.getElementById("pallas-canvas");
+      var report=document.getElementById("diagnostic-report");
+      var percent=document.getElementById("percent");
+      var progressMeter=document.getElementById("progress-meter");
+      var status=document.getElementById("status");
+      var streamState=document.getElementById("stream-state");
+      var streamTail=document.getElementById("stream-tail");
+      var milestones=Array.prototype.slice.call(document.querySelectorAll(".milestone"));
+      var stepThresholds=[.2,.5,.7,.9,1];
+      var track=document.querySelector(".scroll-track");
+      var logLane=document.querySelector(".log-lane");
+      var owl=document.getElementById("ascii-owl");
+      var renderFrame=null;
+      var lastRenderedLines=-1;
+      var lastProgressValue=-1;
+      var owlRevealTimer=null;
+      var owlRevealed=false;
+      var completionLocked=false;
+      var endZoneActive=false;
+      var trackTop=0;
+      var trackTravel=0;
+
+      function measureTrack(){
+        var rect=track.getBoundingClientRect();
+        trackTop=rect.top+window.scrollY;
+        // Reserve a sticky runway after completion so the panel does not snap away.
+        trackTravel=Math.max(0,track.offsetHeight-window.innerHeight*1.4);
+      }
+
+      function getCurrentRatio(){
+        return trackTravel>0
+          ? Math.max(0,Math.min(1,(window.scrollY-trackTop)/trackTravel))
+          : 0;
+      }
+
+      function decorateLog(lines){
+        return lines.map(function(line){
+          var entry=line
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/(0x[0-9A-Fa-f]+)/g,'<span class="address">$1</span>')
+            .replace(/(\[(?:DEMO|LOCAL_AUDIT_REPORT)\])/g,'<span class="node">$1</span>')
+            .replace(/(\[i\])/g,'<span class="target">$1</span>');
+          return '<span class="log-entry">'+entry+'</span>';
+        }).join("");
+      }
+
+      function renderNow(){
+        if(completionLocked){return;}
+        var rawRatio=getCurrentRatio();
+        // Keep completion stable across tiny reversals at the end of the track.
+        if(rawRatio>=.999){
+          endZoneActive=true;
+        }else if(rawRatio<.99){
+          endZoneActive=false;
+        }
+        var ratio=endZoneActive?1:rawRatio;
+        var linesToShow=Math.floor(ratio*logArray.length);
+        if(linesToShow!==lastRenderedLines){
+          canvas.innerHTML=decorateLog(logArray.slice(0,linesToShow));
+          lastRenderedLines=linesToShow;
+        }
+        var progressValue=endZoneActive?100:Math.min(99,Math.round(ratio*100));
+        var progressChanged=progressValue!==lastProgressValue;
+        if(progressChanged){
+          percent.textContent=String(progressValue);
+          progressMeter.style.width=progressValue+"%";
+          lastProgressValue=progressValue;
+          milestones.forEach(function(item,index){
+            var threshold=stepThresholds[index];
+            var mark=item.querySelector(".mark");
+            var start=index===0?0:stepThresholds[index-1];
+            item.classList.toggle("active",ratio>start&&ratio<threshold);
+            item.classList.toggle("done",ratio>=threshold);
+            mark.textContent=ratio>=threshold?"[x]":ratio>start?"[>]":"[ ]";
+          });
+        }
+        if(ratio>=1 && owlRevealTimer===null && !owlRevealed){
+          owlRevealTimer=window.setTimeout(function(){
+            owlRevealTimer=null;
+            if(getCurrentRatio()<.999){return;}
+            owlRevealed=true;
+            logLane.classList.add("owl-revealed");
+            owl.setAttribute("aria-hidden","false");
+            completionLocked=true;
+            window.removeEventListener("scroll",scheduleRender);
+            window.removeEventListener("resize",handleResize);
+            if(renderFrame!==null){
+              window.cancelAnimationFrame(renderFrame);
+              renderFrame=null;
+            }
+          },250);
+        }else if(ratio<1){
+          if(owlRevealTimer!==null){
+            window.clearTimeout(owlRevealTimer);
+            owlRevealTimer=null;
+          }
+          if(owlRevealed){
+            owlRevealed=false;
+            logLane.classList.remove("owl-revealed");
+          }
+          owl.setAttribute("aria-hidden","true");
+        }
+        var state=linesToShow===0?"IDLE":ratio>=1?"COMPLETE":"VIEWING";
+        var tail=linesToShow===0?"SCROLL TO REVIEW":ratio>=1?"DEMO TRACE COMPLETE":"SYNTHETIC TRACE";
+        var statusText=ratio>=1
+          ? "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
+          : ratio===0?"SCROLL TO REVIEW THE SYNTHETIC TRACE":"VIEWING SYNTHETIC RETROSPECTIVE TRACE";
+        if(streamState.textContent!==state){streamState.textContent=state;}
+        if(streamTail.textContent!==tail){streamTail.textContent=tail;}
+        if(status.textContent!==statusText){status.textContent=statusText;}
+        if(percent.classList.contains("completed")!==(ratio>=1)){
+          percent.classList.toggle("completed",ratio>=1);
+        }
+        if(canvas.classList.contains("complete")!==(ratio>=1)){
+          canvas.classList.toggle("complete",ratio>=1);
+        }
+        var reportDisplay=ratio>=1?"block":"none";
+        if(report.style.display!==reportDisplay){report.style.display=reportDisplay;}
+      }
+      function scheduleRender(){
+        if(renderFrame!==null || completionLocked){return;}
+        renderFrame=window.requestAnimationFrame(function(){
+          renderFrame=null;
+          renderNow();
+        });
+      }
+      function handleResize(){
+        measureTrack();
+        scheduleRender();
+      }
+      window.addEventListener("scroll",scheduleRender,{passive:true});
+      window.addEventListener("resize",handleResize);
+      measureTrack();
+      renderNow();
+    }());
+  </script>
+</body>
+</html>
