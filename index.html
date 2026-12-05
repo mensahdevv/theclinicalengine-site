@@ -701,6 +701,9 @@
         align-items:stretch;
       }
       .workspace{
+        left:0 !important;
+        width:100% !important;
+        margin-left:0 !important;
         height:100%;
         min-height:0 !important;
         padding:4.5rem .75rem .75rem !important;
@@ -1114,7 +1117,7 @@
               window.cancelAnimationFrame(renderFrame);
               renderFrame=null;
             }
-          },250);
+          },350);
         }else if(ratio<1){
           if(owlRevealTimer!==null){
             window.clearTimeout(owlRevealTimer);
