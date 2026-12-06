@@ -1150,11 +1150,13 @@
         var scrollingUp=currentScrollY<lastScrollY;
         lastScrollY=currentScrollY;
         if(completionLocked){
-          if(!scrollingUp){return;}
+          var stickyEnd=trackTop+track.offsetHeight-window.innerHeight;
+          if(!scrollingUp || !owlRevealed || currentScrollY<trackTop || currentScrollY>stickyEnd){return;}
           completionLocked=false;
-        }else if(owlRevealed && !scrollingUp && getCurrentRatio()>=.999){
-          completionLocked=true;
-          return;
+          var previousScrollBehavior=document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior="auto";
+          window.scrollTo(0,Math.max(0,trackTop-1));
+          document.documentElement.style.scrollBehavior=previousScrollBehavior;
         }
         if(renderFrame!==null){return;}
         renderFrame=window.requestAnimationFrame(function(){
