@@ -186,7 +186,7 @@
     .filter:hover{z-index:1;border-color:rgba(56,189,248,.6);background:rgba(14,43,70,.8);color:#fff;transform:translateY(-2px)}
     .filter.empty{color:transparent;background:transparent}
     .filter.empty::after{display:none}
-    .scroll-track{height:340vh}
+    .scroll-track{height:300vh}
     .sticky{
       position:sticky;
       top:0;
@@ -1028,8 +1028,6 @@
       var endZoneActive=false;
       var trackTop=0;
       var trackTravel=0;
-      var lastScrollY=window.scrollY;
-      var completedSceneExitStarted=false;
 
       function measureTrack(){
         var rect=track.getBoundingClientRect();
@@ -1113,6 +1111,8 @@
             logLane.classList.add("owl-revealed");
             owl.setAttribute("aria-hidden","false");
             completionLocked=true;
+            window.removeEventListener("scroll",scheduleRender);
+            window.removeEventListener("resize",handleResize);
             if(renderFrame!==null){
               window.cancelAnimationFrame(renderFrame);
               renderFrame=null;
@@ -1147,18 +1147,7 @@
         if(report.style.display!==reportDisplay){report.style.display=reportDisplay;}
       }
       function scheduleRender(){
-        var currentScrollY=window.scrollY;
-        var scrollingUp=currentScrollY<lastScrollY;
-        lastScrollY=currentScrollY;
-        if(completionLocked){
-          var stickyEnd=trackTop+track.offsetHeight-window.innerHeight;
-          if(completedSceneExitStarted || !scrollingUp || !owlRevealed || currentScrollY<trackTop || currentScrollY>stickyEnd){return;}
-          completedSceneExitStarted=true;
-          var exitBehavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
-          window.scrollTo({top:Math.max(0,trackTop-1),behavior:exitBehavior});
-          return;
-        }
-        if(renderFrame!==null){return;}
+        if(renderFrame!==null || completionLocked){return;}
         renderFrame=window.requestAnimationFrame(function(){
           renderFrame=null;
           renderNow();
