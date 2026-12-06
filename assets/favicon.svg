@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6" fill="#060b14" stroke="#3b5d8a" stroke-width="1.5"/>
   <path d="M4.5 8V4.5H8M24 27.5h3.5V24" fill="none" stroke="#5fa8ff" stroke-width="1" stroke-linecap="square"/>
-  <text x="16" y="16" fill="#7ab8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">P</text>
+  <text x="16" y="16" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">P</text>
 </svg>
