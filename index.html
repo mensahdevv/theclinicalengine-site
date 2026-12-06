@@ -186,7 +186,7 @@
     .filter:hover{z-index:1;border-color:rgba(56,189,248,.6);background:rgba(14,43,70,.8);color:#fff;transform:translateY(-2px)}
     .filter.empty{color:transparent;background:transparent}
     .filter.empty::after{display:none}
-    .scroll-track{padding-bottom:120vh}
+    .scroll-track{height:300vh}
     .sticky{
       position:sticky;
       top:0;
@@ -1017,7 +1017,6 @@
       var stepThresholds=[.2,.5,.7,.9,1];
       var logBatchSize=4;
       var track=document.querySelector(".scroll-track");
-      var sticky=track.querySelector(".sticky");
       var logLane=document.querySelector(".log-lane");
       var owl=document.getElementById("ascii-owl");
       var renderFrame=null;
@@ -1033,8 +1032,8 @@
       function measureTrack(){
         var rect=track.getBoundingClientRect();
         trackTop=rect.top+window.scrollY;
-        // Complete halfway through the sticky interval so both exits take equal scroll.
-        trackTravel=Math.max(0,(track.offsetHeight-sticky.offsetHeight)/2);
+        // Reserve a sticky runway after completion so the panel does not snap away.
+        trackTravel=Math.max(0,track.offsetHeight-window.innerHeight*1.4);
       }
 
       function getCurrentRatio(){
