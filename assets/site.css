@@ -522,6 +522,10 @@ body.site-body::after {
     line-height: 0.96;
   }
 
+  .security-title-with {
+    display: block;
+  }
+
   .site-footer-inner {
     grid-template-columns: 1fr;
     gap: 1.25rem;
