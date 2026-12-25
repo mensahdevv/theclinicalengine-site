@@ -398,7 +398,7 @@
     <section class="lane hero">
       <h1>Your practice may be missing <span class="hero-title-followup">postpartum follow-ups. <span class="accent">This finds them.</span></span></h1>
       <p>Pallas Engine reviews your past records, catches missed 72-hour and Day 10 blood pressure rechecks, and flags Day 7–84 HEDIS care gaps — then delivers a summary PDF within 48 hours.</p>
-      <p class="hero-sub">Built on a tri-modal review engine that cross-checks three independent data streams, so a gap is only flagged when the documentation truly supports it. Read-only. No alerts. No EHR write-back. Patient data never leaves your clinic.</p>
+      <p class="hero-sub">"Documentation review" means this: your clinic sends us a de-identified CSV export of past records. We check those records against two postpartum care-gap windows. We do not connect to your EHR, monitor patients, or access live data. Read-only. No alerts. No EHR write-back. Patient data never leaves your clinic.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
@@ -415,7 +415,7 @@
     <section class="lane section" aria-labelledby="fusion-heading">
       <p class="section-kicker">02 // THE ENGINE</p>
       <h2 class="section-heading" id="fusion-heading">Three data streams. One review. No guessing.</h2>
-      <p class="section-intro">Pallas Engine is built on tri-modal divergence detection: it cross-checks clinical documentation against vitals and timeline before calling anything a gap. A finding only surfaces when the streams agree the documentation supports it — and every finding keeps its reasoning visible.</p>
+      <p class="section-intro">Pallas Engine cross-checks three data sources from your clinic's past-records export — diagnoses and procedures, blood-pressure readings, and visit timelines — before calling anything a gap. A finding only appears when all three sources agree the documentation supports it, and every finding keeps its reasoning visible.</p>
       <div class="fusion" aria-label="Tri-modal fusion diagram">
         <div class="fusion-inputs">
           <div class="fusion-input">
@@ -425,8 +425,8 @@
           </div>
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 2 // VITALS</span>
-            <h3>What was measured</h3>
-            <p>Blood-pressure readings inside the configured window. Malformed or out-of-range values are rejected, never guessed.</p>
+            <h3>What was charted</h3>
+            <p>Blood-pressure readings already recorded in your export. Malformed or out-of-range values are rejected, never guessed.</p>
           </div>
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 3 // TIMELINE</span>
@@ -436,8 +436,8 @@
         </div>
         <div class="fusion-core">
           <span class="fusion-core-tag">FUSION CORE // WINDOW EVALUATION</span>
-          <h3>Cross-check, then classify</h3>
-          <p>Each delivery is evaluated against both care-gap windows. Invalid or incomplete data is quarantined before results are produced — an unmatched record is never counted as evidence of missed care.</p>
+          <h3>Cross-check, then review</h3>
+          <p>Each delivery in your export is checked against both care-gap windows. Invalid or incomplete data is set aside before results are produced — an unmatched record is never counted as evidence of missed care.</p>
           <code>unknown is never treated as absent or normal</code>
         </div>
         <div class="fusion-outputs">
@@ -451,7 +451,7 @@
           </div>
           <div class="fusion-output critical">
             <span class="fusion-output-tag">GAP FOUND</span>
-            <p>No qualifying record inside a closed window. Surfaces in the summary with its full reasoning.</p>
+            <p>No qualifying record inside a closed window. Listed in the summary PDF with its full reasoning.</p>
           </div>
         </div>
       </div>
