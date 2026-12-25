@@ -103,7 +103,7 @@
     nav a:hover{color:var(--white)}
     .hero{
       position:relative;
-      padding:8rem 0 4rem;
+      padding:6rem 0 3.5rem;
       border-left:1px solid rgba(56,189,248,.22);
       padding-left:2rem;
       animation:cinematicIn 1s .12s ease both;
@@ -128,7 +128,7 @@
       text-wrap:balance;
     }
     h1 .accent{color:var(--red)}
-    .hero p{max-width:720px;margin:2rem 0 0;padding-left:1rem;border-left:2px solid var(--red);color:#94a3b8;font-size:14px;line-height:1.8}
+    .hero p{max-width:720px;margin:2rem 0 0;padding-left:1rem;border-left:2px solid var(--red);color:#cbd5e1;font-size:15px;line-height:1.75}
     .benchmarks{
       display:grid;
       grid-template-columns:repeat(4,minmax(0,1fr));
@@ -149,11 +149,11 @@
     .engine-model{margin:0 auto 2rem;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid #38bdf8;background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
     .engine-model-kicker{margin:0 0 .75rem;color:#38bdf8;font-size:10px;letter-spacing:.15em}
     .engine-model-heading{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.4rem,2.7vw,2rem);font-weight:400;letter-spacing:-.04em;line-height:1.2}
-    .engine-model-intro{max-width:760px;margin:.8rem 0 1.4rem;color:#a8b7c5;font-size:13px;line-height:1.75}
+    .engine-model-intro{max-width:760px;margin:.8rem 0 1.4rem;color:#a8b7c5;font-size:14px;line-height:1.7}
     .engine-model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-    .engine-model-card{min-width:0;padding:1.1rem;border-top:1px solid rgba(56,189,248,.35);background:rgba(2,7,13,.48)}
-    .engine-model-card h3{margin:0;color:var(--white);font-size:15px;font-weight:500;line-height:1.4}
-    .engine-model-card p{margin:.65rem 0 0;color:#94a3b8;font-size:13px;line-height:1.7}
+    .engine-model-card{min-width:0;padding:1.2rem;border-top:1px solid rgba(56,189,248,.35);background:rgba(2,7,13,.48)}
+    .engine-model-card h3{margin:0;color:var(--white);font-size:15px;font-weight:600;line-height:1.4}
+    .engine-model-card p{margin:.65rem 0 0;color:#94a3b8;font-size:13px;line-height:1.65}
     .engine-model-audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0 0}
     .engine-model-audience article{min-width:0;padding:1rem;border:1px solid var(--line);background:rgba(2,7,13,.4)}
     .engine-model-audience h3{margin:0;color:var(--white);font-size:12px;font-weight:600}
@@ -185,23 +185,24 @@
     .simulation-footnote{margin:1rem 0 0;color:var(--muted);font-size:10px;line-height:1.65}
     @keyframes simulationFocus{0%,24%,100%{border-color:var(--line);box-shadow:none}8%,18%{border-color:rgba(16,185,129,.65);box-shadow:0 0 18px rgba(16,185,129,.08)}}
     .filters .section-label::before{content:"05"}
-    .metric{display:block;color:var(--white);font-size:clamp(.95rem,1.9vw,2rem);font-weight:700;line-height:1.08;letter-spacing:-.055em;white-space:nowrap;overflow:visible}
-    .label{display:block;margin-top:.75rem;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .metric{display:block;color:var(--white);font-size:clamp(1.1rem,2.2vw,2.2rem);font-weight:700;line-height:1.1;letter-spacing:-.045em;white-space:nowrap;overflow:visible}
+    .label{display:block;margin-top:.65rem;color:#94a3b8;font-size:11px;letter-spacing:.06em;line-height:1.5}
     .filters{padding:3rem 0 3rem}
     .section-label{display:flex;align-items:center;gap:.75rem;margin:0 0 1.25rem;color:var(--muted);font-size:11px;letter-spacing:.16em}
     .section-label::before{content:"02";color:var(--red)}
     .section-label::after{content:"";height:1px;flex:1;background:var(--line)}
-    .filter-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+    .filter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
     .filter{
       position:relative;
-      min-height:82px;
+      min-height:72px;
       display:flex;
       align-items:center;
-      padding:1rem;
-      border:1px solid rgba(30,41,59,.9);
+      padding:1.1rem 1.2rem;
+      border:1px solid rgba(56,189,248,.25);
       background:linear-gradient(135deg,rgba(9,26,46,.72),rgba(2,7,13,.45));
       color:var(--white);
-      font-size:12px;
+      font-size:13px;
+      line-height:1.6;
       transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
       overflow:hidden;
     }
@@ -216,6 +217,7 @@
     .filter:hover::before{transform:translateX(120%)}
     .filter::after{content:"";position:absolute;right:.75rem;top:.55rem;width:5px;height:5px;border:1px solid rgba(56,189,248,.55);border-radius:50%}
     .filter:hover{z-index:1;border-color:rgba(56,189,248,.6);background:rgba(14,43,70,.8);color:#fff;transform:translateY(-2px)}
+    .filter strong{color:#38bdf8;font-weight:600}
     .filter.empty{color:transparent;background:transparent}
     .filter.empty::after{display:none}
     @keyframes cinematicIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
@@ -240,12 +242,12 @@
     }
     .cta-kicker{margin:0 0 .75rem;color:var(--green);font-size:10px;letter-spacing:.16em}
     .cta h2{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:400;letter-spacing:-.06em;word-spacing:-.12em;line-height:1.05}
-    .cta-copy{max-width:760px;margin:1rem 0 1.5rem;color:#94a3b8;font-size:12px;line-height:1.7}
+    .cta-copy{max-width:760px;margin:1rem 0 1.5rem;color:#cbd5e1;font-size:13px;line-height:1.7}
     .safeharbor-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
-    .safeharbor-step{min-width:0;padding:1.25rem;background:linear-gradient(145deg,rgba(13,29,43,.97),rgba(7,17,27,.98))}
-    .safeharbor-step-index{display:block;margin-bottom:.75rem;color:var(--green);font-size:10px;letter-spacing:.14em}
-    .safeharbor-step h3{margin:0 0 .65rem;color:var(--white);font-size:14px;font-weight:500;line-height:1.4}
-    .safeharbor-step p{margin:0;color:#a8b7c5;font-size:11px;line-height:1.7}
+    .safeharbor-step{min-width:0;padding:1.3rem;background:linear-gradient(145deg,rgba(13,29,43,.97),rgba(7,17,27,.98))}
+    .safeharbor-step-index{display:block;margin-bottom:.75rem;color:var(--green);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .safeharbor-step h3{margin:0 0 .65rem;color:var(--white);font-size:15px;font-weight:600;line-height:1.4}
+    .safeharbor-step p{margin:0;color:#a8b7c5;font-size:12px;line-height:1.65}
     .cta-contact{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem}
     .cta a{
       display:inline-flex;
@@ -290,9 +292,9 @@
     @media(max-width:760px){.report-doc-header{flex-direction:column;gap:.5rem}.report-doc-meta{text-align:left}}
     .site-attestation{padding:3rem 0 1rem;border-top:1px solid var(--line)}
     .site-attestation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
-    .site-attestation-card{min-width:0;padding:1.35rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
-    .site-attestation-card h2{margin:0 0 .75rem;color:var(--white);font-size:14px;font-weight:500;letter-spacing:.02em}
-    .site-attestation-card p{margin:.65rem 0 0;color:#a8b7c5;font-size:11px;line-height:1.75}
+    .site-attestation-card{min-width:0;padding:1.4rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
+    .site-attestation-card h2{margin:0 0 .75rem;color:var(--white);font-size:15px;font-weight:600;line-height:1.35}
+    .site-attestation-card p{margin:.65rem 0 0;color:#a8b7c5;font-size:12px;line-height:1.7}
     .site-attestation-card strong{color:var(--white)}
     .site-attestation-card a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
     .site-attestation-wide{grid-column:1/-1}
@@ -310,14 +312,14 @@
       .hero h1{line-height:.96}
       .hero-title-followup{display:block}
       .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 0}
-      .metric{white-space:normal;overflow-wrap:anywhere}
+      .metric{white-space:normal;overflow-wrap:anywhere;font-size:1.3rem}
       .benchmark:nth-child(3){padding-left:1rem;border-left:0}
       .engine-model-grid{grid-template-columns:1fr}
       .engine-model-audience{grid-template-columns:1fr}
       .evidence-step-grid{grid-template-columns:1fr}
       .digest-row{grid-template-columns:1fr;gap:.45rem}
       .digest-arrow{display:none}
-      .filter-grid{grid-template-columns:repeat(2,1fr)}
+      .filter-grid{grid-template-columns:1fr}
       .cta{margin-top:3rem;padding:2.5rem 0}
       .safeharbor-flow{grid-template-columns:1fr}
       .cta-contact{align-items:flex-start;flex-direction:column;gap:1rem}
@@ -343,113 +345,55 @@
 
   <main id="main-content">
     <section class="lane hero">
-      <h1>Catch missed postpartum follow-ups <span class="hero-title-followup">before they affect <span class="accent">your quality scores.</span></span></h1>
-      <p>Built by a clinical informatics team working with OB/GYN practices to close postpartum care gaps. Designed for outpatient OB/GYN practices and clinic office managers managing postpartum follow-up and HEDIS quality reporting. Identify missed BP rechecks and follow-up gaps within 48 hours. Review of past records only—no alerts, no diagnosis, no EHR write-back.</p>
+      <h1>Catch missed postpartum follow-ups <span class="hero-title-followup">before they affect <span class="accent">your HEDIS scores.</span></span></h1>
+      <p>Retrospective review of past records to identify missed 72-hour and Day 10 blood pressure rechecks, and close Day 7–84 postpartum care gaps within 48 hours. Read-only. No EHR write-back. No interruptive alerts. No diagnosis. Patient data never leaves your clinic.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
-      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">No patient data leaves the clinic</span></div>
-      <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back</span></div>
-      <div class="benchmark"><span class="metric">TIME WINDOWS</span><span class="label">72h–Day 10 BP recheck · Days 7–84 HEDIS</span></div>
-      <div class="benchmark"><span class="metric">DATA VALIDATION</span><span class="label">Incomplete data rejected, not guessed</span></div>
+      <div class="benchmark"><span class="metric">48 HOURS</span><span class="label">Care-gap summary delivered</span></div>
+      <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back or alerts</span></div>
+      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">Patient data never leaves clinic</span></div>
+      <div class="benchmark"><span class="metric">$0 COST</span><span class="label">Safe Harbor CSV audit</span></div>
     </section>
 
     <section class="lane engine-model" aria-labelledby="engine-model-heading">
-      <p class="engine-model-kicker">02 // HOW IT WORKS</p>
-      <h2 class="engine-model-heading" id="engine-model-heading">Two reviews, two clinical questions.</h2>
-      <p class="engine-model-intro">Two separate reviews—not one combined score. Each answers a different clinical question.</p>
+      <p class="engine-model-kicker">02 // WHAT WE REVIEW</p>
+      <h2 class="engine-model-heading" id="engine-model-heading">Two clinical windows, documented in your export.</h2>
+      <p class="engine-model-intro">Pallas Engine checks your de-identified CSV export against two postpartum care-gap windows. We look at what's documented—not what's missing from the record alone.</p>
       <div class="engine-model-grid">
         <article class="engine-model-card">
-          <h3>Symptom-to-medication check</h3>
-          <p>Flags severe symptoms that lack a matching medication order for review. This is not proof that treatment was omitted.</p>
+          <h3>72h–Day 10 Blood Pressure Recheck</h3>
+          <p>Identifies deliveries where no qualifying BP reading was documented in the critical 72-hour to 10-day postpartum window.</p>
         </article>
         <article class="engine-model-card">
-          <h3>Blood-pressure review</h3>
-          <p>Uses only the latest BP reading in the configured window. Missing or stale values stay unknown—never guessed.</p>
+          <h3>HEDIS Day 7–84 Follow-Up</h3>
+          <p>Flags patients approaching or past the HEDIS postpartum care follow-up window, so your team can intervene before the gap closes.</p>
         </article>
         <article class="engine-model-card">
-          <h3>Postpartum follow-up check</h3>
-          <p>Checks the 72-hour to 10-day BP recheck window and Day 7–84 follow-up window. Requires complete, validated data; invalid BP readings are rejected.</p>
+          <h3>Data Completeness</h3>
+          <p>Invalid, malformed, or incomplete source records are rejected before review—not guessed or imputed. You see exactly what was and wasn't documented.</p>
         </article>
       </div>
       <div class="engine-model-audience">
         <article>
-          <h3>For OB/GYN teams</h3>
-          <p>Review findings with documented reasoning and data-source limits—so your team can focus on patients who need follow-up.</p>
+          <h3>For OB/GYN clinical teams</h3>
+          <p>Review findings with documented reasoning and data-source limits. Your team decides which patients warrant outreach—no interruptive alerts, no diagnosis.</p>
         </article>
         <article>
-          <h3>For office managers</h3>
-          <p>Track HEDIS windows and catch missed follow-ups before they affect quality scores and reimbursement.</p>
+          <h3>For clinic office managers</h3>
+          <p>Track HEDIS windows and catch missed follow-ups before they affect quality scores and reimbursement. 48-hour turnaround on every audit.</p>
         </article>
       </div>
-      <p class="engine-model-boundary">Retrospective review support only. No diagnosis, interruptive alerts, or automatic work assignment.</p>
+      <p class="engine-model-boundary">Retrospective review of past records only. No diagnosis, interruptive alerts, or automatic work assignment.</p>
     </section>
 
-    <section class="lane engine-simulation" aria-labelledby="signal-simulation-heading">
-      <div class="simulation-header">
-        <div>
-          <p class="simulation-kicker">03 // SYMPTOM-TO-MEDICATION EXAMPLE</p>
-          <h2 class="simulation-heading" id="signal-simulation-heading">What the signal review looks like for one patient.</h2>
-          <p class="simulation-intro">This sample example is not a live engine or EHR run. It shows what a review result looks like—not a diagnosis or treatment plan. Your team sees the classification, the reason, and the next step.</p>
-        </div>
-        <span class="simulation-badge">ILLUSTRATIVE ONLY</span>
-      </div>
-      <div class="simulation-flow" aria-label="Synthetic time-context signal review stages">
-        <article class="simulation-card" aria-labelledby="signal-input-heading">
-          <p class="simulation-step">01 // WHAT COMES IN</p>
-          <h3 id="signal-input-heading">One synthetic patient</h3>
-          <ul class="simulation-timeline">
-            <li class="simulation-event">
-              <span class="simulation-time">SYMPTOM</span>
-              <div><strong>Coded finding</strong><span>Severity score 4.5 (scale: 0–10)—above the severe threshold of 4.0</span></div>
-            </li>
-            <li class="simulation-event">
-              <span class="simulation-time">10 MIN AGO</span>
-              <div><strong>Blood pressure</strong><span>150/95 mmHg—below the crisis threshold of 160/110</span></div>
-            </li>
-            <li class="simulation-event">
-              <span class="simulation-time">ORDERS</span>
-              <div><strong>Medication orders</strong><span>No matching target order found in the supplied records</span></div>
-            </li>
-          </ul>
-        </article>
-        <article class="simulation-card" aria-labelledby="signal-rules-heading">
-          <p class="simulation-step">02 // CONFIGURED COMPARISON</p>
-          <h3 id="signal-rules-heading">Compare the three signals</h3>
-          <ul class="simulation-rule-list">
-            <li class="simulation-rule">
-              <strong>Symptom severity</strong>
-              <span>4.5 exceeds the configured severe threshold of 4.0</span>
-            </li>
-            <li class="simulation-rule">
-              <strong>Blood-pressure reading</strong>
-              <span>150/95 is below the profile’s 160/110 crisis cutoffs</span>
-            </li>
-            <li class="simulation-rule">
-              <strong>Order matching</strong>
-              <span>Only a matching order for this patient counts (e.g. magnesium sulfate, labetalol).</span>
-            </li>
-          </ul>
-        </article>
-        <article class="simulation-card" aria-labelledby="signal-output-heading">
-          <p class="simulation-step">03 // WHAT YOUR TEAM SEES</p>
-          <h3 id="signal-output-heading">The reason stays visible</h3>
-          <ul class="simulation-result-list">
-            <li><span>Internal classification</span><strong class="simulation-review-status">WATCH</strong></li>
-            <li><span>Reason</span><strong class="simulation-review-status">Signals disagree; no matching order found</strong></li>
-            <li><span>Next use</span><strong>Review of past records</strong></li>
-          </ul>
-          <p class="simulation-footnote">WATCH means the two signals disagree. Both agree → CRITICAL. This is review information, not triage or an alert. A missing order does not prove omitted care.</p>
-        </article>
-      </div>
-    </section>
 
     <section class="lane engine-simulation" aria-labelledby="simulation-heading">
       <div class="simulation-header">
         <div>
-              <p class="simulation-kicker">04 // POSTPARTUM FOLLOW-UP EXAMPLE</p>
+              <p class="simulation-kicker">03 // POSTPARTUM REVIEW EXAMPLE</p>
               <h2 class="simulation-heading" id="simulation-heading">What a Day 45 postpartum review looks like.</h2>
-              <p class="simulation-intro">This sample scenario is not a live engine or EHR run. It shows what a postpartum follow-up review looks like. No patient data is used.</p>
+              <p class="simulation-intro">This sample scenario shows what a postpartum follow-up review result looks like using synthetic data. No patient information is used.</p>
         </div>
         <span class="simulation-badge">ILLUSTRATIVE ONLY</span>
       </div>
@@ -503,18 +447,18 @@
       </div>
     </section>
 
-    <section class="lane filters" aria-label="Current postpartum demonstration rules">
-      <p class="section-label">CURRENT RULES // POSTPARTUM DEMO</p>
+    <section class="lane filters" aria-label="Postpartum review parameters">
+      <p class="section-label">04 // REVIEW PARAMETERS</p>
       <div class="filter-grid">
-        <div class="filter">BP follow-up: 72 hours–Day 10</div>
-        <div class="filter">HEDIS postpartum care: Days 7–84</div>
-        <div class="filter">Review trigger: divergence score ≥ 0.70</div>
-        <div class="filter">Incomplete source: gap counts unavailable. Invalid BP data: rejected.</div>
+        <div class="filter"><strong>BP Recheck Window:</strong> 72 hours–Day 10 postpartum</div>
+        <div class="filter"><strong>HEDIS Follow-Up:</strong> Day 7–84 postpartum care visit</div>
+        <div class="filter"><strong>Turnaround:</strong> 48-hour care-gap summary</div>
+        <div class="filter"><strong>Data Quality:</strong> Invalid BP data rejected before review</div>
       </div>
     </section>
 
     <section class="lane report-preview" aria-label="Care-gap summary preview">
-      <p class="section-label">WHAT YOU RECEIVE</p>
+      <p class="section-label">05 // WHAT YOU RECEIVE</p>
       <h2 class="report-preview-heading">A care-gap summary your team can act on.</h2>
       <div class="report-doc" aria-label="Sample care-gap summary document">
         <div class="report-doc-header">
@@ -583,7 +527,7 @@
     </section>
 
     <section class="lane site-attestation" id="security-attestation" aria-labelledby="attestation-title">
-      <p class="section-label">SECURITY &amp; REGULATORY ATTESTATION</p>
+      <p class="section-label">06 // SECURITY &amp; REGULATORY</p>
       <div class="site-attestation-grid">
         <article class="site-attestation-card">
           <h2 id="attestation-title">Does this replace our EHR?</h2>
@@ -611,29 +555,29 @@
 
     <section class="lane cta" aria-label="Safe Harbor and research collaboration">
       <div class="cta-intro">
-        <p class="cta-kicker">COMPLIMENTARY // $0 SAFE HARBOR AUDIT</p>
+        <p class="cta-kicker">07 // COMPLIMENTARY $0 AUDIT</p>
         <h2>Start with a no-cost review of your postpartum care gaps.</h2>
         <p class="cta-copy">No EHR integration required. Tell us about your practice and we’ll send you a de-identification checklist. Your clinic exports a CSV, we review it, and you receive a care-gap summary PDF within 48 hours.</p>
       </div>
       <div class="safeharbor-flow" aria-label="Three-step Safe Harbor audit flow">
         <article class="safeharbor-step">
-          <span class="safeharbor-step-index">01 // EXPORT</span>
-          <h3>5-Minute Safe Harbor CSV Export</h3>
-          <p>Your clinic removes all 18 HIPAA identifier categories and uses relative day offsets. A properly de-identified, clinic-approved export generally does not require a BAA; your privacy staff or counsel must verify before sending.</p>
+          <span class="safeharbor-step-index">STEP 1 // EXPORT</span>
+          <h3>De-Identified CSV Export</h3>
+          <p>Your clinic removes all 18 HIPAA identifier categories and uses relative day offsets. A properly de-identified export generally does not require a BAA; your privacy staff or counsel must verify before sending.</p>
         </article>
         <article class="safeharbor-step">
-          <span class="safeharbor-step-index">02 // REVIEW</span>
-          <h3>48-Hour Clinic Care-Gap Summary PDF</h3>
-          <p>Within 48 hours of receiving your complete export, we send back a care-gap summary PDF through your approved secure channel—not email. The PDF shows missed BP rechecks, approaching HEDIS windows, and data-source status.</p>
+          <span class="safeharbor-step-index">STEP 2 // REVIEW</span>
+          <h3>48-Hour Care-Gap Summary PDF</h3>
+          <p>Within 48 hours of receiving your complete export, we send back a care-gap summary PDF through your approved secure channel. The PDF shows missed BP rechecks, approaching HEDIS windows, and data-source status.</p>
         </article>
         <article class="safeharbor-step">
-          <span class="safeharbor-step-index">03 // COLLABORATE</span>
-          <h3>Optional IEEE/AMIA Co-Authorship</h3>
-          <p>Clinical co-authors may help calibrate outpatient thresholds and explore research collaboration. Authorship is optional and subject to mutual agreement.</p>
+          <span class="safeharbor-step-index">STEP 3 // COLLABORATE</span>
+          <h3>Optional Research Collaboration</h3>
+          <p>Clinical co-authors may help calibrate outpatient thresholds and explore IEEE/AMIA research collaboration. Authorship is optional and subject to mutual agreement.</p>
         </article>
       </div>
       <div class="cta-contact">
-        <p class="cta-meta">SAFE HARBOR AUDIT &amp; RESEARCH<br>FOR OUTPATIENT PRACTICES</p>
+        <p class="cta-meta">SAFE HARBOR AUDIT FOR<br>OUTPATIENT OB/GYN PRACTICES</p>
         <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Request your checklist →</a>
       </div>
     </section>
