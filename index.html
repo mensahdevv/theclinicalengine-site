@@ -109,7 +109,7 @@
       animation:cinematicIn 1s .12s ease both;
     }
     .hero::before{
-      content:"01 / SIGNAL ORIENTATION";
+      content:"01 // SIGNAL ORIENTATION";
       display:block;
       margin-bottom:1.25rem;
       color:var(--green);
@@ -146,7 +146,7 @@
     .benchmark:nth-child(2)::before{background:var(--green)}
     .benchmark:nth-child(3)::before{background:#38bdf8}
     .benchmark:nth-child(4)::before{background:var(--amber)}
-    .site-attestation .section-label::before{content:"06"}
+
     .engine-model{margin:0 auto 3rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid #38bdf8;background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
     .engine-model-kicker{margin:0 0 .75rem;color:#38bdf8;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
     .engine-model-heading{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
@@ -185,12 +185,10 @@
     .simulation-result-list .simulation-review-status{color:var(--amber)}
     .simulation-footnote{margin:1.1rem 0 0;color:var(--muted);font-size:11px;line-height:1.65}
     @keyframes simulationFocus{0%,24%,100%{border-color:var(--line);box-shadow:none}8%,18%{border-color:rgba(16,185,129,.65);box-shadow:0 0 18px rgba(16,185,129,.08)}}
-    .filters .section-label::before{content:"05"}
     .metric{display:block;color:var(--white);font-size:clamp(1.4rem,2.8vw,2.5rem);font-weight:700;line-height:1.1;letter-spacing:-.035em;overflow-wrap:break-word}
     .label{display:block;margin-top:.7rem;color:#94a3b8;font-size:12px;letter-spacing:.04em;line-height:1.5}
     .filters{padding:3rem 0 3.5rem}
     .section-label{display:flex;align-items:center;gap:.75rem;margin:0 0 1.5rem;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-    .section-label::before{content:"02";color:var(--red)}
     .section-label::after{content:"";height:1px;flex:1;background:var(--line)}
     .filter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--line);background:var(--line)}
     .filter{
@@ -231,18 +229,6 @@
       border-bottom:1px solid var(--line);
       background:linear-gradient(180deg,transparent,rgba(9,26,46,.15) 30%,rgba(9,26,46,.15) 70%,transparent);
     }
-    .cta::before{
-      content:"07 / COLLABORATE";
-      position:absolute;
-      top:-.65rem;
-      left:0;
-      padding-right:1rem;
-      background:#02070d;
-      color:var(--green);
-      font-size:11px;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-    }
     .cta-kicker{margin:0 0 .8rem;color:var(--green);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
     .cta h2{max-width:760px;margin:0;color:var(--white);font-size:clamp(2rem,4.2vw,3.2rem);font-weight:400;letter-spacing:-.03em;line-height:1.15}
     .cta-copy{max-width:760px;margin:1.2rem 0 2rem;color:#cbd5e1;font-size:15px;line-height:1.7}
@@ -276,7 +262,6 @@
     .footer-copy{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
     .footer-copy a{white-space:nowrap}
     .report-preview{margin:0 auto 3rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid var(--green);background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
-    .report-preview .section-label::before{content:"05"}
     .report-preview-heading{max-width:760px;margin:0 0 1.4rem;color:var(--white);font-size:clamp(1.4rem,2.8vw,2rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
     .report-doc{max-width:640px;margin:0;padding:1.6rem;border:1px solid var(--line);background:rgba(2,7,13,.7);font-size:14px;line-height:1.6}
     .report-doc-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem}
@@ -422,7 +407,7 @@
       </div>
       <div class="simulation-flow" aria-label="Synthetic postpartum review stages">
         <article class="simulation-card" aria-labelledby="simulation-input-heading">
-          <p class="simulation-step">01 // WHAT COMES IN</p>
+          <p class="simulation-step">STEP 1 // INPUT</p>
           <h3 id="simulation-input-heading">One synthetic delivery</h3>
           <ul class="simulation-timeline">
             <li class="simulation-event">
@@ -440,7 +425,7 @@
           </ul>
         </article>
         <article class="simulation-card" aria-labelledby="simulation-rules-heading">
-          <p class="simulation-step">02 // CONFIGURED RULES</p>
+          <p class="simulation-step">STEP 2 // RULES</p>
           <h3 id="simulation-rules-heading">Evaluate the timeline</h3>
           <ul class="simulation-rule-list">
             <li class="simulation-rule">
@@ -457,7 +442,7 @@
           <p class="simulation-footnote">Scheduling is not checked. Invalid or incomplete BP data is rejected before results are produced.</p>
         </article>
         <article class="simulation-card" aria-labelledby="simulation-output-heading">
-          <p class="simulation-step">03 // WHAT YOUR TEAM SEES</p>
+          <p class="simulation-step">STEP 3 // OUTPUT</p>
           <h3 id="simulation-output-heading">Prepare a care-gap summary</h3>
           <ul class="simulation-result-list">
             <li><span>Eligible deliveries</span><strong>1</strong></li>
