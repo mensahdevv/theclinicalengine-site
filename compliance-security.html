@@ -66,9 +66,9 @@ permalink: /compliance-security/
           <p>Repository transports use read-only data access and do not write clinical resources. Sponsor authorization, permitted resources, identity, and credentials must be approved and configured for each deployment.</p>
         </article>
         <article class="site-card">
-          <span class="site-card-value">321 PASSING TESTS</span>
+          <span class="site-card-value">AUTOMATED TESTS</span>
           <h3>Deterministic software checks</h3>
-          <p>The latest root test run reported 321 passed and 3 skipped. Tests verify implementation behavior; they do not establish clinical validity, effectiveness, security certification, or operational readiness.</p>
+          <p>The latest root test run reported 330 passed and 3 skipped. Tests verify implementation behavior; they do not establish clinical validity, effectiveness, security certification, or operational readiness.</p>
         </article>
         <article class="site-card">
           <span class="site-card-value">FAIL-CLOSED FHIR R4</span>
@@ -87,8 +87,8 @@ permalink: /compliance-security/
           <p>Missing, malformed, stale, throttled, authentication-failed, or schema-drifted source data must remain unknown or quarantined—not become a guessed normal value. Logs and aggregate reports are designed to avoid raw clinical values and note prose.</p>
         </article>
         <article class="site-card">
-          <h3>Sponsor-controlled production safeguards</h3>
-          <p>Hosting isolation, TLS, identity and MFA, secret management, shared session storage, retention, monitoring, incident response, backup/restore, BAA chain, and HIPAA risk analysis require sponsor approval and verification.</p>
+          <h3>Clinic-controlled production safeguards</h3>
+          <p>Hosting isolation, TLS, identity and MFA, secret management, shared session storage, retention, monitoring, incident response, backup/restore, BAA chain, and HIPAA risk analysis require clinic approval and verification.</p>
         </article>
         <article class="site-card">
           <h3>No unattended clinical action</h3>
@@ -100,9 +100,9 @@ permalink: /compliance-security/
     <section class="site-section site-callout" aria-labelledby="reg-heading">
       <p class="site-eyebrow">04 / SECURITY &amp; REGULATORY ATTESTATION</p>
       <h2 id="reg-heading">Security &amp; Regulatory Attestation</h2>
-      <p>The regulatory positioning is a preliminary engineering assessment intended to support counsel's review under 21st Century Cures Act §3060. It is not a legal determination, FDA clearance, or claim that a particular deployment qualifies as non-device CDS. Sponsor counsel must assess actual intended use, users, data, workflow, and claims.</p>
-      <p>The MIMIC-IV FHIR R4 source audit covered 100 patients, including 1,260 BP observations, 17,552 medication requests, 4,506 conditions, and 1,197 complete BP panels. It is an aggregate source inventory with zero Pallas engine evaluations—not postpartum outcome or outpatient-representativeness validation.</p>
-      <p>Any future clinical-data evaluation remains subject to sponsor security, privacy, legal, and OB/GYN clinical approval. The outpatient 240m/480m escalation and persistence settings are preliminary engineering parameters pending OB/GYN clinical calibration. Clinical co-author adjudication must define how a subsequent normotensive reading resets or resolves an earlier severe-range persistence window in ambulatory practice.</p>
+      <p><strong>Regulatory positioning:</strong> Preliminary engineering assessment under 21st Century Cures Act §3060. Not a legal determination, FDA clearance, or claim that a deployment qualifies as non-device CDS. Sponsor counsel must assess actual intended use, users, data, workflow, and claims.</p>
+      <p><strong>Source audit:</strong> MIMIC-IV FHIR R4 audit covered 100 patients (1,260 BP observations, 17,552 medication requests, 4,506 conditions, 1,197 complete BP panels). Aggregate source inventory only—not postpartum outcome or outpatient-representativeness validation.</p>
+      <p><strong>Future clinical evaluation:</strong> Subject to sponsor security, privacy, legal, and OB/GYN clinical approval. Outpatient escalation and persistence settings are preliminary, pending OB/GYN calibration. Clinical co-authors will help define how normotensive readings resolve earlier severe-range windows.</p>
       <p>See the repository's <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/FDA_CDS_SELF_ASSESSMENT.md">FDA CDS self-assessment</a>, <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/VENDOR_SECURITY_PACKET.md">vendor security packet</a>, and <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/ENGINE_RUN_DIGEST.md">engine run digest</a> for engineering context and sponsor requirements.</p>
     </section>
   </main>

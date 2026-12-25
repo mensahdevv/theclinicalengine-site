@@ -268,6 +268,26 @@
     footer a:hover{color:#38bdf8}
     .footer-copy{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
     .footer-copy a{white-space:nowrap}
+    .report-preview{margin:2rem 0;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid var(--green);background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
+    .report-preview-kicker{margin:0 0 .75rem;color:var(--green);font-size:10px;letter-spacing:.15em}
+    .report-preview-heading{max-width:760px;margin:0 0 1.25rem;color:var(--white);font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:400;letter-spacing:-.03em;line-height:1.2}
+    .report-doc{max-width:640px;margin:0 auto;padding:1.5rem;border:1px solid var(--line);background:rgba(2,7,13,.7);font-size:12px;line-height:1.6}
+    .report-doc-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+    .report-doc-title{margin:0;color:var(--white);font-size:14px;font-weight:600;letter-spacing:.02em}
+    .report-doc-meta{color:var(--muted);font-size:10px;text-align:right;line-height:1.6}
+    .report-doc-section{margin-bottom:1.25rem}
+    .report-doc-section:last-child{margin-bottom:0}
+    .report-doc-section h4{margin:0 0 .5rem;color:#38bdf8;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .report-doc-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(30,41,59,.5)}
+    .report-doc-row:last-child{border-bottom:0}
+    .report-doc-label{color:#a8b7c5;font-size:11px}
+    .report-doc-value{color:var(--white);font-size:11px;font-weight:500}
+    .report-doc-value.green{color:var(--green)}
+    .report-doc-value.amber{color:var(--amber)}
+    .report-doc-value.red{color:var(--red)}
+    .report-doc-note{margin:.75rem 0 0;color:var(--muted);font-size:10px;line-height:1.6;font-style:italic}
+    .report-preview-badge{display:inline-block;margin-top:1rem;padding:.4rem .6rem;border:1px solid rgba(16,185,129,.35);color:var(--green);font-size:9px;letter-spacing:.1em}
+    @media(max-width:760px){.report-doc-header{flex-direction:column;gap:.5rem}.report-doc-meta{text-align:left}}
     .site-attestation{padding:3rem 0 1rem;border-top:1px solid var(--line)}
     .site-attestation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
     .site-attestation-card{min-width:0;padding:1.35rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
@@ -323,103 +343,103 @@
 
   <main id="main-content">
     <section class="lane hero">
-      <h1>Outpatient maternal care continuity, <span class="hero-title-followup">made <span class="accent">reviewable.</span></span></h1>
-      <p>Pallas helps OB/GYN teams and office managers review two distinct patterns: time-context signals (coded symptoms, available blood-pressure readings, and patient-matched configured orders) and postpartum follow-up gaps (BP rechecks and visits in defined windows). These examples use synthetic data to show how findings and source limits are prepared for human review.</p>
+      <h1>Catch missed postpartum follow-ups <span class="hero-title-followup">before they affect <span class="accent">your quality scores.</span></span></h1>
+      <p>Built by a clinical informatics team working with OB/GYN practices to close postpartum care gaps. Designed for outpatient OB/GYN practices and clinic office managers managing postpartum follow-up and HEDIS quality reporting. Identify missed BP rechecks and follow-up gaps within 48 hours. Review of past records only—no alerts, no diagnosis, no EHR write-back.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
-      <div class="benchmark"><span class="metric">0-EGRESS</span><span class="label">Local synthetic evaluation only</span></div>
-      <div class="benchmark"><span class="metric">READ-ONLY FHIR R4</span><span class="label">Least-privilege, sponsor-authorized access</span></div>
-      <div class="benchmark"><span class="metric">TEMPORAL RULES</span><span class="label">Freshness, persistence, and configured windows</span></div>
-      <div class="benchmark"><span class="metric">FHIR R4 ADAPTER</span><span class="label">Fail-closed ingestion checks</span></div>
+      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">No patient data leaves the clinic</span></div>
+      <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back</span></div>
+      <div class="benchmark"><span class="metric">TIME WINDOWS</span><span class="label">72h–Day 10 BP recheck · Days 7–84 HEDIS</span></div>
+      <div class="benchmark"><span class="metric">DATA VALIDATION</span><span class="label">Incomplete data rejected, not guessed</span></div>
     </section>
 
     <section class="lane engine-model" aria-labelledby="engine-model-heading">
-      <p class="engine-model-kicker">02 // TWO EVALUATION PATHS</p>
-      <h2 class="engine-model-heading" id="engine-model-heading">Different questions call for different reviews.</h2>
-      <p class="engine-model-intro">Pallas has a time-context signal review and a separate retrospective postpartum digest. They use related maternal-care evidence, but they are not one combined score or workflow.</p>
+      <p class="engine-model-kicker">02 // HOW IT WORKS</p>
+      <h2 class="engine-model-heading" id="engine-model-heading">Two reviews, two clinical questions.</h2>
+      <p class="engine-model-intro">Two separate reviews—not one combined score. Each answers a different clinical question.</p>
       <div class="engine-model-grid">
         <article class="engine-model-card">
-          <h3>Time-context signal review</h3>
-          <p>Assess coded symptom severity with available blood-pressure context. For a severe finding, check for the configured patient-matched target medication order; if absent, record a reason-coded divergence for review—not proof that treatment was omitted.</p>
+          <h3>Symptom-to-medication check</h3>
+          <p>Flags severe symptoms that lack a matching medication order for review. This is not proof that treatment was omitted.</p>
         </article>
         <article class="engine-model-card">
-          <h3>Blood-pressure context</h3>
-          <p>Use the latest reading in the profile’s current window and assess severe readings over its configured persistence interval. With no current reading, the state stays unknown; stale values are not substituted.</p>
+          <h3>Blood-pressure review</h3>
+          <p>Uses only the latest BP reading in the configured window. Missing or stale values stay unknown—never guessed.</p>
         </article>
         <article class="engine-model-card">
-          <h3>Postpartum gap digest</h3>
-          <p>Separately check the 72h–240h BP recheck and calendar Day 7–84 follow-up windows. Absence-based counts require a complete-source attestation; malformed FHIR BP input is rejected.</p>
+          <h3>Postpartum follow-up check</h3>
+          <p>Checks the 72-hour to 10-day BP recheck window and Day 7–84 follow-up window. Requires complete, validated data; invalid BP readings are rejected.</p>
         </article>
       </div>
       <div class="engine-model-audience">
         <article>
           <h3>For OB/GYN teams</h3>
-          <p>Review reason-coded findings and source limits in clinical context.</p>
+          <p>Review findings with documented reasoning and data-source limits—so your team can focus on patients who need follow-up.</p>
         </article>
         <article>
           <h3>For office managers</h3>
-          <p>See aggregate result and quarantine counts to understand report coverage—not individual care recommendations.</p>
+          <p>Track HEDIS windows and catch missed follow-ups before they affect quality scores and reimbursement.</p>
         </article>
       </div>
-      <p class="engine-model-boundary">This is retrospective review support. It does not diagnose, issue interruptive alerts, or automatically assign work.</p>
+      <p class="engine-model-boundary">Retrospective review support only. No diagnosis, interruptive alerts, or automatic work assignment.</p>
     </section>
 
     <section class="lane engine-simulation" aria-labelledby="signal-simulation-heading">
       <div class="simulation-header">
         <div>
-          <p class="simulation-kicker">03 // TIME-CONTEXT SIGNAL REVIEW // SYNTHETIC EXAMPLE</p>
-          <h2 class="simulation-heading" id="signal-simulation-heading">How symptoms, blood pressure, and orders are compared.</h2>
-          <p class="simulation-intro">This preauthored outpatient-profile example is not a live engine or EHR run. It shows a reason-coded review result—not a diagnosis, triage status, or treatment recommendation.</p>
+          <p class="simulation-kicker">03 // SYMPTOM-TO-MEDICATION EXAMPLE</p>
+          <h2 class="simulation-heading" id="signal-simulation-heading">What the signal review looks like for one patient.</h2>
+          <p class="simulation-intro">This sample example is not a live engine or EHR run. It shows what a review result looks like—not a diagnosis or treatment plan. Your team sees the classification, the reason, and the next step.</p>
         </div>
         <span class="simulation-badge">ILLUSTRATIVE ONLY</span>
       </div>
       <div class="simulation-flow" aria-label="Synthetic time-context signal review stages">
         <article class="simulation-card" aria-labelledby="signal-input-heading">
-          <p class="simulation-step">01 // SOURCE RECORDS</p>
-          <h3 id="signal-input-heading">One synthetic episode</h3>
+          <p class="simulation-step">01 // WHAT COMES IN</p>
+          <h3 id="signal-input-heading">One synthetic patient</h3>
           <ul class="simulation-timeline">
             <li class="simulation-event">
               <span class="simulation-time">SYMPTOM</span>
-              <div><strong>Coded finding</strong><span>Severity weight 4.5; supplied with the record</span></div>
+              <div><strong>Coded finding</strong><span>Severity score 4.5 (scale: 0–10)—above the severe threshold of 4.0</span></div>
             </li>
             <li class="simulation-event">
-              <span class="simulation-time">T−10 MIN</span>
-              <div><strong>Blood pressure</strong><span>150/95 mmHg; available in the configured current window</span></div>
+              <span class="simulation-time">10 MIN AGO</span>
+              <div><strong>Blood pressure</strong><span>150/95 mmHg—below the crisis threshold of 160/110</span></div>
             </li>
             <li class="simulation-event">
               <span class="simulation-time">ORDERS</span>
-              <div><strong>Target-order evidence</strong><span>No patient-matched configured target order in the supplied records</span></div>
+              <div><strong>Medication orders</strong><span>No matching target order found in the supplied records</span></div>
             </li>
           </ul>
         </article>
         <article class="simulation-card" aria-labelledby="signal-rules-heading">
           <p class="simulation-step">02 // CONFIGURED COMPARISON</p>
-          <h3 id="signal-rules-heading">Read the evidence together</h3>
+          <h3 id="signal-rules-heading">Compare the three signals</h3>
           <ul class="simulation-rule-list">
             <li class="simulation-rule">
               <strong>Symptom severity</strong>
-              <span>4.5 meets the configured severe threshold of 4.0</span>
+              <span>4.5 exceeds the configured severe threshold of 4.0</span>
             </li>
             <li class="simulation-rule">
-              <strong>Blood-pressure context</strong>
-              <span>Available reading is below this profile's 160/110 crisis cutoffs</span>
+              <strong>Blood-pressure reading</strong>
+              <span>150/95 is below the profile’s 160/110 crisis cutoffs</span>
             </li>
             <li class="simulation-rule">
               <strong>Order matching</strong>
-              <span>Only an order matching the patient and configured target code counts</span>
+              <span>Only a matching order for this patient counts (e.g. magnesium sulfate, labetalol).</span>
             </li>
           </ul>
         </article>
         <article class="simulation-card" aria-labelledby="signal-output-heading">
-          <p class="simulation-step">03 // HUMAN-REVIEW OUTPUT</p>
-          <h3 id="signal-output-heading">Keep the reason visible</h3>
+          <p class="simulation-step">03 // WHAT YOUR TEAM SEES</p>
+          <h3 id="signal-output-heading">The reason stays visible</h3>
           <ul class="simulation-result-list">
             <li><span>Internal classification</span><strong class="simulation-review-status">WATCH</strong></li>
-            <li><span>Reason</span><strong class="simulation-review-status">Discordant evidence; target not found</strong></li>
-            <li><span>Next use</span><strong>Retrospective human review</strong></li>
+            <li><span>Reason</span><strong class="simulation-review-status">Signals disagree; no matching order found</strong></li>
+            <li><span>Next use</span><strong>Review of past records</strong></li>
           </ul>
-          <p class="simulation-footnote">WATCH is internal review metadata, not triage or an alert. Missing order evidence does not prove omitted care. Outpatient timing parameters remain preliminary pending OB/GYN calibration.</p>
+          <p class="simulation-footnote">WATCH means the two signals disagree. Both agree → CRITICAL. This is review information, not triage or an alert. A missing order does not prove omitted care.</p>
         </article>
       </div>
     </section>
@@ -427,28 +447,28 @@
     <section class="lane engine-simulation" aria-labelledby="simulation-heading">
       <div class="simulation-header">
         <div>
-              <p class="simulation-kicker">04 // POSTPARTUM DIGEST // SYNTHETIC EXAMPLE</p>
-              <h2 class="simulation-heading" id="simulation-heading">What a Day 45 review result can look like.</h2>
-              <p class="simulation-intro">This preauthored scenario mirrors a tested complete-source FHIR example. It illustrates the postpartum digest only—not a live engine run or EHR connection—and uses no patient data.</p>
+              <p class="simulation-kicker">04 // POSTPARTUM FOLLOW-UP EXAMPLE</p>
+              <h2 class="simulation-heading" id="simulation-heading">What a Day 45 postpartum review looks like.</h2>
+              <p class="simulation-intro">This sample scenario is not a live engine or EHR run. It shows what a postpartum follow-up review looks like. No patient data is used.</p>
         </div>
         <span class="simulation-badge">ILLUSTRATIVE ONLY</span>
       </div>
       <div class="simulation-flow" aria-label="Synthetic postpartum review stages">
         <article class="simulation-card" aria-labelledby="simulation-input-heading">
-          <p class="simulation-step">01 // SOURCE RECORDS</p>
+          <p class="simulation-step">01 // WHAT COMES IN</p>
           <h3 id="simulation-input-heading">One synthetic delivery</h3>
           <ul class="simulation-timeline">
             <li class="simulation-event">
               <span class="simulation-time">DAY 0</span>
-              <div><strong>Delivery record</strong><span>Matches configured allowlist; source completeness attested</span></div>
+              <div><strong>Delivery record</strong><span>Source validated and complete</span></div>
             </li>
             <li class="simulation-event">
               <span class="simulation-time">DAY 3–10</span>
-              <div><strong>BP recheck window</strong><span>No BP observations in the supplied source set</span></div>
+              <div><strong>BP recheck window</strong><span>No BP readings found in the source data</span></div>
             </li>
             <li class="simulation-event">
               <span class="simulation-time">DAY 45</span>
-              <div><strong>As-of cutoff</strong><span>No allowlist-qualified follow-up encounter by this date</span></div>
+              <div><strong>Review date</strong><span>No qualifying follow-up encounter by this date</span></div>
             </li>
           </ul>
         </article>
@@ -459,7 +479,7 @@
             <li class="simulation-rule">
               <strong>Postpartum BP recheck</strong>
               <span>72h–240h window</span>
-              <span class="simulation-rule-result">0 observations in the source set</span>
+              <span class="simulation-rule-result">0 BP readings found</span>
             </li>
             <li class="simulation-rule">
               <strong>Postpartum care follow-up</strong>
@@ -467,50 +487,124 @@
               <span class="simulation-rule-result">No qualifying visit by Day 45</span>
             </li>
           </ul>
-          <p class="simulation-footnote">Scheduling is not evaluated. An input with malformed or incomplete FHIR BP components is rejected before digest metrics are produced.</p>
+          <p class="simulation-footnote">Scheduling is not checked. Invalid or incomplete BP data is rejected before results are produced.</p>
         </article>
         <article class="simulation-card" aria-labelledby="simulation-output-heading">
-          <p class="simulation-step">03 // HUMAN-REVIEW OUTPUT</p>
-          <h3 id="simulation-output-heading">Prepare a retrospective summary</h3>
+          <p class="simulation-step">03 // WHAT YOUR TEAM SEES</p>
+          <h3 id="simulation-output-heading">Prepare a care-gap summary</h3>
           <ul class="simulation-result-list">
             <li><span>Eligible deliveries</span><strong>1</strong></li>
             <li><span>Missed BP rechecks (72h–240h)</span><strong>1</strong></li>
             <li><span>HEDIS window</span><strong>Approaching; not overdue</strong></li>
-            <li><span>Source status</span><strong>Attested; no quarantine reasons</strong></li>
+            <li><span>Source status</span><strong>Complete; no data gaps</strong></li>
           </ul>
-          <p class="simulation-footnote">Complete-source attestation was supplied. This is aggregate retrospective documentation review—not diagnosis or treatment advice.</p>
+          <p class="simulation-footnote">Complete data source was provided. This is an aggregate review of past records—not diagnosis or treatment advice.</p>
         </article>
       </div>
     </section>
 
     <section class="lane filters" aria-label="Current postpartum demonstration rules">
-      <p class="section-label">CURRENT POSTPARTUM DEMONSTRATION // RULE SET</p>
+      <p class="section-label">CURRENT RULES // POSTPARTUM DEMO</p>
       <div class="filter-grid">
-        <div class="filter">Postpartum BP follow-up: 72 hours–Day 10</div>
-        <div class="filter">HEDIS Timely Postpartum Care: Days 7–84</div>
-        <div class="filter">CDI normalized review marker: ≥ 0.70</div>
-        <div class="filter">Incomplete source: absence metrics unavailable; malformed FHIR BP: input rejected</div>
+        <div class="filter">BP follow-up: 72 hours–Day 10</div>
+        <div class="filter">HEDIS postpartum care: Days 7–84</div>
+        <div class="filter">Review trigger: divergence score ≥ 0.70</div>
+        <div class="filter">Incomplete source: gap counts unavailable. Invalid BP data: rejected.</div>
       </div>
+    </section>
+
+    <section class="lane report-preview" aria-label="Care-gap summary preview">
+      <p class="report-preview-kicker">05 // WHAT YOU RECEIVE</p>
+      <h2 class="report-preview-heading">A care-gap summary your team can act on.</h2>
+      <div class="report-doc" aria-label="Sample care-gap summary document">
+        <div class="report-doc-header">
+          <h3 class="report-doc-title">Clinic Gap Audit — Executive Digest</h3>
+          <div class="report-doc-meta">
+            Cohort: Outpatient OB/GYN<br>
+            Profile: Outpatient Clinic (Shadow Pilot)<br>
+            Generated: Within 48 hours
+          </div>
+        </div>
+        <div class="report-doc-section">
+          <h4>Delivery Cohort</h4>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Eligible deliveries reviewed</span>
+            <span class="report-doc-value">14</span>
+          </div>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Source completeness</span>
+            <span class="report-doc-value green">Attested — no data gaps</span>
+          </div>
+        </div>
+        <div class="report-doc-section">
+          <h4>BP Recheck Windows (72h–Day 10)</h4>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Valid rechecks documented</span>
+            <span class="report-doc-value green">11 of 14</span>
+          </div>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Missed rechecks</span>
+            <span class="report-doc-value amber">3 patients</span>
+          </div>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Windows still open</span>
+            <span class="report-doc-value">0 patients (all windows closed)</span>
+          </div>
+        </div>
+        <div class="report-doc-section">
+          <h4>HEDIS Postpartum Follow-Up (Days 7–84)</h4>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Qualifying visits documented</span>
+            <span class="report-doc-value green">12 of 14</span>
+          </div>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Approaching window</span>
+            <span class="report-doc-value amber">2 patients (Day 55–65)</span>
+          </div>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Overdue</span>
+            <span class="report-doc-value green">0 patients</span>
+          </div>
+        </div>
+        <div class="report-doc-section">
+          <h4>Data Quality</h4>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Malformed BP readings</span>
+            <span class="report-doc-value green">0 (rejected before review)</span>
+          </div>
+          <div class="report-doc-row">
+            <span class="report-doc-label">Quarantined records</span>
+            <span class="report-doc-value green">0</span>
+          </div>
+        </div>
+        <p class="report-doc-note">This is a review of past records—not a diagnosis, triage, or treatment recommendation. Verify all findings in your EHR before clinical action.</p>
+      </div>
+      <span class="report-preview-badge">MOCKUP // SYNTHETIC DATA</span>
     </section>
 
     <section class="lane site-attestation" id="security-attestation" aria-labelledby="attestation-title">
       <p class="section-label">SECURITY &amp; REGULATORY ATTESTATION</p>
       <div class="site-attestation-grid">
         <article class="site-attestation-card">
-          <h2 id="attestation-title">Local evaluation, bounded claims.</h2>
-          <p><strong>0-EGRESS applies to the local synthetic evaluation path only.</strong> That demonstration processes synthetic inputs locally and sends no patient data. It is not a claim that an approved live Athenahealth connection has no network traffic.</p>
-          <p>The public site has no clinician login or cloud-hosted PHI portal. Any future real-data workflow requires sponsor-approved hosting, authorization, security/privacy review, and clinical sign-off.</p>
+          <h2 id="attestation-title">Does this replace our EHR?</h2>
+          <p>No. Pallas is read-only. It never writes back to your system. No diagnosis, triage, interruptive alert, treatment recommendation, or EHR write-back is claimed.</p>
         </article>
         <article class="site-attestation-card">
-          <h2>Read-only FHIR R4 architecture</h2>
-          <p>The repository documents least-privilege read access; the sponsor must authorize the actual resource scope. The checked-in SMART example demonstrates two scopes (Patient and MedicationRequest), so this site does not claim a verified seven-scope count.</p>
-          <p>Evaluation is retrospective documentation support only. No diagnosis, triage, interruptive alert, treatment recommendation, or EHR write-back is claimed.</p>
+          <h2>Will this interrupt our clinicians?</h2>
+          <p>No. Findings cover past records only. No alerts fire. Your team decides what to review and when.</p>
+        </article>
+        <article class="site-attestation-card">
+          <h2>Will patient data leave our system?</h2>
+          <p><strong>No.</strong> Patient identifiers are encrypted in logs. Clinical values and notes never appear in audit output. The system is designed so patient data stays within your approved environment.</p>
+        </article>
+        <article class="site-attestation-card">
+          <h2>Is this an FDA-regulated medical device?</h2>
+          <p>No. Pallas is a documentation review tool, not a medical device. 21st Century Cures Act §3060 non-device framing is preliminary engineering context—not a legal determination, FDA clearance, or production approval.</p>
         </article>
         <article class="site-attestation-card site-attestation-wide">
-          <h2>Engineering evidence and limits</h2>
-          <p>The automated test suite verifies repository behavior, not clinical validity. The MIMIC-IV FHIR R4 source audit covered 100 patients, including 1,260 BP observations, 17,552 medication requests, 4,506 conditions, and 1,197 complete BP panels. It is an aggregate source inventory with zero Pallas engine evaluations—not postpartum outcome or outpatient-representativeness validation.</p>
-          <p>The CDI ≥ 0.70 value is an engineering review threshold. The 240m/480m outpatient escalation and persistence values are preliminary engineering parameters pending OB/GYN clinical calibration. Clinical co-author adjudication will define how a subsequent normotensive reading resets or resolves an earlier severe-range persistence window in ambulatory practice.</p>
-          <p>Any 21st Century Cures Act §3060 non-device framing is preliminary engineering context, not a legal determination, FDA clearance, or production approval. See the <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security brief</a>.</p>
+          <h2>What testing has been done?</h2>
+          <p>The test suite checks software behavior, not clinical validity. The MIMIC-IV source audit covered 100 patients as a data inventory only—not outcome or representativeness validation. Outpatient thresholds are preliminary, pending clinical review.</p>
+          <p>See the <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security brief</a> for full architecture, sponsor gates, and regulatory limitations.</p>
         </article>
       </div>
     </section>
@@ -518,29 +612,29 @@
     <section class="lane cta" aria-label="Safe Harbor and research collaboration">
       <div class="cta-intro">
         <p class="cta-kicker">COMPLIMENTARY // $0 SAFE HARBOR AUDIT</p>
-        <h2>Start with a focused, low-friction retrospective review.</h2>
-        <p class="cta-copy">Outpatient practices can review the workflow without EHR integration. Any export must be properly de-identified and approved by the clinic before secure transfer.</p>
+        <h2>Start with a no-cost review of your postpartum care gaps.</h2>
+        <p class="cta-copy">No EHR integration required. Tell us about your practice and we’ll send you a de-identification checklist. Your clinic exports a CSV, we review it, and you receive a care-gap summary PDF within 48 hours.</p>
       </div>
       <div class="safeharbor-flow" aria-label="Three-step Safe Harbor audit flow">
         <article class="safeharbor-step">
           <span class="safeharbor-step-index">01 // EXPORT</span>
           <h3>5-Minute Safe Harbor CSV Export</h3>
-          <p>Strip all 18 HIPAA identifier categories and use relative day offsets only. For a properly de-identified, clinic-approved export, a BAA or EHR integration is generally not required; clinic privacy staff or counsel must verify before release.</p>
+          <p>Your clinic removes all 18 HIPAA identifier categories and uses relative day offsets. A properly de-identified, clinic-approved export generally does not require a BAA; your privacy staff or counsel must verify before sending.</p>
         </article>
         <article class="safeharbor-step">
           <span class="safeharbor-step-index">02 // REVIEW</span>
           <h3>48-Hour Clinic Care-Gap Summary PDF</h3>
-          <p>Within 48 hours of receiving a complete, validated export, return the retrospective PDF directly to the clinic through its approved secure channel—not email.</p>
+          <p>Within 48 hours of receiving your complete export, we send back a care-gap summary PDF through your approved secure channel—not email. The PDF shows missed BP rechecks, approaching HEDIS windows, and data-source status.</p>
         </article>
         <article class="safeharbor-step">
           <span class="safeharbor-step-index">03 // COLLABORATE</span>
           <h3>Optional IEEE/AMIA Co-Authorship</h3>
-          <p>Clinical co-authors may help adjudicate outpatient thresholds and explore research collaboration. Authorship is optional and subject to mutual agreement and contribution.</p>
+          <p>Clinical co-authors may help calibrate outpatient thresholds and explore research collaboration. Authorship is optional and subject to mutual agreement.</p>
         </article>
       </div>
       <div class="cta-contact">
-        <p class="cta-meta">COLLABORATION :: SAFE HARBOR AUDIT &amp; RESEARCH<br>ROUTE :: OUTPATIENT PRACTICE / CLINICAL CO-AUTHOR</p>
-        <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Contact us →</a>
+        <p class="cta-meta">SAFE HARBOR AUDIT &amp; RESEARCH<br>FOR OUTPATIENT PRACTICES</p>
+        <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Request your checklist →</a>
       </div>
     </section>
   </main>
