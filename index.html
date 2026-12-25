@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pallas Engine | Outpatient Maternal Care Continuity</title>
-  <meta name="description" content="A read-only clinical informatics prototype for retrospective outpatient prenatal and postpartum care-continuity review. Local evaluation, explicit data-quality limits, and no clinical alerts.">
+  <title>Pallas Engine | Postpartum Care-Gap Detection for OB/GYN Practices</title>
+  <meta name="description" content="Pallas Engine reviews your postpartum records, catches missed BP rechecks and HEDIS follow-up gaps, and delivers a care-gap summary PDF in 48 hours. Read-only, local, $0.">
   <meta name="theme-color" content="#050b12">
   <link rel="canonical" href="https://theclinicalengine.com/">
   <link rel="icon" href="/favicon.ico?v=search-icon-20261220" sizes="48x48" type="image/x-icon">
@@ -12,16 +12,16 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=share-preview-20261220">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pallas Engine">
-  <meta property="og:title" content="Pallas Engine | Outpatient Maternal Care Continuity">
-  <meta property="og:description" content="A read-only clinical informatics prototype for retrospective outpatient prenatal and postpartum care-continuity review.">
+  <meta property="og:title" content="Pallas Engine | Postpartum Care-Gap Detection for OB/GYN Practices">
+  <meta property="og:description" content="Reviews your postpartum records, catches missed BP rechecks and HEDIS follow-up gaps, delivers a care-gap summary in 48 hours. Read-only, local, $0.">
   <meta property="og:url" content="https://theclinicalengine.com/">
   <meta property="og:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Screenshot of the Pallas Engine homepage showing its outpatient maternal care continuity headline.">
+  <meta property="og:image:alt" content="Pallas Engine homepage showing postpartum care-gap detection.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pallas Engine | Outpatient Maternal Care Continuity">
-  <meta name="twitter:description" content="A read-only clinical informatics prototype for retrospective outpatient prenatal and postpartum care-continuity review.">
+  <meta name="twitter:title" content="Pallas Engine | Postpartum Care-Gap Detection">
+  <meta name="twitter:description" content="Catches missed postpartum BP rechecks and HEDIS follow-up gaps. 48-hour summary. Read-only. $0.">
   <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
   <style>
     :root{
@@ -35,6 +35,7 @@
       --red:#f87171;
       --amber:#f59e0b;
       --green:#10b981;
+      --cyan:#38bdf8;
     }
     *{box-sizing:border-box}
     html{background:var(--black);scroll-behavior:smooth;overflow-x:hidden}
@@ -87,7 +88,7 @@
       animation:cinematicIn .9s ease both;
     }
     .bar::after{
-      content:"SYSTEM // OUTPATIENT CARE CONTINUITY";
+      content:"ENGINE // POSTPARTUM CARE-GAP DETECTION";
       position:absolute;
       bottom:-1.55rem;
       left:0;
@@ -109,7 +110,7 @@
       animation:cinematicIn 1s .12s ease both;
     }
     .hero::before{
-      content:"01 // SIGNAL ORIENTATION";
+      content:"01 // THE PROBLEM";
       display:block;
       margin-bottom:1.25rem;
       color:var(--green);
@@ -121,15 +122,16 @@
       max-width:760px;
       margin:0;
       color:var(--white);
-      font-size:clamp(2.5rem,6.5vw,5.5rem);
+      font-size:clamp(2.4rem,6vw,5rem);
       font-weight:500;
       letter-spacing:-.02em;
-      word-spacing:-.1em;
-      line-height:1.05;
+      word-spacing:-.08em;
+      line-height:1.06;
       text-wrap:balance;
     }
     h1 .accent{color:var(--red)}
     .hero p{max-width:720px;margin:2.5rem 0 0;padding-left:1.25rem;border-left:2px solid var(--red);color:#cbd5e1;font-size:16px;line-height:1.75}
+    .hero .hero-sub{margin-top:1.25rem;padding-left:1.25rem;border-left:2px solid transparent;color:#94a3b8;font-size:14px;line-height:1.7}
     .benchmarks{
       display:grid;
       grid-template-columns:repeat(4,minmax(0,1fr));
@@ -142,25 +144,52 @@
     }
     .benchmark{position:relative;min-width:0;padding:0 1.25rem;border-left:1px solid var(--line)}
     .benchmark:first-child{border-left:0}
-    .benchmark::before{content:"";display:block;width:24px;height:2px;margin-bottom:1rem;background:var(--red)}
-    .benchmark:nth-child(2)::before{background:var(--green)}
+    .benchmark::before{content:"";display:block;width:24px;height:2px;margin-bottom:1rem;background:var(--green)}
+    .benchmark:nth-child(2)::before{background:var(--amber)}
     .benchmark:nth-child(3)::before{background:#38bdf8}
-    .benchmark:nth-child(4)::before{background:var(--amber)}
+    .benchmark:nth-child(4)::before{background:var(--red)}
 
-    .engine-model{margin:0 auto 3rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid #38bdf8;background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
-    .engine-model-kicker{margin:0 0 .75rem;color:#38bdf8;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
-    .engine-model-heading{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
-    .engine-model-intro{max-width:760px;margin:.8rem 0 1.6rem;color:#a8b7c5;font-size:15px;line-height:1.65}
-    .engine-model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-    .engine-model-card{min-width:0;padding:1.4rem;border-top:1px solid rgba(56,189,248,.35);background:rgba(2,7,13,.48)}
-    .engine-model-card h3{margin:0;color:var(--white);font-size:16px;font-weight:600;line-height:1.35}
-    .engine-model-card p{margin:.7rem 0 0;color:#94a3b8;font-size:14px;line-height:1.6}
-    .engine-model-audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.4rem 0 0}
-    .engine-model-audience article{min-width:0;padding:1.2rem;border:1px solid var(--line);background:rgba(2,7,13,.4)}
-    .engine-model-audience h3{margin:0;color:var(--white);font-size:14px;font-weight:600}
-    .engine-model-audience p{margin:.5rem 0 0;color:#a8b7c5;font-size:13px;line-height:1.6}
-    .engine-model-boundary{margin:1.25rem 0 0;color:var(--muted);font-size:12px;line-height:1.65}
-    .engine-simulation{margin:0 auto 3rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.3);background:linear-gradient(145deg,rgba(9,26,46,.88),rgba(2,7,13,.96))}
+    .section{margin:0 auto 3.5rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid #38bdf8;background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
+    .section-green{border-left-color:var(--green)}
+    .section-kicker{margin:0 0 .75rem;color:#38bdf8;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+    .section-heading{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
+    .section-intro{max-width:760px;margin:.8rem 0 1.6rem;color:#a8b7c5;font-size:15px;line-height:1.65}
+    .section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+    .section-card{min-width:0;padding:1.4rem;border-top:1px solid rgba(56,189,248,.35);background:rgba(2,7,13,.48)}
+    .section-card h3{margin:0;color:var(--white);font-size:16px;font-weight:600;line-height:1.35}
+    .section-card p{margin:.7rem 0 0;color:#94a3b8;font-size:14px;line-height:1.6}
+    .section-audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.4rem 0 0}
+    .section-audience article{min-width:0;padding:1.2rem;border:1px solid var(--line);background:rgba(2,7,13,.4)}
+    .section-audience h3{margin:0;color:var(--white);font-size:14px;font-weight:600}
+    .section-audience p{margin:.5rem 0 0;color:#a8b7c5;font-size:13px;line-height:1.6}
+    .section-foot{margin:1.25rem 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+    /* ---- Engine visual: tri-modal fusion ---- */
+    .fusion{display:grid;grid-template-columns:1fr;gap:0;margin-top:.5rem}
+    .fusion-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+    .fusion-input{position:relative;min-width:0;padding:1.3rem 1.2rem;border:1px solid rgba(56,189,248,.35);background:rgba(9,26,46,.6)}
+    .fusion-input::after{content:"↓";display:block;margin-top:1rem;text-align:center;color:#38bdf8;font-size:16px;line-height:1}
+    .fusion-input-tag{display:block;margin-bottom:.6rem;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+    .fusion-input:nth-child(1) .fusion-input-tag{color:var(--cyan)}
+    .fusion-input:nth-child(2) .fusion-input-tag{color:var(--green)}
+    .fusion-input:nth-child(3) .fusion-input-tag{color:var(--amber)}
+    .fusion-input h3{margin:0;color:var(--white);font-size:15px;font-weight:600;line-height:1.35}
+    .fusion-input p{margin:.55rem 0 0;color:#94a3b8;font-size:12px;line-height:1.6}
+    .fusion-core{position:relative;margin:1.25rem 0 0;padding:1.3rem 1.4rem;border:1px solid rgba(56,189,248,.5);background:linear-gradient(145deg,rgba(9,26,46,.9),rgba(2,7,13,.96));text-align:center}
+    .fusion-core::before{content:"↓";position:absolute;top:-1.35rem;left:50%;transform:translateX(-50%);color:#38bdf8;font-size:16px;line-height:1;background:#02070d;padding:0 .5rem}
+    .fusion-core-tag{display:block;margin-bottom:.5rem;color:#38bdf8;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+    .fusion-core h3{margin:0;color:var(--white);font-size:17px;font-weight:600}
+    .fusion-core p{max-width:640px;margin:.6rem auto 0;color:#a8b7c5;font-size:13px;line-height:1.65}
+    .fusion-core code{display:inline-block;margin-top:.75rem;padding:.45rem .7rem;border:1px solid var(--line);background:rgba(2,7,13,.8);color:var(--green);font-size:12px;letter-spacing:.02em}
+    .fusion-outputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.25rem}
+    .fusion-output{position:relative;min-width:0;padding:1.1rem 1.2rem;border:1px solid var(--line);background:rgba(2,7,13,.6)}
+    .fusion-output::before{content:"↓";position:absolute;top:-1.3rem;left:50%;transform:translateX(-50%);font-size:16px;line-height:1;background:#02070d;padding:0 .5rem;color:var(--muted)}
+    .fusion-output-tag{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .fusion-output p{margin:.5rem 0 0;color:#94a3b8;font-size:12px;line-height:1.6}
+    .fusion-output.routine .fusion-output-tag{color:var(--green)}
+    .fusion-output.watch .fusion-output-tag{color:var(--amber)}
+    .fusion-output.critical .fusion-output-tag{color:var(--red)}
+    .fusion-note{margin:1.25rem 0 0;color:var(--muted);font-size:12px;line-height:1.65;text-align:center}
+    .example-section{margin:0 auto 3.5rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.3);background:linear-gradient(145deg,rgba(9,26,46,.88),rgba(2,7,13,.96))}
     .simulation-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;margin-bottom:1.5rem}
     .simulation-kicker{margin:0 0 .7rem;color:var(--green);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
     .simulation-heading{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
@@ -259,9 +288,13 @@
     footer{display:block;padding:2.5rem 0 4rem;border-top:0;color:var(--muted);font-size:11px}
     footer a{color:rgba(56,189,248,.72);transition:color .2s ease}
     footer a:hover{color:#38bdf8}
-    .footer-copy{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
-    .footer-copy a{white-space:nowrap}
-    .report-preview{margin:0 auto 3rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid var(--green);background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
+    .footer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem;align-items:start}
+    .footer-brand{color:var(--white);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .footer-brand span{display:block;margin-top:.5rem;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:none}
+    .footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.45rem 1.25rem;color:var(--muted);font-size:11px}
+    .footer-note{grid-column:1/-1;margin:1rem 0 0;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.8}
+    .footer-note a{white-space:nowrap}
+    .report-preview{margin:0 auto 3.5rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid var(--green);background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
     .report-preview-heading{max-width:760px;margin:0 0 1.4rem;color:var(--white);font-size:clamp(1.4rem,2.8vw,2rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
     .report-doc{max-width:640px;margin:0;padding:1.6rem;border:1px solid var(--line);background:rgba(2,7,13,.7);font-size:14px;line-height:1.6}
     .report-doc-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem}
@@ -279,14 +312,13 @@
     .report-doc-value.red{color:var(--red)}
     .report-doc-note{margin:.85rem 0 0;color:var(--muted);font-size:12px;line-height:1.6;font-style:italic}
     .report-preview-badge{display:inline-block;margin-top:1.25rem;padding:.5rem .8rem;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.06);color:var(--green);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-    .site-attestation{padding:4rem 0 2rem;border-top:1px solid var(--line)}
-    .site-attestation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
-    .site-attestation-card{min-width:0;padding:1.75rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
-    .site-attestation-card h2{margin:0 0 .9rem;color:var(--white);font-size:17px;font-weight:600;line-height:1.3}
-    .site-attestation-card p{margin:.75rem 0 0;color:#a8b7c5;font-size:14px;line-height:1.7}
+    .site-attestation{padding:3.5rem 0 1rem;border-top:1px solid var(--line)}
+    .site-attestation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
+    .site-attestation-card{min-width:0;padding:1.6rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
+    .site-attestation-card h2{margin:0 0 .8rem;color:var(--white);font-size:15px;font-weight:600;line-height:1.35}
+    .site-attestation-card p{margin:.7rem 0 0;color:#a8b7c5;font-size:13px;line-height:1.65}
     .site-attestation-card strong{color:var(--white)}
     .site-attestation-card a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
-    .site-attestation-wide{grid-column:1/-1}
     .site-skip-link{position:absolute;z-index:20;top:.5rem;left:.5rem;padding:.6rem .8rem;transform:translateY(-160%);border:1px solid #38bdf8;background:#02070d;color:#fff}
     .site-skip-link:focus{transform:translateY(0)}
     a:focus-visible{outline:2px solid #7dd3fc;outline-offset:4px}
@@ -298,7 +330,12 @@
       .simulation-card:not(:last-child)::after{content:"↓";top:auto;right:1rem;bottom:-1.1rem;transform:none}
       .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 0;padding:2rem 0}
       .benchmark:nth-child(3){border-left:0}
-      .engine-model-grid{gap:1rem}
+      .section-grid{gap:1rem}
+      .fusion-inputs{grid-template-columns:1fr;gap:1rem}
+      .fusion-input::after{content:""}
+      .fusion-outputs{grid-template-columns:1fr;gap:1rem}
+      .fusion-output::before{content:""}
+      .site-attestation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .safeharbor-flow{grid-template-columns:1fr}
     }
     @media(max-width:760px){
@@ -306,7 +343,7 @@
       .bar{gap:1rem;align-items:flex-start;padding:1.25rem 0;flex-direction:column}
       nav{gap:1rem;flex-wrap:wrap}
       .hero{padding:3.5rem 0 2.5rem;padding-left:1.25rem}
-      .hero h1{line-height:1.02;font-size:clamp(2rem,9vw,3.5rem)}
+      .hero h1{line-height:1.04;font-size:clamp(2rem,9vw,3.5rem)}
       .hero p{font-size:15px;padding-left:1rem}
       .hero-title-followup{display:block}
       .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 0}
@@ -314,23 +351,24 @@
       .label{font-size:11px}
       .benchmark{padding:0 .75rem}
       .benchmark:first-child,.benchmark:nth-child(3){padding-left:0;border-left:0}
-      .engine-model-grid{grid-template-columns:1fr}
-      .engine-model-heading,.simulation-heading{font-size:clamp(1.4rem,5vw,2rem)}
-      .engine-model-intro,.simulation-intro{font-size:14px}
-      .engine-model-card h3,.simulation-card h3{font-size:15px}
-      .engine-model-card p,.simulation-card p{font-size:13px}
-      .engine-model-audience{grid-template-columns:1fr}
+      .section-grid{grid-template-columns:1fr}
+      .section-heading,.simulation-heading{font-size:clamp(1.4rem,5vw,2rem)}
+      .section-intro,.simulation-intro{font-size:14px}
+      .section-card h3,.simulation-card h3{font-size:15px}
+      .section-card p,.simulation-card p{font-size:13px}
+      .section-audience{grid-template-columns:1fr}
       .filter-grid{grid-template-columns:1fr}
       .filter{font-size:13px}
       .report-doc{padding:1.2rem}
       .report-doc-header{flex-direction:column;gap:.5rem}
       .report-doc-meta{text-align:left}
       .site-attestation-grid{grid-template-columns:1fr}
-      .site-attestation-wide{grid-column:auto}
       .cta{margin-top:3rem;padding:3rem 0}
       .cta h2{font-size:clamp(1.7rem,7vw,2.5rem)}
       .safeharbor-flow{grid-template-columns:1fr}
       .cta-contact{align-items:flex-start;flex-direction:column;gap:1rem}
+      .footer-grid{grid-template-columns:1fr;gap:1.25rem}
+      .footer-links{justify-content:flex-start}
       footer{padding-bottom:2rem}
     }
   </style>
@@ -345,6 +383,7 @@
     </a>
     <nav aria-label="Primary navigation">
       <a href="/?v=ef8199a" aria-current="page">Overview</a>
+      <a href="/engine/">Engine</a>
       <a href="/about/?v=e295a65">About</a>
       <a href="/contact">Reach Us</a>
       <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security</a>
@@ -353,36 +392,83 @@
 
   <main id="main-content">
     <section class="lane hero">
-      <h1>Catch missed postpartum follow-ups <span class="hero-title-followup">before they affect <span class="accent">your HEDIS scores.</span></span></h1>
-      <p>Retrospective review of past records to identify missed 72-hour and Day 10 blood pressure rechecks, and close Day 7–84 postpartum care gaps within 48 hours. Read-only. No EHR write-back. No interruptive alerts. No diagnosis. Patient data never leaves your clinic.</p>
+      <h1>Your practice may be missing <span class="hero-title-followup">postpartum follow-ups. <span class="accent">This finds them.</span></span></h1>
+      <p>Pallas Engine reviews your past records, catches missed 72-hour and Day 10 blood pressure rechecks, and flags Day 7–84 HEDIS care gaps — then delivers a summary PDF within 48 hours.</p>
+      <p class="hero-sub">Built on a tri-modal review engine that cross-checks three independent data streams, so a gap is only flagged when the documentation truly supports it. Read-only. No alerts. No EHR write-back. Patient data never leaves your clinic.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
       <div class="benchmark"><span class="metric">48 HOURS</span><span class="label">Care-gap summary delivered</span></div>
+      <div class="benchmark"><span class="metric">$0 COST</span><span class="label">First audit is complimentary</span></div>
       <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back or alerts</span></div>
       <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">Patient data never leaves clinic</span></div>
-      <div class="benchmark"><span class="metric">$0 COST</span><span class="label">Safe Harbor CSV audit</span></div>
     </section>
 
-    <section class="lane engine-model" aria-labelledby="engine-model-heading">
-      <p class="engine-model-kicker">02 // WHAT WE REVIEW</p>
-      <h2 class="engine-model-heading" id="engine-model-heading">Two clinical windows, documented in your export.</h2>
-      <p class="engine-model-intro">Pallas Engine checks your de-identified CSV export against two postpartum care-gap windows. We look at what's documented—not what's missing from the record alone.</p>
-      <div class="engine-model-grid">
-        <article class="engine-model-card">
+    <section class="lane section" aria-labelledby="fusion-heading">
+      <p class="section-kicker">02 // THE ENGINE</p>
+      <h2 class="section-heading" id="fusion-heading">Three data streams. One review. No guessing.</h2>
+      <p class="section-intro">Pallas Engine is built on tri-modal divergence detection: it cross-checks clinical documentation against vitals and timeline before calling anything a gap. A finding only surfaces when the streams agree the documentation supports it — and every finding keeps its reasoning visible.</p>
+      <div class="fusion" aria-label="Tri-modal fusion diagram">
+        <div class="fusion-inputs">
+          <div class="fusion-input">
+            <span class="fusion-input-tag">STREAM 1 // DOCUMENTATION</span>
+            <h3>What was recorded</h3>
+            <p>Conditions, procedures, and encounters from your de-identified export — coded with SNOMED and ICD-10, linked to each delivery.</p>
+          </div>
+          <div class="fusion-input">
+            <span class="fusion-input-tag">STREAM 2 // VITALS</span>
+            <h3>What was measured</h3>
+            <p>Blood-pressure readings (LOINC 8480-6 / 8462-4) inside the configured window. Malformed or out-of-range values are rejected, never guessed.</p>
+          </div>
+          <div class="fusion-input">
+            <span class="fusion-input-tag">STREAM 3 // TIMELINE</span>
+            <h3>When it happened</h3>
+            <p>Relative day offsets from delivery. Each record is checked against the 72h–Day 10 recheck window and the Day 7–84 follow-up window.</p>
+          </div>
+        </div>
+        <div class="fusion-core">
+          <span class="fusion-core-tag">FUSION CORE // WINDOW EVALUATION</span>
+          <h3>Cross-check, then classify</h3>
+          <p>Each delivery is evaluated against both care-gap windows. Invalid or incomplete data is quarantined before results are produced — an unmatched record is never counted as evidence of missed care.</p>
+          <code>fail-closed: unknown ≠ absent ≠ normal</code>
+        </div>
+        <div class="fusion-outputs">
+          <div class="fusion-output routine">
+            <span class="fusion-output-tag">COMPLETE</span>
+            <p>Documented, validated, and within window. No action needed.</p>
+          </div>
+          <div class="fusion-output watch">
+            <span class="fusion-output-tag">APPROACHING</span>
+            <p>Window still open or nearly closed. Your team can act before the gap closes.</p>
+          </div>
+          <div class="fusion-output critical">
+            <span class="fusion-output-tag">GAP FOUND</span>
+            <p>No qualifying record inside a closed window. Surfaces in the summary with its full reasoning.</p>
+          </div>
+        </div>
+      </div>
+      <p class="fusion-note">Retrospective documentation review only. Classifications describe what your records show — not a diagnosis, and not proof that care was or wasn't given. <a href="/engine/" style="color:#38bdf8;text-decoration:underline;text-underline-offset:3px">See the full engine documentation →</a></p>
+    </section>
+
+    <section class="lane section section-green" aria-labelledby="engine-model-heading">
+      <p class="section-kicker" style="color:var(--green)">03 // WHAT WE REVIEW</p>
+      <h2 class="section-heading" id="engine-model-heading">Two clinical windows, documented in your export.</h2>
+      <p class="section-intro">The same fail-closed review logic is applied retrospectively to your postpartum export. We look at what's documented — not what's missing from the record alone.</p>
+      <div class="section-grid">
+        <article class="section-card">
           <h3>72h–Day 10 Blood Pressure Recheck</h3>
           <p>Identifies deliveries where no qualifying BP reading was documented in the critical 72-hour to 10-day postpartum window.</p>
         </article>
-        <article class="engine-model-card">
+        <article class="section-card">
           <h3>HEDIS Day 7–84 Follow-Up</h3>
           <p>Flags patients approaching or past the HEDIS postpartum care follow-up window, so your team can intervene before the gap closes.</p>
         </article>
-        <article class="engine-model-card">
+        <article class="section-card">
           <h3>Data Completeness</h3>
           <p>Invalid, malformed, or incomplete source records are rejected before review—not guessed or imputed. You see exactly what was and wasn't documented.</p>
         </article>
       </div>
-      <div class="engine-model-audience">
+      <div class="section-audience">
         <article>
           <h3>For OB/GYN clinical teams</h3>
           <p>Review findings with documented reasoning and data-source limits. Your team decides which patients warrant outreach—no interruptive alerts, no diagnosis.</p>
@@ -392,14 +478,14 @@
           <p>Track HEDIS windows and catch missed follow-ups before they affect quality scores and reimbursement. 48-hour turnaround on every audit.</p>
         </article>
       </div>
-      <p class="engine-model-boundary">Retrospective review of past records only. No diagnosis, interruptive alerts, or automatic work assignment.</p>
+      <p class="section-foot">Retrospective review of past records only. No diagnosis, interruptive alerts, or automatic work assignment.</p>
     </section>
 
 
-    <section class="lane engine-simulation" aria-labelledby="simulation-heading">
+    <section class="lane example-section" aria-labelledby="simulation-heading">
       <div class="simulation-header">
         <div>
-              <p class="simulation-kicker">03 // POSTPARTUM REVIEW EXAMPLE</p>
+              <p class="simulation-kicker">04 // POSTPARTUM REVIEW EXAMPLE</p>
               <h2 class="simulation-heading" id="simulation-heading">What a Day 45 postpartum review looks like.</h2>
               <p class="simulation-intro">This sample scenario shows what a postpartum follow-up review result looks like using synthetic data. No patient information is used.</p>
         </div>
@@ -456,7 +542,7 @@
     </section>
 
     <section class="lane filters" aria-label="Postpartum review parameters">
-      <p class="section-label">04 // REVIEW PARAMETERS</p>
+      <p class="section-label">05 // REVIEW PARAMETERS</p>
       <div class="filter-grid">
         <div class="filter"><strong>BP Recheck Window:</strong> 72 hours–Day 10 postpartum</div>
         <div class="filter"><strong>HEDIS Follow-Up:</strong> Day 7–84 postpartum care visit</div>
@@ -466,7 +552,7 @@
     </section>
 
     <section class="lane report-preview" aria-label="Care-gap summary preview">
-      <p class="section-label">05 // WHAT YOU RECEIVE</p>
+      <p class="section-label">06 // WHAT YOU RECEIVE</p>
       <h2 class="report-preview-heading">A care-gap summary your team can act on.</h2>
       <div class="report-doc" aria-label="Sample care-gap summary document">
         <div class="report-doc-header">
@@ -535,35 +621,27 @@
     </section>
 
     <section class="lane site-attestation" id="security-attestation" aria-labelledby="attestation-title">
-      <p class="section-label">06 // SECURITY &amp; REGULATORY</p>
+      <p class="section-label">07 // BUILT TO BE TRUSTED</p>
       <div class="site-attestation-grid">
         <article class="site-attestation-card">
-          <h2 id="attestation-title">Does this replace our EHR?</h2>
-          <p>No. Pallas is read-only. It never writes back to your system. No diagnosis, triage, interruptive alert, treatment recommendation, or EHR write-back is claimed.</p>
+          <h2 id="attestation-title">Read-only by design.</h2>
+          <p>Pallas never writes back to your EHR and never fires an alert. Findings cover past records only — your team decides what to review and when.</p>
         </article>
         <article class="site-attestation-card">
-          <h2>Will this interrupt our clinicians?</h2>
-          <p>No. Findings cover past records only. No alerts fire. Your team decides what to review and when.</p>
+          <h2>Data stays with you.</h2>
+          <p><strong>Patient data never leaves your clinic environment.</strong> Identifiers are removed before export, and clinical values never appear in audit output.</p>
         </article>
         <article class="site-attestation-card">
-          <h2>Will patient data leave our system?</h2>
-          <p><strong>No.</strong> Patient identifiers are encrypted in logs. Clinical values and notes never appear in audit output. The system is designed so patient data stays within your approved environment.</p>
-        </article>
-        <article class="site-attestation-card">
-          <h2>Is this an FDA-regulated medical device?</h2>
-          <p>No. Pallas is a documentation review tool, not a medical device. 21st Century Cures Act §3060 non-device framing is preliminary engineering context—not a legal determination, FDA clearance, or production approval.</p>
-        </article>
-        <article class="site-attestation-card site-attestation-wide">
-          <h2>What testing has been done?</h2>
-          <p>The test suite checks software behavior, not clinical validity. The MIMIC-IV source audit covered 100 patients as a data inventory only—not outcome or representativeness validation. Outpatient thresholds are preliminary, pending clinical review.</p>
-          <p>See the <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security brief</a> for full architecture, sponsor gates, and regulatory limitations.</p>
+          <h2>Honest about limits.</h2>
+          <p>Not a medical device — retrospective documentation review under 21st Century Cures Act §3060 (preliminary engineering context, not a legal determination). Tests verify software behavior, not clinical validity.</p>
+          <p><a href="/compliance-security/?v=security-with-own-line-20261206">Full Compliance &amp; Security brief →</a></p>
         </article>
       </div>
     </section>
 
     <section class="lane cta" aria-label="Safe Harbor and research collaboration">
       <div class="cta-intro">
-        <p class="cta-kicker">07 // COMPLIMENTARY $0 AUDIT</p>
+        <p class="cta-kicker">08 // COMPLIMENTARY $0 AUDIT</p>
         <h2>Start with a no-cost review of your postpartum care gaps.</h2>
         <p class="cta-copy">No EHR integration required. Tell us about your practice and we’ll send you a de-identification checklist. Your clinic exports a CSV, we review it, and you receive a care-gap summary PDF within 48 hours.</p>
       </div>
@@ -592,7 +670,23 @@
   </main>
 
   <footer class="lane">
-    <p class="footer-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        THE PALLAS ENGINE
+        <span>Guardian Clinical Informatics, LLC · Lancaster, CA</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Overview</a>
+        <a href="/engine/">Engine</a>
+        <a href="/about/">About</a>
+        <a href="/contact">Reach Us</a>
+        <a href="/compliance-security/">Compliance &amp; Security</a>
+        <a href="mailto:support@theclinicalengine.com">support@</a>
+        <a href="mailto:security@theclinicalengine.com">security@</a>
+        <a href="mailto:mensah@theclinicalengine.com">mensah@</a>
+      </div>
+      <p class="footer-note">Retrospective documentation review under 21st Century Cures Act § 3060. Non-device framing is preliminary engineering context — not a legal determination, FDA clearance, or production approval.</p>
+    </div>
   </footer>
 
 </body>
