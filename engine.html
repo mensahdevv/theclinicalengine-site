@@ -1,0 +1,226 @@
+---
+permalink: /engine/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Engine | Pallas Engine — Tri-Modal Retrospective Review</title>
+  <meta name="description" content="How the Pallas Engine works: tri-modal divergence detection, fail-closed validation, care-window evaluation, and the Safe Harbor CSV pipeline. Documentation review only — not a medical device.">
+  <meta name="theme-color" content="#050b12">
+  <link rel="canonical" href="https://theclinicalengine.com/engine/">
+  <link rel="icon" href="/favicon.ico?v=search-icon-20261220" sizes="48x48" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png?v=share-preview-20261220">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=share-preview-20261220">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pallas Engine">
+  <meta property="og:title" content="The Engine | Pallas Engine">
+  <meta property="og:description" content="How the Pallas Engine works: tri-modal divergence detection, fail-closed validation, and the Safe Harbor CSV pipeline.">
+  <meta property="og:url" content="https://theclinicalengine.com/engine/">
+  <meta property="og:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Pallas Engine tri-modal review architecture.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Engine | Pallas Engine">
+  <meta name="twitter:description" content="Tri-modal divergence detection, fail-closed validation, and the Safe Harbor CSV pipeline.">
+  <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
+  <link rel="stylesheet" href="/assets/site.css?v=9cb05e1">
+</head>
+<body class="site-body">
+  <a class="site-skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-shell site-header-inner">
+      <a class="site-brand" href="/" aria-label="Pallas Engine home">
+        <img class="site-brand-mark" src="/assets/favicon.svg?v=8794543" alt="" aria-hidden="true">
+        <span>THE <span class="site-brand-accent">PALLAS</span> ENGINE</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Overview</a>
+        <a href="/engine/" aria-current="page">Engine</a>
+        <a href="/about/">About</a>
+        <a href="/contact">Reach Us</a>
+        <a href="/compliance-security/">Compliance &amp; Security</a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-shell site-main doc" id="main-content">
+    <section class="site-hero">
+      <p class="site-eyebrow">01 / ARCHITECTURE</p>
+      <h1>The engine, <span>explained.</span></h1>
+      <p>Pallas Engine is a tri-modal review system: it fuses documentation, vitals, and timeline data, then classifies each postpartum record against two care-gap windows. Every rule is deterministic, every failure is explicit, and every output keeps its reasoning. This page documents how — in the open.</p>
+    </section>
+
+    <section class="doc-section" aria-labelledby="pipeline-heading">
+      <p class="doc-kicker">02 // THE PIPELINE</p>
+      <h2 class="doc-heading" id="pipeline-heading">From CSV export to care-gap summary.</h2>
+      <p class="doc-copy">The retrospective audit path runs in four deterministic stages. No network calls, no EHR connection, no machine-learning inference — pure, auditable rules over your de-identified export.</p>
+      <div class="doc-flow" aria-label="Four-stage audit pipeline">
+        <div class="doc-flow-step">
+          <span class="doc-flow-tag">STAGE 1</span>
+          <h3>Ingest</h3>
+          <p>Parse the Safe Harbor CSV or FHIR export. Every row is validated against a strict schema: resource type, patient ID, delivery link, day offset, code system, and value format.</p>
+        </div>
+        <div class="doc-flow-step">
+          <span class="doc-flow-tag">STAGE 2</span>
+          <h3>Validate</h3>
+          <p>Malformed rows are rejected before evaluation — not silently dropped, not guessed at. BP readings require UCUM <code>mm[Hg]</code>; conditions and procedures must link to an encounter.</p>
+        </div>
+        <div class="doc-flow-step">
+          <span class="doc-flow-tag">STAGE 3</span>
+          <h3>Evaluate</h3>
+          <p>Each delivery is checked against both care-gap windows using your clinic's approved code allowlist. An empty allowlist fails closed — no postpartum metrics are reported, never zero gaps.</p>
+        </div>
+        <div class="doc-flow-step">
+          <span class="doc-flow-tag">STAGE 4</span>
+          <h3>Report</h3>
+          <p>Aggregate counts, data-quality status, and per-window results are rendered as a summary PDF — with a ruleset version and SHA-256 config fingerprints for traceability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="windows-heading">
+      <p class="doc-kicker">03 // CARE-GAP WINDOWS</p>
+      <h2 class="doc-heading" id="windows-heading">Two windows. Strict rules. No open-window guessing.</h2>
+      <p class="doc-copy">Both windows are evaluated only when the review cutoff has <strong>strictly passed</strong> the window's end. While a window is still open, the engine reports zero missed records for it — absence inside an open window is not evidence of a gap.</p>
+      <div class="doc-grid two">
+        <div class="doc-cell">
+          <h3>72h–Day 10 Blood Pressure Recheck</h3>
+          <p>Counts a valid recheck only when a complete BP panel (systolic + diastolic, LOINC <code>8480-6</code> / <code>8462-4</code>, UCUM <code>mm[Hg]</code>) is documented inside the window. Missed rechecks are counted only after Day 10 has strictly passed. Open windows contribute zero.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>HEDIS Day 7–84 Postpartum Follow-Up</h3>
+          <p>A qualifying visit must match your clinic's approved code allowlist (e.g. ICD-10-CM <code>Z39.2</code>) — an encounter alone never qualifies. An empty allowlist fails closed: the metric is reported unavailable, never zero.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="failclosed-heading">
+      <p class="doc-kicker">04 // FAIL-CLOSED DESIGN</p>
+      <h2 class="doc-heading" id="failclosed-heading">Unknown is never absent. Absent is never normal.</h2>
+      <p class="doc-copy">The engine's core safety property: it cannot produce a confident-looking wrong answer. Every failure mode resolves to an explicit "unknown" state that stays visible in the output — it never becomes a zero, a normal, or a silent drop.</p>
+      <div class="doc-grid">
+        <div class="doc-cell">
+          <h3>Schema validation</h3>
+          <p>Rows missing required fields, wrong code systems, or malformed values are rejected with an explicit error. A rejected export stops the run — it does not produce partial results.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Empty allowlists</h3>
+          <p>The default code allowlist is empty. An empty allowlist means "unconfigured" — the engine reports metrics unavailable rather than assuming no gaps exist.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Open windows</h3>
+          <p>A care-gap window that has not yet closed contributes zero missed records. The engine never counts a patient as missed while they still have time to complete the visit.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Unlinked records</h3>
+          <p>Conditions and procedures must link to a delivery encounter and patient. Orphaned records are quarantined, not attributed by guesswork.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Completeness attestation</h3>
+          <p>Postpartum metrics require an explicit <code>--source-complete</code> attestation that the export covers the relevant records. Without it, metrics remain unavailable.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Deterministic output</h3>
+          <p>Same input, same output — every run. No randomness, no model drift, no network dependency. The seeded cohort reproduces identical results on every run.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="csv-heading">
+      <p class="doc-kicker">05 // THE SAFE HARBOR CSV</p>
+      <h2 class="doc-heading" id="csv-heading">One file. Twelve columns. No dates, no identifiers.</h2>
+      <p class="doc-copy">Your clinic exports a de-identified CSV using relative day offsets from delivery — <code>0</code> is delivery day, <code>+4</code> and <code>+42</code> are postpartum days. No calendar dates. No patient names. No direct identifiers. Each row is one coded resource.</p>
+      <div class="doc-grid two">
+        <div class="doc-cell">
+          <h3>Schema</h3>
+          <p><code>resource_type, id, patient_id, delivery_id, encounter_id, day_offset, code_system, code, status, value, unit, location_ref</code></p>
+          <p style="margin-top:.6rem">Allowed resource types: Encounter, Condition, Procedure, Observation. BP component rows use LOINC <code>8480-6</code> (systolic) or <code>8462-4</code> (diastolic) with the numeric reading in <code>value</code> and UCUM <code>mm[Hg]</code> in <code>unit</code>.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Why Safe Harbor works here</h3>
+          <p>Removing all 18 HIPAA identifier categories and using relative day offsets produces a de-identified export that generally does not require a Business Associate Agreement. Your privacy staff or counsel must verify before sending — the engine does not make that determination for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="profiles-heading">
+      <p class="doc-kicker">06 // CLINICAL PROFILES</p>
+      <h2 class="doc-heading" id="profiles-heading">Configurable thresholds. Honest about what's calibrated.</h2>
+      <p class="doc-copy">The engine ships with two clinical profiles. One is the inpatient acute-care path used for the original divergence-detection research. The other is the outpatient OB/GYN clinic path used for the postpartum audit — and its timing parameters are <strong>explicitly marked as placeholders pending clinical advisor review</strong>.</p>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Inpatient Acute</th>
+            <th>Outpatient Clinic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BP recheck window</strong></td>
+            <td>72h–Day 10 (L&amp;D timeline)</td>
+            <td>72h–Day 10 postpartum</td>
+          </tr>
+          <tr>
+            <td><strong>HEDIS follow-up</strong></td>
+            <td>N/A (acute care)</td>
+            <td>Day 7–84 postpartum</td>
+          </tr>
+          <tr>
+            <td><strong>Confirmation window</strong></td>
+            <td>15 min</td>
+            <td><span class="doc-status amber">240 min — placeholder</span></td>
+          </tr>
+          <tr>
+            <td><strong>Vitals persistence</strong></td>
+            <td>30 min</td>
+            <td><span class="doc-status amber">480 min — placeholder</span></td>
+          </tr>
+          <tr>
+            <td><strong>Target medications</strong></td>
+            <td>IV magnesium sulfate, labetalol</td>
+            <td>Oral labetalol &amp; nifedipine (verified RxNorm SCD codes)</td>
+          </tr>
+          <tr>
+            <td><strong>Status</strong></td>
+            <td><span class="doc-status">Research baseline</span></td>
+            <td><span class="doc-status amber">Pending OB/GYN calibration</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="doc-copy" style="margin-top:1rem">Outpatient thresholds are preliminary engineering parameters, not approved clinical thresholds. Clinical co-author adjudication must define how subsequent readings resolve earlier severe-range windows in ambulatory practice before these settings are used operationally.</p>
+    </section>
+
+    <section class="doc-section" aria-labelledby="limits-heading">
+      <p class="doc-kicker">07 // WHAT THIS IS NOT</p>
+      <h2 class="doc-heading" id="limits-heading">Stated plainly, once.</h2>
+      <div class="doc-grid two">
+        <div class="doc-cell">
+          <h3>Not a medical device</h3>
+          <p>Pallas is retrospective documentation review under 21st Century Cures Act §3060. This is preliminary engineering context — not a legal determination, FDA clearance, or production approval.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Not clinically validated</h3>
+          <p>The test suite (179 tests) checks software behavior, not clinical validity. Outcomes, sensitivity, and representativeness have not been established. MIMIC-IV audit covered 100 patients as a data inventory only.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Not a live system</h3>
+          <p>No EHR connection, no PHI processing, no production deployment. The public site is a documentation review prototype using synthetic data. Real-data shadow deployment requires all Day-0 gates signed.</p>
+        </div>
+        <div class="doc-cell">
+          <h3>Not a replacement</h3>
+          <p>No diagnosis, triage, interruptive alert, treatment recommendation, or EHR write-back is claimed or performed. Your team verifies every finding in the EHR before clinical action.</p>
+        </div>
+      </div>
+      <p class="doc-copy" style="margin-top:1.25rem">Full architecture, sponsor gates, and regulatory limitations: <a href="/compliance-security/">Compliance &amp; Security</a> · <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/FDA_CDS_SELF_ASSESSMENT.md">FDA CDS self-assessment</a> · <a href="https://github.com/mensahdevv/maternal_fusion_engine/blob/main/docs/ENGINE_RUN_DIGEST.md">Engine run digest</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-shell">
+      <p class="site-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
+    </div>
+  </footer>
+</body>
+</html>
