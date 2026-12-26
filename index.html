@@ -436,8 +436,7 @@
     }
     .log-lane.owl-revealed .log-heading,
     .log-lane.owl-revealed #pallas-canvas,
-    .log-lane.owl-revealed .log-footer,
-    .log-lane.owl-revealed #diagnostic-report{
+    .log-lane.owl-revealed .log-footer{
       opacity:0;
       transform:translateY(-8px);
     }
@@ -572,14 +571,10 @@
     }
     #diagnostic-report{
       display:none;
-      border-top:1px dashed var(--green);
-      margin-top:1.5rem;
-      padding-top:1rem;
-      overflow-wrap:anywhere;
-      color:var(--green);
-      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-      font-size:11px;
-      line-height:1.5;
+      margin-top:1rem;
+    }
+    .log-lane.owl-revealed #diagnostic-report{
+      display:block;
     }
     @keyframes cinematicIn{
       from{opacity:0;transform:translateY(14px)}
@@ -744,7 +739,7 @@
       #pallas-canvas{font-size:9px;line-height:1.2}
       #pallas-canvas .log-entry{min-height:0;padding:.08rem .2rem;line-height:1.15}
       #pallas-canvas .log-break{display:none}
-      #diagnostic-report{display:none !important}
+      
       #ascii-owl{top:2.25rem;width:100%;min-height:0;height:calc(100% - 2.25rem);padding-right:0}
       #ascii-owl .owl-hud{width:min(360px,90%)}
       .control-lane{padding:.4rem .25rem 0}
@@ -808,14 +803,18 @@
                 <pre aria-live="polite"><code id="pallas-canvas"></code></pre>
                 <div class="log-footer"><span>SYNTHETIC TRACE / NO PATIENT INFO</span><span id="stream-tail">SCROLL TO REVIEW</span></div>
               </div>
-              <div id="diagnostic-report" style="display:none;border-top:1px dashed #10b981;margin-top:1.5rem;padding-top:1rem;color:#10b981;font-family:monospace;font-size:11px;line-height:1.5;box-sizing:border-box;">
-                <div>[LOCAL_AUDIT_REPORT] SYNTHETIC POSTPARTUM DIGEST COMPLETE</div>
-                <div>──────────────────────────────────────────────────────────────────</div>
-                <div>SOURCE :: COMPLETE SYNTHETIC FHIR BUNDLE / NO PATIENT DATA</div>
-                <div>BP_RECHECK :: MISSED = 1 / NO VALID BP IN DAY 3–10 WINDOW</div>
-                <div>HEDIS_DAY_45 :: APPROACHING = TRUE / OVERDUE = FALSE</div>
-                <div>LIMITS :: SCHEDULE STATUS NOT EVALUATED / NO PATIENT ALERT OR EHR WRITE-BACK</div>
-                <div>REVIEW_STATE :: RETROSPECTIVE AGGREGATE / HUMAN REVIEW</div>
+              <div id="diagnostic-report">
+                <div style="border:1px solid rgba(16,185,129,.4);border-radius:4px;padding:1.5rem;background:rgba(16,185,129,.04);">
+                  <div style="color:#10b981;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;font-weight:600;">Result</div>
+                  <div style="color:#f8fafc;font-size:15px;line-height:1.7;margin-bottom:1.25rem;">
+                    <strong style="color:#f87171;">1 patient</strong> missed her 72-hour blood pressure recheck after delivery.<br>
+                    She is now <strong style="color:#f59e0b;">approaching her HEDIS deadline</strong> without a qualifying follow-up visit.
+                  </div>
+                  <div style="color:#94a3b8;font-size:13px;line-height:1.6;border-top:1px solid rgba(30,41,59,.9);padding-top:1rem;">
+                    Your team reviews the summary and decides whether to reach out.<br>
+                    No alert was sent. No order was created. No EHR was modified.
+                  </div>
+                </div>
               </div>
               <div id="ascii-owl" aria-label="Pallas Engine decorative illustration" aria-hidden="true">
                 <svg style="display:none" viewBox="0 0 520 420" role="img" aria-label="HUD line-art owl holding an olive sprig">
