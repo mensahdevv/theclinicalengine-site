@@ -397,15 +397,15 @@
   <main id="main-content">
     <section class="lane hero">
       <h1>Your practice may be missing <span class="hero-title-followup">postpartum follow-ups. <span class="accent">This finds them.</span></span></h1>
-      <p>Pallas Engine reviews your past records, catches missed 72-hour and Day 10 blood pressure rechecks, and flags Day 7–84 HEDIS care gaps — then delivers a summary PDF within 48 hours.</p>
-      <p class="hero-sub">"Documentation review" means this: your clinic sends us a de-identified CSV export of past records. We check those records against two postpartum care-gap windows. We do not connect to your EHR, monitor patients, or access live data. Read-only. No alerts. No EHR write-back. Patient data never leaves your clinic.</p>
+      <p>Pallas Engine reviews postpartum documentation through athenahealth, catches missed 72-hour and Day 10 blood pressure rechecks, and flags Day 7–84 HEDIS care gaps — then delivers a summary within 48 hours.</p>
+      <p class="hero-sub">Read-only review of past documentation. No interruptive alerts. No EHR write-back. No diagnosis. Patient data stays within your clinic environment.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
       <div class="benchmark"><span class="metric">48 HOURS</span><span class="label">Care-gap summary delivered</span></div>
       <div class="benchmark"><span class="metric">$0 COST</span><span class="label">First audit is complimentary</span></div>
       <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back or alerts</span></div>
-      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">Patient data never leaves clinic</span></div>
+      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">Data stays in your environment</span></div>
     </section>
 
     <section class="lane cta-inline" aria-label="Quick start">
@@ -415,18 +415,18 @@
     <section class="lane section" aria-labelledby="fusion-heading">
       <p class="section-kicker">02 // THE ENGINE</p>
       <h2 class="section-heading" id="fusion-heading">Three data streams. One review. No guessing.</h2>
-      <p class="section-intro">Pallas Engine cross-checks three data sources from your clinic's past-records export — diagnoses and procedures, blood-pressure readings, and visit timelines — before calling anything a gap. A finding only appears when all three sources agree the documentation supports it, and every finding keeps its reasoning visible.</p>
+      <p class="section-intro">Pallas Engine cross-checks three data sources from your athenahealth documentation — conditions and procedures, blood-pressure readings, and encounter timelines — before calling anything a gap. A finding only appears when all three sources agree the documentation supports it, and every finding keeps its reasoning visible.</p>
       <div class="fusion" aria-label="Tri-modal fusion diagram">
         <div class="fusion-inputs">
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 1 // DOCUMENTATION</span>
             <h3>What was recorded</h3>
-            <p>Conditions, procedures, and encounters from your de-identified export — each linked to a specific delivery.</p>
+            <p>Conditions, procedures, and encounters from your EHR — each linked to a specific delivery.</p>
           </div>
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 2 // VITALS</span>
             <h3>What was charted</h3>
-            <p>Blood-pressure readings already recorded in your export. Malformed or out-of-range values are rejected, never guessed.</p>
+            <p>Blood-pressure readings already charted in the record. Malformed or out-of-range values are rejected, never guessed.</p>
           </div>
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 3 // TIMELINE</span>
@@ -437,7 +437,7 @@
         <div class="fusion-core">
           <span class="fusion-core-tag">FUSION CORE // WINDOW EVALUATION</span>
           <h3>Cross-check, then review</h3>
-          <p>Each delivery in your export is checked against both care-gap windows. Invalid or incomplete data is set aside before results are produced — an unmatched record is never counted as evidence of missed care.</p>
+          <p>Each delivery is checked against both care-gap windows. Invalid or incomplete data is set aside before results are produced — an unmatched record is never counted as evidence of missed care.</p>
           <code>unknown is never treated as absent or normal</code>
         </div>
         <div class="fusion-outputs">
@@ -455,13 +455,13 @@
           </div>
         </div>
       </div>
-      <p class="fusion-note">Retrospective documentation review only. Classifications describe what your records show — not a diagnosis, and not proof that care was or wasn't given. <a href="/engine/" style="color:#38bdf8;text-decoration:underline;text-underline-offset:3px">See the full engine documentation →</a></p>
+      <p class="fusion-note">Retrospective documentation review only. Findings describe what your records show — not a diagnosis, and not proof that care was or wasn't given. <a href="/engine/" style="color:#38bdf8;text-decoration:underline;text-underline-offset:3px">See the full engine documentation →</a></p>
     </section>
 
     <section class="lane section section-green" aria-labelledby="engine-model-heading">
       <p class="section-kicker" style="color:var(--green)">03 // WHAT WE REVIEW</p>
-      <h2 class="section-heading" id="engine-model-heading">Two clinical windows, documented in your export.</h2>
-      <p class="section-intro">The same fail-closed review logic is applied retrospectively to your postpartum export. We look at what's documented — not what's missing from the record alone.</p>
+      <h2 class="section-heading" id="engine-model-heading">Two clinical windows. One documentation review.</h2>
+      <p class="section-intro">The same fail-closed review logic is applied to your postpartum documentation. We look at what's charted — not what's missing from the record alone.</p>
       <div class="section-grid">
         <article class="section-card">
           <h3>72h–Day 10 Blood Pressure Recheck</h3>
@@ -637,7 +637,7 @@
         </article>
         <article class="site-attestation-card">
           <h2>Data stays with you.</h2>
-          <p><strong>Patient data never leaves your clinic environment.</strong> Identifiers are removed before export, and clinical values never appear in audit output.</p>
+          <p><strong>Patient data never leaves your clinic environment.</strong> Identifiers are stripped before processing, and clinical values never appear in audit output.</p>
         </article>
         <article class="site-attestation-card">
           <h2>Honest about limits.</h2>
@@ -647,22 +647,22 @@
       </div>
     </section>
 
-    <section class="lane cta" aria-label="Safe Harbor and research collaboration">
+    <section class="lane cta" aria-label="Free pilot audit and research collaboration">
       <div class="cta-intro">
-        <p class="cta-kicker">08 // COMPLIMENTARY $0 AUDIT</p>
+        <p class="cta-kicker">08 // COMPLIMENTARY $0 PILOT</p>
         <h2>Start with a no-cost review of your postpartum care gaps.</h2>
-        <p class="cta-copy">No EHR integration required. Tell us about your practice and we’ll send you a de-identification checklist. Your clinic exports a CSV, we review it, and you receive a care-gap summary PDF within 48 hours.</p>
+        <p class="cta-copy">For practices not yet connected through athenahealth, we offer a Safe Harbor pilot. Send us a de-identified export of past records and we’ll return a care-gap summary within 48 hours. No EHR integration required to get started.</p>
       </div>
-      <div class="safeharbor-flow" aria-label="Three-step Safe Harbor audit flow">
+      <div class="safeharbor-flow" aria-label="Three-step pilot audit flow">
         <article class="safeharbor-step">
-          <span class="safeharbor-step-index">STEP 1 // EXPORT</span>
-          <h3>De-Identified CSV Export</h3>
+          <span class="safeharbor-step-index">STEP 1 // SEND</span>
+          <h3>De-Identified Data Export</h3>
           <p>Your clinic removes all 18 HIPAA identifier categories and uses relative day offsets. A properly de-identified export generally does not require a BAA; your privacy staff or counsel must verify before sending.</p>
         </article>
         <article class="safeharbor-step">
           <span class="safeharbor-step-index">STEP 2 // REVIEW</span>
-          <h3>48-Hour Care-Gap Summary PDF</h3>
-          <p>Within 48 hours of receiving your complete export, we send back a care-gap summary PDF through your approved secure channel. The PDF shows missed BP rechecks, approaching HEDIS windows, and data-source status.</p>
+          <h3>48-Hour Care-Gap Summary</h3>
+          <p>Within 48 hours of receiving your data, we send back a care-gap summary through your approved secure channel. It shows missed BP rechecks, approaching HEDIS windows, and data-source status.</p>
         </article>
         <article class="safeharbor-step">
           <span class="safeharbor-step-index">STEP 3 // COLLABORATE</span>
@@ -671,8 +671,8 @@
         </article>
       </div>
       <div class="cta-contact">
-        <p class="cta-meta">SAFE HARBOR AUDIT FOR<br>OUTPATIENT OB/GYN PRACTICES</p>
-        <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Request your checklist →</a>
+        <p class="cta-meta">FREE PILOT AUDIT FOR<br>OUTPATIENT OB/GYN PRACTICES</p>
+        <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Get started →</a>
       </div>
     </section>
   </main>
