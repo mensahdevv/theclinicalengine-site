@@ -155,7 +155,7 @@
     .workflow-heading{max-width:760px;margin:0 0 1.5rem;color:var(--white);font-size:clamp(1.5rem,3vw,2.25rem);font-weight:400;letter-spacing:-.05em;word-spacing:-.12em;line-height:1.15}
     .workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
     .workflow-card{position:relative;min-width:0;padding:1.35rem;border:1px solid var(--line);background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
-    .workflow-card:not(:last-child)::after{content:"?";position:absolute;z-index:1;top:1.2rem;right:-.8rem;display:grid;width:1.5rem;height:1.5rem;place-items:center;background:#02070d;color:var(--green);font-size:1.1rem}
+    .workflow-card:not(:last-child)::after{content:"→";position:absolute;z-index:1;top:1.2rem;right:-.8rem;display:grid;width:1.5rem;height:1.5rem;place-items:center;background:#02070d;color:var(--green);font-size:1.1rem}
     .workflow-step{margin:0 0 .85rem;color:var(--green);font-size:10px;letter-spacing:.13em}
     .workflow-card h3{margin:0;color:var(--white);font-size:15px;font-weight:500;line-height:1.4}
     .workflow-card p:last-child{margin:.75rem 0 0;color:#94a3b8;font-size:11px;line-height:1.7}
@@ -707,7 +707,7 @@
       .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 0}
       .benchmark:nth-child(3){padding-left:1rem;border-left:0}
       .workflow-grid{grid-template-columns:1fr;gap:1rem}
-      .workflow-card:not(:last-child)::after{content:"?";top:auto;right:1.2rem;bottom:-1.25rem}
+      .workflow-card:not(:last-child)::after{content:"↓";top:auto;right:1.2rem;bottom:-1.25rem}
       .digest-row{grid-template-columns:1fr;gap:.45rem}
       .digest-arrow{display:none}
       .filter-grid{grid-template-columns:repeat(2,1fr)}
@@ -783,7 +783,7 @@
   <main id="main-content">
     <section class="lane hero">
       <h1>Outpatient maternal care continuity, <span class="hero-title-followup">made <span class="accent">reviewable.</span></span></h1>
-      <p>Identify missed 72-hour to Day 10 postpartum blood-pressure rechecks, approaching HEDIS Day 7?84 care gaps, and asynchronous charting discrepancies?using a deterministic, read-only clinical informatics engine built for local execution; its synthetic evaluation path avoids cloud PHI exposure and physician alert fatigue.</p>
+      <p>Identify missed 72-hour to Day 10 postpartum blood-pressure rechecks, approaching HEDIS Day 7–84 care gaps, and asynchronous charting discrepancies—using a deterministic, read-only clinical informatics engine built for local execution; its synthetic evaluation path avoids cloud PHI exposure and physician alert fatigue.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
@@ -805,12 +805,12 @@
         <article class="workflow-card">
           <p class="workflow-step">02 // DETERMINISTIC TEMPORAL RULES</p>
           <h3>Apply defined postpartum windows</h3>
-          <p>Evaluate Day 3?10 blood-pressure follow-up and HEDIS Timely Postpartum Care Days 7?84 using explicit eligibility evidence.</p>
+          <p>Evaluate Day 3–10 blood-pressure follow-up and HEDIS Timely Postpartum Care Days 7–84 using explicit eligibility evidence.</p>
         </article>
         <article class="workflow-card">
           <p class="workflow-step">03 // RETROSPECTIVE CARE-GAP DIGEST</p>
           <h3>Support asynchronous team review</h3>
-          <p>Summarize documented follow-up gaps for outpatient OB/GYN teams to review asynchronously?without interruptive physician alerts or cloud PHI egress in the local evaluation path.</p>
+          <p>Summarize documented follow-up gaps for outpatient OB/GYN teams to review asynchronously—without interruptive physician alerts or cloud PHI egress in the local evaluation path.</p>
         </article>
       </div>
     </section>
@@ -820,18 +820,18 @@
       <h2 class="digest-heading" id="digest-heading">Sample Retrospective Care-Gap Digest (Synthetic Preview)</h2>
       <div class="digest-rows">
         <article class="digest-row">
-          <h3 class="digest-topic">POSTPARTUM BP RECHECK (DAY 3?10)</h3>
-          <span class="digest-arrow" aria-hidden="true">?</span>
-          <p class="digest-result">1 complete-source synthetic delivery at Day +45 with no valid BP panel in the 72h?240h window; missed rechecks=1</p>
+          <h3 class="digest-topic">POSTPARTUM BP RECHECK (DAY 3–10)</h3>
+          <span class="digest-arrow" aria-hidden="true">→</span>
+          <p class="digest-result">1 complete-source synthetic delivery at Day +45 with no valid BP panel in the 72h–240h window; missed rechecks=1</p>
         </article>
         <article class="digest-row">
-          <h3 class="digest-topic">HEDIS POSTPARTUM WINDOW (DAY 7?84)</h3>
-          <span class="digest-arrow" aria-hidden="true">?</span>
+          <h3 class="digest-topic">HEDIS POSTPARTUM WINDOW (DAY 7–84)</h3>
+          <span class="digest-arrow" aria-hidden="true">→</span>
           <p class="digest-result">No allowlist-qualified visit by Day +45: approaching_deadline=true; overdue_gap=false. Appointment scheduling is not evaluated.</p>
         </article>
         <article class="digest-row">
           <h3 class="digest-topic">SOURCE COMPLETENESS / VALIDATION</h3>
-          <span class="digest-arrow" aria-hidden="true">?</span>
+          <span class="digest-arrow" aria-hidden="true">→</span>
           <p class="digest-result">Without a complete-source attestation, absence-based metrics stay unavailable; invalid BP components reject the input instead of counting as a recheck.</p>
         </article>
       </div>
@@ -841,9 +841,9 @@
     <section class="lane filters" aria-label="Retrospective outpatient review rules">
       <p class="section-label">OUTPATIENT CONTINUITY / RETROSPECTIVE REVIEW</p>
       <div class="filter-grid">
-        <div class="filter">Postpartum BP follow-up: 72 hours?Day 10</div>
-        <div class="filter">HEDIS Timely Postpartum Care: Days 7?84</div>
-        <div class="filter">CDI normalized review marker: ? 0.70</div>
+        <div class="filter">Postpartum BP follow-up: 72 hours–Day 10</div>
+        <div class="filter">HEDIS Timely Postpartum Care: Days 7–84</div>
+        <div class="filter">CDI normalized review marker: ≥ 0.70</div>
         <div class="filter">Missing or malformed evidence: unknown / quarantine</div>
       </div>
     </section>
@@ -851,7 +851,7 @@
     <section class="scroll-track" aria-label="Synthetic retrospective audit trace">
       <div class="sticky">
         <div class="lane workspace">
-          <div class="workspace-topline"><span><strong>LOCAL SYNTHETIC AUDIT / NO LIVE EHR DATA</strong></span><span class="live">? RETROSPECTIVE / NO CLINICAL ALERTS</span></div>
+          <div class="workspace-topline"><span><strong>LOCAL SYNTHETIC AUDIT / NO LIVE EHR DATA</strong></span><span class="live">● RETROSPECTIVE / NO CLINICAL ALERTS</span></div>
           <span class="crosshair tl">+</span><span class="crosshair tr">+</span><span class="crosshair bl">+</span><span class="crosshair br">+</span>
           <span class="axis loc">RULE_SET // POSTPARTUM</span>
           <span class="axis frame">RENDER_MODE // DEMO</span>
@@ -865,9 +865,9 @@
               </div>
               <div id="diagnostic-report" style="display:none;border-top:1px dashed #10b981;margin-top:1.5rem;padding-top:1rem;color:#10b981;font-family:monospace;font-size:11px;line-height:1.5;box-sizing:border-box;">
                 <div>[LOCAL_AUDIT_REPORT] SYNTHETIC POSTPARTUM DIGEST COMPLETE</div>
-                <div>??????????????????????????????????????????????????????????????????</div>
+                <div>──────────────────────────────────────────────────────────────────</div>
                 <div>SOURCE :: COMPLETE SYNTHETIC FHIR BUNDLE / NO PATIENT DATA</div>
-                <div>BP_RECHECK :: MISSED = 1 / NO VALID BP IN DAY 3?10 WINDOW</div>
+                <div>BP_RECHECK :: MISSED = 1 / NO VALID BP IN DAY 3–10 WINDOW</div>
                 <div>HEDIS_DAY_45 :: APPROACHING = TRUE / OVERDUE = FALSE</div>
                 <div>LIMITS :: SCHEDULE STATUS NOT EVALUATED / NO PATIENT ALERT OR EHR WRITE-BACK</div>
                 <div>REVIEW_STATE :: RETROSPECTIVE AGGREGATE / HUMAN REVIEW</div>
@@ -959,9 +959,9 @@
         </article>
         <article class="site-attestation-card site-attestation-wide">
           <h2>Engineering evidence and limits</h2>
-          <p>The 321-test suite verifies repository behavior, not clinical validity. The MIMIC-IV FHIR R4 source audit covered 100 patients, including 1,260 BP observations, 17,552 medication requests, 4,506 conditions, and 1,197 complete BP panels. It is an aggregate source inventory with zero Pallas engine evaluations?not postpartum outcome or outpatient-representativeness validation.</p>
-          <p>The CDI ? 0.70 value is an engineering review threshold. The 240m/480m outpatient escalation and persistence values are preliminary engineering parameters pending OB/GYN clinical calibration. Clinical co-author adjudication will define how a subsequent normotensive reading resets or resolves an earlier severe-range persistence window in ambulatory practice.</p>
-          <p>Any 21st Century Cures Act ?3060 non-device framing is preliminary engineering context, not a legal determination, FDA clearance, or production approval. See the <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security brief</a>.</p>
+          <p>The 321-test suite verifies repository behavior, not clinical validity. The MIMIC-IV FHIR R4 source audit covered 100 patients, including 1,260 BP observations, 17,552 medication requests, 4,506 conditions, and 1,197 complete BP panels. It is an aggregate source inventory with zero Pallas engine evaluations—not postpartum outcome or outpatient-representativeness validation.</p>
+          <p>The CDI ≥ 0.70 value is an engineering review threshold. The 240m/480m outpatient escalation and persistence values are preliminary engineering parameters pending OB/GYN clinical calibration. Clinical co-author adjudication will define how a subsequent normotensive reading resets or resolves an earlier severe-range persistence window in ambulatory practice.</p>
+          <p>Any 21st Century Cures Act §3060 non-device framing is preliminary engineering context, not a legal determination, FDA clearance, or production approval. See the <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security brief</a>.</p>
         </article>
       </div>
     </section>
@@ -981,7 +981,7 @@
         <article class="safeharbor-step">
           <span class="safeharbor-step-index">02 // REVIEW</span>
           <h3>48-Hour Clinic Care-Gap Summary PDF</h3>
-          <p>Within 48 hours of receiving a complete, validated export, return the retrospective PDF directly to the clinic through its approved secure channel?not email.</p>
+          <p>Within 48 hours of receiving a complete, validated export, return the retrospective PDF directly to the clinic through its approved secure channel—not email.</p>
         </article>
         <article class="safeharbor-step">
           <span class="safeharbor-step-index">03 // COLLABORATE</span>
@@ -991,13 +991,13 @@
       </div>
       <div class="cta-contact">
         <p class="cta-meta">COLLABORATION :: SAFE HARBOR AUDIT &amp; RESEARCH<br>ROUTE :: OUTPATIENT PRACTICE / CLINICAL CO-AUTHOR</p>
-        <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Contact us ?</a>
+        <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Contact us →</a>
       </div>
     </section>
   </main>
 
   <footer class="lane">
-    <p class="footer-copy">Guardian Clinical Informatics, LLC ? Lancaster, CA ? <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> ? <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> ? <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> ? Retrospective documentation review under 21st Century Cures Act ? 3060.</p>
+    <p class="footer-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
   </footer>
 
   <script>
@@ -1023,7 +1023,7 @@
         "invalid_BP_components=quarantined  metric_unavailable=true",
         "diagnosis=none  clinical_alerts=none  treatment_advice=none",
         "ehr_writeback=none  patient_data_egress=none",
-        "[i] NON-DEVICE QUALITY SIGNAL LOGGED ? FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
+        "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
       ];
       var canvas=document.getElementById("pallas-canvas");
       var report=document.getElementById("diagnostic-report");
@@ -1151,7 +1151,7 @@
         var state=linesToShow===0?"IDLE":ratio>=1?"COMPLETE":"VIEWING";
         var tail=linesToShow===0?"SCROLL TO REVIEW":ratio>=1?"DEMO TRACE COMPLETE":"SYNTHETIC TRACE";
         var statusText=ratio>=1
-          ? "[i] NON-DEVICE QUALITY SIGNAL LOGGED ? FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
+          ? "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
           : ratio===0?"SCROLL TO REVIEW THE SYNTHETIC TRACE":"VIEWING SYNTHETIC RETROSPECTIVE TRACE";
         if(streamState.textContent!==state){streamState.textContent=state;}
         if(streamTail.textContent!==tail){streamTail.textContent=tail;}
