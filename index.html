@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pallas Engine | Postpartum Care-Gap Detection for OB/GYN Practices</title>
-  <meta name="description" content="Pallas Engine reviews postpartum documentation through athenahealth, catches missed BP rechecks and HEDIS follow-up gaps, and delivers a care-gap summary in 48 hours. Read-only, no alerts, no EHR write-back.">
+  <meta name="description" content="Pallas Engine reviews your clinic's EHR documentation, catches missed postpartum BP rechecks and HEDIS follow-up gaps, and delivers a care-gap summary in 48 hours. Read-only, no alerts, no EHR write-back.">
   <meta name="theme-color" content="#050b12">
   <link rel="canonical" href="https://theclinicalengine.com/">
   <link rel="icon" href="/favicon.ico?v=search-icon-20261220" sizes="48x48" type="image/x-icon">
@@ -397,7 +397,7 @@
   <main id="main-content">
     <section class="lane hero">
       <h1>Your practice may be missing <span class="hero-title-followup">postpartum follow-ups. <span class="accent">This finds them.</span></span></h1>
-      <p>Pallas Engine reviews your athenahealth documentation — coded diagnoses, blood-pressure readings, and medication orders — to catch missed 72-hour and Day 10 postpartum BP rechecks and Day 7–84 HEDIS care gaps. Summary delivered within 48 hours.</p>
+      <p>Catches missed 72-hour and Day 10 postpartum blood pressure rechecks, and flags Day 7–84 HEDIS care gaps — then delivers a summary within 48 hours. Reviews your clinic's EHR documentation: diagnoses, vitals, and medication orders.</p>
       <p class="hero-sub">Read-only. No EHR write-back. No interruptive alerts. No diagnosis. Patient data stays within your clinic environment.</p>
     </section>
 
@@ -415,23 +415,23 @@
     <section class="lane section" aria-labelledby="fusion-heading">
       <p class="section-kicker">02 // THE ENGINE</p>
       <h2 class="section-heading" id="fusion-heading">Three data streams. One review. No guessing.</h2>
-      <p class="section-intro">Pallas Engine cross-checks three data streams from your athenahealth documentation — coded diagnoses, vital signs, and medication orders — before calling anything a gap. A finding only appears when the streams agree the documentation supports it, and every finding keeps its reasoning visible.</p>
+      <p class="section-intro">Pallas Engine cross-checks three data streams from your EHR documentation — coded diagnoses, vital signs, and medication orders — before calling anything a gap. A finding only appears when the streams agree the documentation supports it, and every finding keeps its reasoning visible.</p>
       <div class="fusion" aria-label="Tri-modal fusion diagram">
         <div class="fusion-inputs">
           <div class="fusion-input">
-            <span class="fusion-input-tag">STREAM 1 // CONDITIONS</span>
+            <span class="fusion-input-tag">STREAM 1 // DIAGNOSES</span>
             <h3>What was diagnosed</h3>
-            <p>SNOMED-coded conditions and procedures from your EHR, linked to each delivery encounter.</p>
+            <p>Coded conditions and procedures from your EHR, linked to each delivery encounter.</p>
           </div>
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 2 // VITALS</span>
             <h3>What was measured</h3>
-            <p>LOINC-coded blood-pressure readings already charted in the record. Malformed or out-of-range values are rejected, never guessed.</p>
+            <p>Blood-pressure readings already charted in the record. Malformed or out-of-range values are rejected, never guessed.</p>
           </div>
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 3 // ORDERS</span>
             <h3>What was prescribed</h3>
-            <p>RxNorm-coded medication orders. The engine checks whether the expected postpartum follow-up or intervention is documented.</p>
+            <p>Medication orders from your EHR. The engine checks whether expected postpartum follow-up or intervention is documented.</p>
           </div>
         </div>
         <div class="fusion-core">
@@ -479,7 +479,7 @@
       <div class="section-audience">
         <article>
           <h3>For OB/GYN clinical teams</h3>
-          <p>Review findings with documented reasoning and data-source limits. Your team decides which patients warrant outreach—no interruptive alerts, no diagnosis.</p>
+          <p>See which patients were missed and why. Your team decides what to do next — no alerts, no diagnosis, no automatic work assignment.</p>
         </article>
         <article>
           <h3>For clinic office managers</h3>
@@ -579,7 +579,7 @@
           </div>
           <div class="report-doc-row">
             <span class="report-doc-label">Source completeness</span>
-            <span class="report-doc-value green">Attested — no data gaps</span>
+            <span class="report-doc-value green">Complete — all records validated</span>
           </div>
         </div>
         <div class="report-doc-section">
@@ -637,11 +637,11 @@
         </article>
         <article class="site-attestation-card">
           <h2>Data stays with you.</h2>
-          <p><strong>Patient data never leaves your clinic environment.</strong> The athenahealth connection is read-only. For the Safe Harbor pilot, identifiers are removed before processing and clinical values never appear in audit output.</p>
+          <p><strong>Patient data never leaves your clinic environment.</strong> The EHR connection is read-only. For the Safe Harbor pilot, identifiers are removed before processing and clinical values never appear in audit output.</p>
         </article>
         <article class="site-attestation-card">
           <h2>Honest about limits.</h2>
-          <p>Not a medical device — retrospective documentation review under 21st Century Cures Act §3060 (preliminary engineering context, not a legal determination). Tests verify software behavior, not clinical validity.</p>
+          <p>Not a medical device — retrospective documentation review under 21st Century Cures Act §3060 (preliminary engineering context, not a legal determination). Software behavior is tested; clinical validity requires prospective evaluation.</p>
           <p><a href="/compliance-security/?v=security-with-own-line-20261206">Full Compliance &amp; Security brief →</a></p>
         </article>
       </div>
@@ -651,7 +651,7 @@
       <div class="cta-intro">
         <p class="cta-kicker">08 // COMPLIMENTARY $0 PILOT</p>
         <h2>Start with a no-cost review of your postpartum care gaps.</h2>
-        <p class="cta-copy">For practices not yet connected through athenahealth, we offer a Safe Harbor pilot. Send us a de-identified export of past records and we’ll return a care-gap summary within 48 hours. No EHR integration required to get started.</p>
+        <p class="cta-copy">For practices ready to start without an EHR integration, we offer a Safe Harbor pilot. Send us a de-identified export of past records and we’ll return a care-gap summary within 48 hours.</p>
       </div>
       <div class="safeharbor-flow" aria-label="Three-step pilot audit flow">
         <article class="safeharbor-step">
