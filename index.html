@@ -576,6 +576,19 @@
     .log-lane.owl-revealed #diagnostic-report{
       display:block;
     }
+
+    .result-card{border:1px solid rgba(16,185,129,.4);border-radius:4px;padding:1.5rem;background:rgba(16,185,129,.04);}
+    .result-label{color:#10b981;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;font-weight:600;}
+    .result-text{color:#f8fafc;font-size:15px;line-height:1.7;margin-bottom:1.25rem;}
+    .result-text strong.alert{color:#f87171;}
+    .result-text strong.warn{color:#f59e0b;}
+    .result-footer{color:#94a3b8;font-size:13px;line-height:1.6;border-top:1px solid rgba(30,41,59,.9);padding-top:1rem;}
+    @media(max-width:760px){
+      .result-card{padding:.75rem;}
+      .result-label{font-size:9px;margin-bottom:.5rem;}
+      .result-text{font-size:12px;line-height:1.5;margin-bottom:.75rem;}
+      .result-footer{font-size:10px;line-height:1.5;padding-top:.6rem;}
+    }
     @keyframes cinematicIn{
       from{opacity:0;transform:translateY(14px)}
       to{opacity:1;transform:translateY(0)}
