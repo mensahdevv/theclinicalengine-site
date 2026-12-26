@@ -49,18 +49,18 @@ permalink: /engine/
     <section class="site-hero">
       <p class="site-eyebrow">01 / ARCHITECTURE</p>
       <h1>The engine, <span>explained.</span></h1>
-      <p>Pallas Engine is a retrospective review system: it takes your clinic's de-identified CSV export, cross-checks diagnoses, vitals, and visit timelines, and reviews each postpartum record against two care-gap windows. Every rule is deterministic, every failure is explicit, and every output keeps its reasoning. This page documents how — in the open.</p>
+      <p>Pallas Engine is a retrospective review system: it reads your clinic's athenahealth documentation — coded diagnoses, vital signs, and medication orders — and cross-checks each postpartum record against two care-gap windows. For practices not yet connected through athenahealth, a Safe Harbor pilot accepts a de-identified export instead. Every rule is deterministic, every failure is explicit, and every output keeps its reasoning.</p>
     </section>
 
     <section class="doc-section" aria-labelledby="pipeline-heading">
       <p class="doc-kicker">02 // THE PIPELINE</p>
-      <h2 class="doc-heading" id="pipeline-heading">From CSV export to care-gap summary.</h2>
-      <p class="doc-copy">The retrospective audit path runs in four deterministic stages. No network calls, no EHR connection, no machine-learning inference — pure, auditable rules over your de-identified export.</p>
-      <div class="doc-flow" aria-label="Four-stage audit pipeline">
+      <h2 class="doc-heading" id="pipeline-heading">From documentation to care-gap summary.</h2>
+      <p class="doc-copy">The review runs in four deterministic stages — whether the data comes from a read-only athenahealth FHIR connection or a Safe Harbor CSV pilot export. No machine-learning inference, no autonomous action.</p>
+      <div class="doc-flow" aria-label="Four-stage review pipeline">
         <div class="doc-flow-step">
           <span class="doc-flow-tag">STAGE 1</span>
           <h3>Ingest</h3>
-          <p>Parse the Safe Harbor CSV or FHIR export. Every row is validated against a strict schema: resource type, patient ID, delivery link, day offset, code system, and value format.</p>
+          <p>Read from athenahealth FHIR (read-only) or parse a Safe Harbor CSV export. Every record is validated against a strict schema: resource type, patient ID, delivery link, code system, and value format.</p>
         </div>
         <div class="doc-flow-step">
           <span class="doc-flow-tag">STAGE 2</span>

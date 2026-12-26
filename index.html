@@ -397,8 +397,8 @@
   <main id="main-content">
     <section class="lane hero">
       <h1>Your practice may be missing <span class="hero-title-followup">postpartum follow-ups. <span class="accent">This finds them.</span></span></h1>
-      <p>Pallas Engine reviews postpartum documentation through athenahealth, catches missed 72-hour and Day 10 blood pressure rechecks, and flags Day 7–84 HEDIS care gaps — then delivers a summary within 48 hours.</p>
-      <p class="hero-sub">Read-only review of past documentation. No interruptive alerts. No EHR write-back. No diagnosis. Patient data stays within your clinic environment.</p>
+      <p>Pallas Engine reviews your athenahealth documentation — coded diagnoses, blood-pressure readings, and medication orders — to catch missed 72-hour and Day 10 postpartum BP rechecks and Day 7–84 HEDIS care gaps. Summary delivered within 48 hours.</p>
+      <p class="hero-sub">Read-only. No EHR write-back. No interruptive alerts. No diagnosis. Patient data stays within your clinic environment.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
@@ -415,30 +415,30 @@
     <section class="lane section" aria-labelledby="fusion-heading">
       <p class="section-kicker">02 // THE ENGINE</p>
       <h2 class="section-heading" id="fusion-heading">Three data streams. One review. No guessing.</h2>
-      <p class="section-intro">Pallas Engine cross-checks three data sources from your athenahealth documentation — conditions and procedures, blood-pressure readings, and encounter timelines — before calling anything a gap. A finding only appears when all three sources agree the documentation supports it, and every finding keeps its reasoning visible.</p>
+      <p class="section-intro">Pallas Engine cross-checks three data streams from your athenahealth documentation — coded diagnoses, vital signs, and medication orders — before calling anything a gap. A finding only appears when the streams agree the documentation supports it, and every finding keeps its reasoning visible.</p>
       <div class="fusion" aria-label="Tri-modal fusion diagram">
         <div class="fusion-inputs">
           <div class="fusion-input">
-            <span class="fusion-input-tag">STREAM 1 // DOCUMENTATION</span>
-            <h3>What was recorded</h3>
-            <p>Conditions, procedures, and encounters from your EHR — each linked to a specific delivery.</p>
+            <span class="fusion-input-tag">STREAM 1 // CONDITIONS</span>
+            <h3>What was diagnosed</h3>
+            <p>SNOMED-coded conditions and procedures from your EHR, linked to each delivery encounter.</p>
           </div>
           <div class="fusion-input">
             <span class="fusion-input-tag">STREAM 2 // VITALS</span>
-            <h3>What was charted</h3>
-            <p>Blood-pressure readings already charted in the record. Malformed or out-of-range values are rejected, never guessed.</p>
+            <h3>What was measured</h3>
+            <p>LOINC-coded blood-pressure readings already charted in the record. Malformed or out-of-range values are rejected, never guessed.</p>
           </div>
           <div class="fusion-input">
-            <span class="fusion-input-tag">STREAM 3 // TIMELINE</span>
-            <h3>When it happened</h3>
-            <p>Relative day offsets from delivery. Each record is checked against the 72h–Day 10 recheck window and the Day 7–84 follow-up window.</p>
+            <span class="fusion-input-tag">STREAM 3 // ORDERS</span>
+            <h3>What was prescribed</h3>
+            <p>RxNorm-coded medication orders. The engine checks whether the expected postpartum follow-up or intervention is documented.</p>
           </div>
         </div>
         <div class="fusion-core">
-          <span class="fusion-core-tag">FUSION CORE // WINDOW EVALUATION</span>
+          <span class="fusion-core-tag">FUSION CORE // CROSS-CHECK</span>
           <h3>Cross-check, then review</h3>
-          <p>Each delivery is checked against both care-gap windows. Invalid or incomplete data is set aside before results are produced — an unmatched record is never counted as evidence of missed care.</p>
-          <code>unknown is never treated as absent or normal</code>
+          <p>Each delivery is checked against both care-gap windows using your clinic's approved code allowlist. Invalid or incomplete data is rejected before results are produced — an unmatched record is never counted as evidence of missed care.</p>
+          <code>fail-closed: unknown is never treated as absent or normal</code>
         </div>
         <div class="fusion-outputs">
           <div class="fusion-output routine">
@@ -461,7 +461,7 @@
     <section class="lane section section-green" aria-labelledby="engine-model-heading">
       <p class="section-kicker" style="color:var(--green)">03 // WHAT WE REVIEW</p>
       <h2 class="section-heading" id="engine-model-heading">Two clinical windows. One documentation review.</h2>
-      <p class="section-intro">The same fail-closed review logic is applied to your postpartum documentation. We look at what's charted — not what's missing from the record alone.</p>
+      <p class="section-intro">The same cross-check logic is applied to your postpartum EHR documentation. We look at what's coded and charted — not what's missing from the record alone.</p>
       <div class="section-grid">
         <article class="section-card">
           <h3>72h–Day 10 Blood Pressure Recheck</h3>
@@ -637,7 +637,7 @@
         </article>
         <article class="site-attestation-card">
           <h2>Data stays with you.</h2>
-          <p><strong>Patient data never leaves your clinic environment.</strong> Identifiers are stripped before processing, and clinical values never appear in audit output.</p>
+          <p><strong>Patient data never leaves your clinic environment.</strong> The athenahealth connection is read-only. For the Safe Harbor pilot, identifiers are removed before processing and clinical values never appear in audit output.</p>
         </article>
         <article class="site-attestation-card">
           <h2>Honest about limits.</h2>
