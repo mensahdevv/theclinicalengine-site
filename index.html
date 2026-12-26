@@ -6,23 +6,8 @@
   <title>Pallas Engine | Postpartum Care-Gap Detection for OB/GYN Practices</title>
   <meta name="description" content="Pallas Engine reviews your clinic's EHR documentation, catches missed postpartum BP rechecks and HEDIS follow-up gaps, and delivers a care-gap summary in 48 hours. Read-only, no alerts, no EHR write-back.">
   <meta name="theme-color" content="#050b12">
-  <link rel="canonical" href="https://theclinicalengine.com/">
-  <link rel="icon" href="/favicon.ico?v=search-icon-20261220" sizes="48x48" type="image/x-icon">
-  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png?v=share-preview-20261220">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=share-preview-20261220">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Pallas Engine">
-  <meta property="og:title" content="Pallas Engine | Postpartum Care-Gap Detection for OB/GYN Practices">
-  <meta property="og:description" content="Reviews your postpartum records, catches missed BP rechecks and HEDIS follow-up gaps, delivers a care-gap summary in 48 hours. Read-only, local, $0.">
-  <meta property="og:url" content="https://theclinicalengine.com/">
-  <meta property="og:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pallas Engine homepage showing postpartum care-gap detection.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pallas Engine | Postpartum Care-Gap Detection">
-  <meta name="twitter:description" content="Catches missed postpartum BP rechecks and HEDIS follow-up gaps. 48-hour summary. Read-only. $0.">
-  <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <style>
     :root{
       --black:#000;
@@ -35,10 +20,13 @@
       --red:#f87171;
       --amber:#f59e0b;
       --green:#10b981;
-      --cyan:#38bdf8;
+    }
+    @keyframes coinRingRotate{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
     }
     *{box-sizing:border-box}
-    html{background:var(--black);scroll-behavior:smooth;overflow-x:hidden}
+    html{background:var(--black);scroll-behavior:smooth}
     body{
       margin:0;
       position:relative;
@@ -48,7 +36,7 @@
         linear-gradient(180deg,#02070d 0%,var(--black) 28%,#02070d 100%);
       color:var(--white);
       font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-      font-size:15px;
+      font-size:14px;
       line-height:1.45;
       text-align:left;
       overflow-x:hidden;
@@ -88,7 +76,7 @@
       animation:cinematicIn .9s ease both;
     }
     .bar::after{
-      content:"ENGINE // POSTPARTUM CARE-GAP DETECTION";
+      content:"SYSTEM // OUTPATIENT CARE CONTINUITY";
       position:absolute;
       bottom:-1.55rem;
       left:0;
@@ -104,136 +92,84 @@
     nav a:hover{color:var(--white)}
     .hero{
       position:relative;
-      padding:6rem 0 3.5rem;
+      padding:8rem 0 4rem;
       border-left:1px solid rgba(56,189,248,.22);
       padding-left:2rem;
       animation:cinematicIn 1s .12s ease both;
     }
     .hero::before{
-      content:"01 // THE PROBLEM";
+      content:"01 / SIGNAL ORIENTATION";
       display:block;
       margin-bottom:1.25rem;
       color:var(--green);
-      font-size:11px;
-      letter-spacing:.14em;
-      text-transform:uppercase;
+      font-size:10px;
+      letter-spacing:.16em;
     }
     h1{
       max-width:760px;
       margin:0;
       color:var(--white);
-      font-size:clamp(2.4rem,6vw,5rem);
+      font-size:clamp(2.3rem,5.8vw,5.2rem);
       font-weight:500;
-      letter-spacing:-.02em;
-      word-spacing:-.08em;
-      line-height:1.06;
+      letter-spacing:-.085em;
+      line-height:1.02;
       text-wrap:balance;
     }
     h1 .accent{color:var(--red)}
-    .hero p{max-width:720px;margin:2.5rem 0 0;padding-left:1.25rem;border-left:2px solid var(--red);color:#cbd5e1;font-size:16px;line-height:1.75}
-    .hero .hero-sub{margin-top:1.25rem;padding-left:1.25rem;border-left:2px solid transparent;color:#a8b7c5;font-size:15px;line-height:1.7}
+    .hero p{max-width:720px;margin:2rem 0 0;padding-left:1rem;border-left:2px solid var(--red);color:#94a3b8;font-size:13px;line-height:1.8}
     .benchmarks{
       display:grid;
       grid-template-columns:repeat(4,minmax(0,1fr));
       border-top:1px solid var(--line);
       border-bottom:1px solid var(--line);
-      padding:2.75rem 0;
+      padding:2.25rem 0;
       background:linear-gradient(90deg,rgba(9,26,46,.7),transparent);
       box-shadow:0 1px 0 rgba(56,189,248,.04);
       animation:cinematicIn 1s .22s ease both;
     }
     .benchmark{position:relative;min-width:0;padding:0 1.25rem;border-left:1px solid var(--line)}
-    .benchmark:first-child{border-left:0}
-    .benchmark::before{content:"";display:block;width:24px;height:2px;margin-bottom:1rem;background:var(--green)}
-    .benchmark:nth-child(2)::before{background:var(--amber)}
+    .benchmark:first-child{padding-left:1rem;border-left:0}
+    .benchmark::before{content:"";display:block;width:24px;height:2px;margin-bottom:1rem;background:var(--red)}
+    .benchmark:nth-child(2)::before{background:var(--green)}
     .benchmark:nth-child(3)::before{background:#38bdf8}
-    .benchmark:nth-child(4)::before{background:var(--red)}
-
-    .cta-inline{display:flex;justify-content:center;padding:1.5rem 0 0}
-    .cta-inline-link{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.25rem;border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.04);color:var(--amber);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s ease,border-color .2s ease,color .2s ease}
-    .cta-inline-link:hover{background:rgba(245,158,11,.1);border-color:var(--amber);color:var(--white)}
-    .section{margin:0 auto 3.5rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid #38bdf8;background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
-    .section-green{border-left-color:var(--green)}
-    .section-kicker{margin:0 0 .75rem;color:#38bdf8;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
-    .section-heading{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
-    .section-intro{max-width:760px;margin:.8rem 0 1.6rem;color:#a8b7c5;font-size:15px;line-height:1.65}
-    .section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-    .section-card{min-width:0;padding:1.4rem;border-top:1px solid rgba(56,189,248,.35);background:rgba(2,7,13,.48)}
-    .section-card h3{margin:0;color:var(--white);font-size:15px;font-weight:600;line-height:1.35}
-    .section-card p{margin:.7rem 0 0;color:#94a3b8;font-size:13px;line-height:1.6}
-    .section-audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.4rem 0 0}
-    .section-audience article{min-width:0;padding:1.2rem;border:1px solid var(--line);background:rgba(2,7,13,.4)}
-    .section-audience h3{margin:0;color:var(--white);font-size:14px;font-weight:600}
-    .section-audience p{margin:.5rem 0 0;color:#a8b7c5;font-size:13px;line-height:1.6}
-    .section-foot{margin:1.25rem 0 0;color:var(--muted);font-size:12px;line-height:1.65}
-    /* ---- Engine visual: tri-modal fusion ---- */
-    .fusion{display:grid;grid-template-columns:1fr;gap:0;margin-top:.5rem}
-    .fusion-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-    .fusion-input{position:relative;min-width:0;padding:1.3rem 1.2rem;border:1px solid rgba(56,189,248,.35);background:rgba(9,26,46,.6)}
-    .fusion-input::after{content:"↓";display:block;margin-top:1rem;text-align:center;color:#38bdf8;font-size:16px;line-height:1}
-    .fusion-input-tag{display:block;margin-bottom:.6rem;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-    .fusion-input:nth-child(1) .fusion-input-tag{color:var(--cyan)}
-    .fusion-input:nth-child(2) .fusion-input-tag{color:var(--green)}
-    .fusion-input:nth-child(3) .fusion-input-tag{color:var(--amber)}
-    .fusion-input h3{margin:0;color:var(--white);font-size:15px;font-weight:600;line-height:1.35}
-    .fusion-input p{margin:.55rem 0 0;color:#94a3b8;font-size:12px;line-height:1.6}
-    .fusion-core{position:relative;margin:1.25rem 0 0;padding:1.3rem 1.4rem;border:1px solid rgba(56,189,248,.5);background:linear-gradient(145deg,rgba(9,26,46,.9),rgba(2,7,13,.96));text-align:center}
-    .fusion-core::before{content:"↓";position:absolute;top:-1.35rem;left:50%;transform:translateX(-50%);color:#38bdf8;font-size:16px;line-height:1;background:rgba(9,26,46,.76);padding:0 .5rem}
-    .fusion-core-tag{display:block;margin-bottom:.5rem;color:#38bdf8;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-    .fusion-core h3{margin:0;color:var(--white);font-size:17px;font-weight:600}
-    .fusion-core p{max-width:640px;margin:.6rem auto 0;color:#a8b7c5;font-size:13px;line-height:1.65}
-    .fusion-core code{display:inline-block;margin-top:.75rem;padding:.45rem .7rem;border:1px solid var(--line);background:rgba(2,7,13,.8);color:var(--green);font-size:12px;letter-spacing:.02em}
-    .fusion-outputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.25rem}
-    .fusion-output{position:relative;min-width:0;padding:1.1rem 1.2rem;border:1px solid var(--line);background:rgba(2,7,13,.6)}
-    .fusion-output::before{content:"↓";position:absolute;top:-1.3rem;left:50%;transform:translateX(-50%);font-size:16px;line-height:1;background:rgba(9,26,46,.76);padding:0 .5rem;color:var(--muted)}
-    .fusion-output-tag{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-    .fusion-output p{margin:.5rem 0 0;color:#94a3b8;font-size:12px;line-height:1.6}
-    .fusion-output.routine .fusion-output-tag{color:var(--green)}
-    .fusion-output.watch .fusion-output-tag{color:var(--amber)}
-    .fusion-output.critical .fusion-output-tag{color:var(--red)}
-    .fusion-note{margin:1.25rem 0 0;color:var(--muted);font-size:12px;line-height:1.65;text-align:center}
-    .example-section{margin:0 auto 3.5rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.3);background:linear-gradient(145deg,rgba(9,26,46,.88),rgba(2,7,13,.96))}
-    .simulation-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;margin-bottom:1.5rem}
-    .simulation-kicker{margin:0 0 .7rem;color:var(--green);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
-    .simulation-heading{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
-    .simulation-intro{max-width:760px;margin:.8rem 0 0;color:#a8b7c5;font-size:14px;line-height:1.65}
-    .simulation-badge{flex:0 0 auto;padding:.6rem .8rem;border:1px solid rgba(16,185,129,.45);color:var(--green);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-    .simulation-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-    .simulation-card{position:relative;min-width:0;padding:1.4rem;border:1px solid var(--line);background:rgba(2,7,13,.62);animation:simulationFocus 9s ease-in-out infinite}
-    .simulation-card:nth-child(2){animation-delay:3s}
-    .simulation-card:nth-child(3){animation-delay:6s}
-    .simulation-card:not(:last-child)::after{content:"→";position:absolute;z-index:1;top:50%;right:-1.05rem;display:grid;width:1.1rem;height:1.5rem;place-items:center;transform:translateY(-50%);background:rgba(9,26,46,.88);color:var(--green);font-size:1.1rem}
-    .simulation-step{margin:0 0 .7rem;color:#38bdf8;font-size:11px;letter-spacing:.13em}
-    .simulation-card h3{margin:0;color:var(--white);font-size:16px;font-weight:600;line-height:1.35}
-    .simulation-timeline,.simulation-rule-list,.simulation-result-list{display:grid;gap:.75rem;margin:1.1rem 0 0;padding:0;list-style:none}
-    .simulation-event{display:grid;grid-template-columns:72px minmax(0,1fr);gap:.5rem;padding:.8rem;border-left:2px solid rgba(56,189,248,.55);background:rgba(9,26,46,.6)}
-    .simulation-time{color:#38bdf8;font-size:11px;letter-spacing:.05em}
-    .simulation-event strong,.simulation-rule strong{display:block;color:#e2e8f0;font-size:12px;font-weight:600;line-height:1.4}
-    .simulation-event span,.simulation-rule span{display:block;margin-top:.3rem;color:#94a3b8;font-size:11px;line-height:1.55}
-    .simulation-rule{padding:.85rem;border:1px solid rgba(30,41,59,.9);background:rgba(9,26,46,.45)}
-    .simulation-rule-result{color:var(--amber)!important}
-    .simulation-result-list li{display:flex;justify-content:space-between;gap:.75rem;padding:.8rem 0;border-bottom:1px solid var(--line);color:#cbd5e1;font-size:12px;line-height:1.5}
-    .simulation-result-list strong{color:var(--green);font-size:12px;text-align:right}
-    .simulation-result-list .simulation-review-status{color:var(--amber)}
-    .simulation-footnote{margin:1.1rem 0 0;color:var(--muted);font-size:11px;line-height:1.65}
-    @keyframes simulationFocus{0%,24%,100%{border-color:var(--line);box-shadow:none}8%,18%{border-color:rgba(16,185,129,.65);box-shadow:0 0 18px rgba(16,185,129,.08)}}
-    .metric{display:block;color:var(--white);font-size:clamp(1.4rem,2.8vw,2.5rem);font-weight:700;line-height:1.1;letter-spacing:-.035em;overflow-wrap:break-word}
-    .label{display:block;margin-top:.7rem;color:#94a3b8;font-size:12px;letter-spacing:.04em;line-height:1.5}
-    .filters{padding:3rem 0 3.5rem}
-    .section-label{display:flex;align-items:center;gap:.75rem;margin:0 0 1.5rem;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .benchmark:nth-child(4)::before{background:var(--amber)}
+    .workflow{padding:1rem 0 2rem}
+    .workflow-label::before{content:"02"}
+    
+    .workflow-heading{max-width:760px;margin:0 0 1.5rem;color:var(--white);font-size:clamp(1.5rem,3vw,2.25rem);font-weight:400;letter-spacing:-.05em;line-height:1.15}
+    .workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .workflow-card{position:relative;min-width:0;padding:1.35rem;border:1px solid var(--line);background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
+    .workflow-card:not(:last-child)::after{content:"→";position:absolute;z-index:1;top:1.2rem;right:-.8rem;display:grid;width:1.5rem;height:1.5rem;place-items:center;background:#02070d;color:var(--green);font-size:1.1rem}
+    .workflow-step{margin:0 0 .85rem;color:var(--green);font-size:10px;letter-spacing:.13em}
+    .workflow-card h3{margin:0;color:var(--white);font-size:15px;font-weight:500;line-height:1.4}
+    .workflow-card p:last-child{margin:.75rem 0 0;color:#94a3b8;font-size:11px;line-height:1.7}
+    .digest-preview{margin-top:1rem;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(56,189,248,.3);border-left:3px solid var(--green);background:linear-gradient(145deg,rgba(9,26,46,.94),rgba(2,7,13,.97));box-shadow:inset 0 0 28px rgba(14,116,144,.08)}
+    .digest-label{margin:0 0 .75rem;color:var(--green);font-size:10px;letter-spacing:.15em}
+    .digest-heading{margin:0 0 1.25rem;color:var(--white);font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:500;letter-spacing:-.04em}
+    .digest-rows{border-top:1px solid var(--line)}
+    .digest-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.45fr);align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+    .digest-topic{color:#38bdf8;font-size:10px;font-weight:600;letter-spacing:.08em}
+    .digest-arrow{color:var(--green);font-size:1.1rem}
+    .digest-result{margin:0;color:#cbd5e1;font-size:12px;line-height:1.65}
+    .digest-note{margin:1rem 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+    .filters .section-label::before{content:"03"}
+    .metric{display:block;color:var(--white);font-size:clamp(.95rem,1.9vw,2rem);font-weight:700;line-height:1.08;letter-spacing:-.055em;white-space:nowrap;overflow:visible}
+    .label{display:block;margin-top:.75rem;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .filters{padding:4rem 0 5rem}
+    .section-label{display:flex;align-items:center;gap:.75rem;margin:0 0 1.25rem;color:var(--muted);font-size:11px;letter-spacing:.16em}
+    .section-label::before{content:"02";color:var(--red)}
     .section-label::after{content:"";height:1px;flex:1;background:var(--line)}
-    .filter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--line);background:var(--line)}
+    .filter-grid{display:grid;grid-template-columns:repeat(3,1fr)}
     .filter{
       position:relative;
-      min-height:72px;
+      min-height:82px;
       display:flex;
       align-items:center;
-      padding:1.2rem 1.4rem;
-      border:0;
-      background:linear-gradient(145deg,rgba(9,26,46,.85),rgba(2,7,13,.92));
+      padding:1rem;
+      border:1px solid rgba(30,41,59,.9);
+      background:linear-gradient(135deg,rgba(9,26,46,.72),rgba(2,7,13,.45));
       color:var(--white);
-      font-size:14px;
-      line-height:1.6;
+      font-size:12px;
       transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
       overflow:hidden;
     }
@@ -247,150 +183,619 @@
     }
     .filter:hover::before{transform:translateX(120%)}
     .filter::after{content:"";position:absolute;right:.75rem;top:.55rem;width:5px;height:5px;border:1px solid rgba(56,189,248,.55);border-radius:50%}
-    .filter:hover{z-index:1;background:rgba(14,43,70,.8);color:#fff}
-    .filter strong{color:#38bdf8;font-weight:600;margin-right:.3rem}
+    .filter:hover{z-index:1;border-color:rgba(56,189,248,.6);background:rgba(14,43,70,.8);color:#fff;transform:translateY(-2px)}
     .filter.empty{color:transparent;background:transparent}
     .filter.empty::after{display:none}
-    @keyframes cinematicIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    .scroll-track{height:340vh}
+    .sticky{
+      position:sticky;
+      top:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+    }
+    .workspace{
+      position:relative;
+      left:50%;
+      width:calc(100vw - 8px) !important;
+      max-width:none;
+      margin-left:calc(-50vw + 8px);
+      min-height:740px !important;
+      display:grid !important;
+      grid-template-columns:minmax(0,78%) minmax(0,22%) !important;
+      gap:0 !important;
+      padding:3rem 2rem !important;
+      box-sizing:border-box !important;
+      align-items:start !important;
+      background:#091a2e !important;
+      background-image:
+        linear-gradient(rgba(30,64,175,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,64,175,.08) 1px,transparent 1px);
+      background-size:20px 20px !important;
+      border:1px solid rgba(30,64,175,.35) !important;
+      border-radius:4px !important;
+      box-shadow:0 0 30px rgba(30,64,175,.12),inset 0 0 40px rgba(0,0,0,.6) !important;
+      overflow:hidden;
+    }
+    .workspace::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(115deg,transparent 25%,rgba(56,189,248,.045) 48%,transparent 70%),
+        radial-gradient(ellipse at 30% 45%,rgba(14,116,144,.1),transparent 44%);
+      background-size:180% 100%,100% 100%;
+      background-position:0 0,0 0;
+    }
+    .workspace::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      top:0;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--green),transparent);
+      opacity:.75;
+      animation:toplinePulse 4s ease-in-out infinite;
+    }
+    .crosshair{
+      position:absolute;
+      z-index:2;
+      width:12px;
+      height:12px;
+      color:transparent;
+      border-color:#38bdf8;
+      border-style:solid;
+      border-width:0;
+      line-height:1;
+      pointer-events:none;
+    }
+    
+    
+    
+    
+    .crosshair.tl{top:-1px;left:-1px;border-width:2px 0 0 2px}
+    .crosshair.tr{top:-1px;right:-1px;border-width:2px 2px 0 0}
+    .crosshair.bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+    .crosshair.br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+    .axis{
+      position:absolute;
+      z-index:2;
+      color:rgba(100,116,139,.65);
+      font-size:9px;
+      letter-spacing:.08em;
+      pointer-events:none;
+    }
+    .axis.loc{top:1.5rem;left:3rem}
+    .axis.node{right:3rem;bottom:1.5rem}
+    .axis.frame{left:3rem;bottom:1.5rem}
+    .workspace-topline{
+      position:absolute;
+      top:1.5rem;
+      left:2rem;
+      right:2rem;
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:1.5rem;
+      padding-bottom:1rem;
+      border-bottom:1px solid var(--blue-line);
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.12em;
+    }
+    .workspace-topline strong{color:var(--white);font-weight:400}
+    .workspace-topline .live{color:var(--green)}
+    .workspace-grid{
+      display:contents;
+    }
+    .log-lane{
+      position:relative;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      min-height:650px;
+      padding-right:2rem;
+      border-right:1px dashed rgba(30,64,175,.25) !important;
+    }
+    .log-heading{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:1rem;
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.08em;
+    }
+    .log-heading strong{color:var(--red);font-weight:400}
+    .log-shell{
+      position:relative;
+      min-height:620px;
+      overflow:hidden;
+      border-left:1px solid var(--blue-line);
+      border-top:1px solid var(--blue-line);
+      border-bottom:1px solid var(--blue-line);
+      background:
+        linear-gradient(rgba(56,189,248,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(56,189,248,.018) 1px,transparent 1px),
+        rgba(0,0,0,.24);
+      background-size:100% 21px,21px 100%,auto;
+      box-shadow:inset 0 0 36px rgba(0,0,0,.36);
+    }
+    .log-shell::after{
+      content:"";
+      position:absolute;
+      top:0;
+      bottom:0;
+      left:0;
+      width:3px;
+      background:linear-gradient(var(--red),var(--blue-line) 22%,var(--blue-line) 78%,var(--green));
+      opacity:.9;
+      pointer-events:none;
+    }
+    .log-shell::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(180deg,rgba(248,250,252,.1),transparent 12%,transparent 88%,rgba(248,250,252,.08)),
+        repeating-linear-gradient(180deg,transparent 0,transparent 20px,rgba(56,189,248,.035) 21px);
+    }
+    .log-shell pre{
+      height:540px;
+      margin:1.5rem 1.5rem 0;
+      overflow:hidden;
+      color:var(--white);
+    }
+    #pallas-canvas{
+      display:block;
+      counter-reset:trace-line;
+      font-size:12px;
+      line-height:1.05;
+      letter-spacing:-.12px;
+      white-space:normal;
+    }
+    #pallas-canvas .log-batch{display:block}
+    #pallas-canvas .log-entry{
+      display:block;
+      min-height:0;
+      overflow:visible;
+      padding:.1rem .25rem;
+      border-bottom:1px solid rgba(30,64,175,.22);
+      overflow-wrap:anywhere;
+      white-space:normal;
+      counter-increment:trace-line;
+    }
+    #pallas-canvas .log-entry::before{
+      content:counter(trace-line,decimal-leading-zero) " // ";
+      color:var(--muted);
+      text-shadow:none;
+    }
+    #pallas-canvas .node{color:#38bdf8}
+    #pallas-canvas .address{color:#facc15}
+    #pallas-canvas .target{color:#fb923c}
+    .log-footer{
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      margin:1.25rem;
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:.04em;
+      border-top:1px solid rgba(30,64,175,.32);
+      padding-top:.75rem;
+    }
+    .log-footer span:last-child{color:var(--red)}
+    .log-lane .log-heading,
+    .log-lane #pallas-canvas,
+    .log-lane .log-footer{
+      opacity:1;
+      transform:translateY(0);
+      transition:opacity .2s ease-out,transform .2s ease-out;
+    }
+    .log-lane.findings-revealed .log-heading,
+    .log-lane.findings-revealed #pallas-canvas,
+    .log-lane.findings-revealed .log-footer{
+      opacity:0;
+      transform:translateY(-8px);
+    }
+    #diagnostic-report{
+      display:none;
+      position:absolute;
+      z-index:5;
+      inset:0 1rem 0 0;
+      overflow:hidden;
+      border:1px solid #d7dee6;
+      border-top:3px solid #1a2e4a;
+      background:#f4f7fa;
+      color:#1f2a37;
+      font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+      opacity:0;
+      transform:translateY(8px);
+      transition:opacity .24s ease-out,transform .24s ease-out;
+    }
+    .log-lane.findings-revealed #diagnostic-report{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .log-lane.findings-revealed 
+    .engine-report-sheet{
+      height:100%;
+      overflow:auto;
+      padding:1rem;
+      background:#fff;
+      box-shadow:0 0 12px rgba(0,0,0,.08);
+    }
+    .engine-report-brand{
+      display:flex;
+      align-items:center;
+      gap:.65rem;
+      color:#1a2e4a;
+    }
+    .engine-report-brand img{width:32px;height:32px;object-fit:contain}
+    .engine-report-brand strong{
+      display:block;
+      font-size:12px;
+      letter-spacing:.04em;
+    }
+    .engine-report-brand span{
+      display:block;
+      margin-top:.15rem;
+      color:#5b6b7b;
+      font-size:9px;
+    }
+    .engine-report-title-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      margin:.85rem 0 .6rem;
+      padding-bottom:.5rem;
+      border-bottom:2px solid #1a2e4a;
+    }
+    .engine-report-title-row h3{
+      margin:0;
+      color:#4a6fa5;
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .engine-report-badge{
+      flex:none;
+      padding:.25rem .45rem;
+      border-radius:3px;
+      background:#4a6fa5;
+      color:#fff;
+      font-size:8px;
+      font-weight:700;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+    .engine-report-meta{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:.5rem;
+      margin-bottom:.65rem;
+    }
+    .engine-report-meta div{
+      min-width:0;
+      padding:.45rem;
+      border:1px solid #d7dee6;
+      border-radius:3px;
+      background:#fbfcfd;
+    }
+    .engine-report-meta span{
+      display:block;
+      color:#5b6b7b;
+      font-size:8px;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+    }
+    .engine-report-meta strong{
+      display:block;
+      margin-top:.15rem;
+      color:#1a2e4a;
+      font-size:10px;
+      overflow-wrap:anywhere;
+    }
+    .engine-report-table{
+      width:100%;
+      border-collapse:collapse;
+      table-layout:fixed;
+      font-size:9px;
+    }
+    .engine-report-table th{
+      padding:.45rem .4rem;
+      background:#1a2e4a;
+      color:#fff;
+      font-size:8px;
+      letter-spacing:.03em;
+      text-align:left;
+      text-transform:uppercase;
+      vertical-align:top;
+    }
+    .engine-report-table td{
+      padding:.45rem .4rem;
+      border-bottom:1px solid #d7dee6;
+      color:#1f2a37;
+      line-height:1.35;
+      overflow-wrap:anywhere;
+      vertical-align:top;
+    }
+    .engine-report-table tbody tr:nth-child(even) td{background:#f7f9fb}
+    .engine-report-table .report-value{font-weight:800}
+    .engine-report-table .report-value.review,
+    .engine-report-table .report-status.review{color:#c0392b}
+    .engine-report-table .report-value.yes{color:#c77f1e}
+    .engine-report-table .report-value.no{color:#2e7d32}
+    .engine-report-table .report-status{font-weight:700}
+    .engine-report-note{
+      margin:.6rem 0 0;
+      color:#5b6b7b;
+      font-size:9px;
+      line-height:1.45;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    @keyframes cinematicIn{
+      from{opacity:0;transform:translateY(14px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes toplinePulse{
+      0%,100%{opacity:.3}
+      50%{opacity:.9}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+    }
+    .control-lane{
+      min-width:0;
+      padding:7rem 2rem 0;
+      border-left:0;
+      display:flex;
+      flex-direction:column;
+    }
+    .control-lane .percent-readout{order:2}
+    .control-lane .progress-track{order:3}
+    .control-lane .status{order:4}
+    .control-lane .control-rule{order:5}
+    .control-lane .control-kicker{order:6}
+    .control-lane .milestones{order:1}
+    .control-kicker{color:var(--muted);font-size:11px;letter-spacing:.12em}
+    .percent{
+      font-size:3.5rem !important;
+      font-weight:800 !important;
+      line-height:.9 !important;
+      color:#ffffff !important;
+      letter-spacing:-.06em !important;
+      display:block !important;
+      margin-bottom:.5rem !important;
+    }
+    .percent.completed{color:var(--green) !important}
+    .percent-sign{font-size:1.5rem;color:var(--muted);letter-spacing:0}
+    .progress-track{height:2px;margin-top:1.25rem;background:var(--blue-line)}
+    .progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#f87171,#10b981)}
+    .status{min-height:2.5rem;margin:1rem 0;color:var(--red);font-size:11px;line-height:1.5}
+    .control-rule{margin:1rem 0 .75rem;border:0;border-top:1px solid var(--blue-line)}
+    .milestones{display:grid;gap:0;color:var(--muted);    font-size:12px;
+    overflow-wrap:anywhere;line-height:1.4}
+    .milestone{
+      display:grid;
+      grid-template-columns:2.2em minmax(0,1fr) auto;
+      align-items:start;
+      column-gap:.35rem;
+      min-height:3.8rem;
+      padding:.65rem 0;
+      border-bottom:1px solid rgba(30,64,175,.25);
+    }
+    .milestone.active{color:var(--white)}
+    .milestone.done{color:var(--green)}
+    .milestone .mark{display:block;width:auto;color:inherit}
+    .milestone .milestone-label{color:inherit;overflow-wrap:anywhere}
     .cta{
       position:relative;
-      margin-top:4rem;
-      padding:4rem 0 4.5rem;
+      margin-top:5rem;
+      padding:3rem 0 3.5rem;
       border-top:1px solid rgba(56,189,248,.25);
       border-bottom:1px solid var(--line);
-      background:linear-gradient(180deg,transparent,rgba(9,26,46,.15) 30%,rgba(9,26,46,.15) 70%,transparent);
     }
-    .cta-kicker{margin:0 0 .8rem;color:var(--green);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-    .cta h2{max-width:760px;margin:0;color:var(--white);font-size:clamp(2rem,4.2vw,3.2rem);font-weight:400;letter-spacing:-.03em;line-height:1.15}
-    .cta-copy{max-width:760px;margin:1.2rem 0 2rem;color:#cbd5e1;font-size:15px;line-height:1.7}
+    .cta::before{
+      content:"05 / COLLABORATE";
+      position:absolute;
+      top:-.65rem;
+      left:0;
+      padding-right:1rem;
+      background:#02070d;
+      color:var(--green);
+      font-size:10px;
+      letter-spacing:.16em;
+    }
+    .cta-kicker{margin:0 0 .75rem;color:var(--green);font-size:10px;letter-spacing:.16em}
+    .cta h2{max-width:760px;margin:0;color:var(--white);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:400;letter-spacing:-.06em;line-height:1.05}
+    .cta-copy{max-width:760px;margin:1rem 0 1.5rem;color:#94a3b8;font-size:12px;line-height:1.7}
     .safeharbor-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
-    .safeharbor-step{min-width:0;padding:1.4rem;background:linear-gradient(145deg,rgba(13,29,43,.97),rgba(7,17,27,.98))}
-    .safeharbor-step-index{display:block;margin-bottom:.8rem;color:var(--green);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-    .safeharbor-step h3{margin:0 0 .7rem;color:var(--white);font-size:16px;font-weight:600;line-height:1.35}
-    .safeharbor-step p{margin:0;color:#a8b7c5;font-size:13px;line-height:1.6}
-    .cta-contact{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.6rem}
+    .safeharbor-step{min-width:0;padding:1.25rem;background:linear-gradient(145deg,rgba(13,29,43,.97),rgba(7,17,27,.98))}
+    .safeharbor-step-index{display:block;margin-bottom:.75rem;color:var(--green);font-size:10px;letter-spacing:.14em}
+    .safeharbor-step h3{margin:0 0 .65rem;color:var(--white);font-size:14px;font-weight:500;line-height:1.4}
+    .safeharbor-step p{margin:0;color:#a8b7c5;font-size:11px;line-height:1.7}
+    .cta-contact{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:1.5rem}
     .cta a{
       display:inline-flex;
       align-items:center;
       gap:1rem;
       flex:0 0 auto;
-      padding:1.1rem 1.4rem;
-      border:2px solid rgba(245,158,11,.5);
-      background:rgba(245,158,11,.04);
+      padding:.9rem 1rem;
+      border:1px solid rgba(245,158,11,.45);
       color:var(--amber);
-      font-size:14px;
-      font-weight:600;
-      letter-spacing:.06em;
+      font-size:12px;
+      letter-spacing:.08em;
       text-transform:uppercase;
-      transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+      transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
     }
-    .cta a::before{content:"→";color:var(--amber);font-size:16px;font-weight:700}
-    .cta a:hover{background:rgba(245,158,11,.12);border-color:var(--amber);color:var(--white);transform:translateY(-2px);box-shadow:0 4px 12px rgba(245,158,11,.15)}
-    .cta-meta{margin:0;color:var(--muted);font-size:10px;line-height:1.8;letter-spacing:.06em}
-    footer{display:block;padding:2.5rem 0 4rem;border-top:0;color:var(--muted);font-size:11px}
+    .cta a::before{content:"[ LINK ]";color:rgba(245,158,11,.65);font-size:9px}
+    .cta a:hover{background:rgba(245,158,11,.1);border-color:var(--amber);color:var(--white);transform:translateY(-2px)}
+    .cta-meta{margin:0;color:var(--muted);font-size:9px;line-height:1.8;letter-spacing:.08em}
+    footer{display:block;padding:2rem 0 4rem;border-top:0;color:var(--muted);font-size:10px}
     footer a{color:rgba(56,189,248,.72);transition:color .2s ease}
     footer a:hover{color:#38bdf8}
-    .footer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem;align-items:start}
-    .footer-brand{color:var(--white);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-    .footer-brand span{display:block;margin-top:.5rem;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:none}
-    .footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.45rem 1.25rem;color:var(--muted);font-size:11px}
-    .footer-contact-label{color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-    .footer-note{grid-column:1/-1;margin:1rem 0 0;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.8}
-    .footer-note a{white-space:nowrap}
-    .report-preview{margin:0 auto 3.5rem;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid rgba(56,189,248,.24);border-left:3px solid var(--green);background:linear-gradient(145deg,rgba(9,26,46,.76),rgba(2,7,13,.94))}
-    .report-preview-heading{max-width:760px;margin:0 0 1.4rem;color:var(--white);font-size:clamp(1.4rem,2.8vw,2rem);font-weight:400;letter-spacing:-.03em;line-height:1.25}
-    .report-doc{max-width:640px;margin:0;padding:1.6rem;border:1px solid var(--line);background:rgba(2,7,13,.7);font-size:14px;line-height:1.6}
-    .report-doc-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem}
-    .report-doc-title{margin:0;color:var(--white);font-size:15px;font-weight:600;letter-spacing:.02em}
-    .report-doc-meta{color:var(--muted);font-size:11px;text-align:right;line-height:1.6}
-    .report-doc-section{margin-bottom:1.35rem}
-    .report-doc-section:last-child{margin-bottom:0}
-    .report-doc-section h4{margin:0 0 .55rem;color:#38bdf8;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-    .report-doc-row{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid rgba(30,41,59,.5)}
-    .report-doc-row:last-child{border-bottom:0}
-    .report-doc-label{color:#a8b7c5;font-size:13px}
-    .report-doc-value{color:var(--white);font-size:13px;font-weight:500}
-    .report-doc-value.green{color:var(--green)}
-    .report-doc-value.amber{color:var(--amber)}
-    .report-doc-value.red{color:var(--red)}
-    .report-doc-note{margin:.85rem 0 0;color:var(--muted);font-size:12px;line-height:1.6;font-style:italic}
-    .report-preview-badge{display:inline-block;margin-top:1.25rem;padding:.5rem .8rem;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.06);color:var(--green);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-    .site-attestation{padding:3.5rem 0 1rem;border-top:1px solid var(--line)}
-    .site-attestation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--line);background:var(--line)}
-    .site-attestation-card{min-width:0;padding:1.6rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
-    .site-attestation-card h2{margin:0 0 .8rem;color:var(--white);font-size:15px;font-weight:600;line-height:1.35}
-    .site-attestation-card p{margin:.7rem 0 0;color:#a8b7c5;font-size:13px;line-height:1.65}
-    .site-attestation-card strong{color:var(--white)}
-    .site-attestation-card a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
+    .footer-copy{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+    .footer-copy a{white-space:nowrap}
+    
+    
+    
+    
+    
+    
+    
+    
     .site-skip-link{position:absolute;z-index:20;top:.5rem;left:.5rem;padding:.6rem .8rem;transform:translateY(-160%);border:1px solid #38bdf8;background:#02070d;color:#fff}
     .site-skip-link:focus{transform:translateY(0)}
     a:focus-visible{outline:2px solid #7dd3fc;outline-offset:4px}
-    /* Tablet: 761-900px — collapse wide grids before they get cramped */
-    @media(max-width:900px){
-      .simulation-header{flex-direction:column;gap:1rem}
-      .simulation-badge{align-self:flex-start}
-      .simulation-flow{grid-template-columns:1fr;gap:1.25rem}
-      .simulation-card:not(:last-child)::after{content:"↓";top:auto;right:1rem;bottom:-1.1rem;transform:none}
-      .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 0;padding:2rem 0}
-      .benchmark:nth-child(3){border-left:0}
-      .section-grid{gap:1rem}
-      .fusion-inputs{grid-template-columns:1fr;gap:1rem}
-      .fusion-input::after{content:""}
-      .fusion-outputs{grid-template-columns:1fr;gap:1rem}
-      .fusion-output::before{content:""}
-      .site-attestation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .safeharbor-flow{grid-template-columns:1fr}
-    }
+    @media(max-width:760px){.site-footer-contacts{justify-content:flex-start;margin-top:1rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
     @media(max-width:760px){
       .lane{width:min(100% - 2rem,1000px)}
       .bar{gap:1rem;align-items:flex-start;padding:1.25rem 0;flex-direction:column}
-      nav{gap:1rem;flex-wrap:wrap}
-      .hero{padding:3.5rem 0 2.5rem;padding-left:1.25rem}
-      .hero h1{line-height:1.04;font-size:clamp(2rem,9vw,3.5rem)}
-      .hero p{font-size:15px;padding-left:1rem}
-      .hero-title-followup{display:block}
+      nav{gap:1rem}
+      .hero{padding:3rem 0 2rem}
       .benchmarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 0}
-      .metric{font-size:clamp(1.2rem,5vw,1.8rem)}
-      .label{font-size:11px}
-      .benchmark{padding:0 .75rem}
-      .benchmark:first-child,.benchmark:nth-child(3){padding-left:0;border-left:0}
-      .section-grid{grid-template-columns:1fr}
-      .section-heading,.simulation-heading{font-size:clamp(1.4rem,5vw,2rem)}
-      .section-intro,.simulation-intro{font-size:14px}
-      .section-card h3,.simulation-card h3{font-size:15px}
-      .section-card p,.simulation-card p{font-size:13px}
-      .section-audience{grid-template-columns:1fr}
-      .filter-grid{grid-template-columns:1fr}
-      .filter{font-size:13px}
-      .report-doc{padding:1.2rem}
-      .report-doc-header{flex-direction:column;gap:.5rem}
-      .report-doc-meta{text-align:left}
-      .site-attestation-grid{grid-template-columns:1fr}
-      .cta{margin-top:3rem;padding:3rem 0}
-      .cta h2{font-size:clamp(1.7rem,7vw,2.5rem)}
+      .benchmark:nth-child(3){padding-left:1rem;border-left:0}
+      .workflow-grid{grid-template-columns:1fr;gap:1rem}
+      .workflow-card:not(:last-child)::after{content:"↓";top:auto;right:1.2rem;bottom:-1.25rem}
+      .digest-row{grid-template-columns:1fr;gap:.45rem}
+      .digest-arrow{display:none}
+      .filter-grid{grid-template-columns:repeat(2,1fr)}
+      .sticky{
+        height:100vh;
+        height:100svh;
+        min-height:100vh;
+        min-height:100svh;
+        align-items:stretch;
+      }
+      .workspace{
+        height:100%;
+        min-height:0 !important;
+        padding:4.5rem .75rem .75rem !important;
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-rows:minmax(0,1fr) auto;
+        gap:0 !important;
+        align-items:stretch !important;
+      }
+      .workspace-topline{top:.75rem;left:.75rem;right:.75rem;align-items:center;gap:.5rem;padding-bottom:.5rem;font-size:8px}
+      .log-lane{
+        min-height:0;
+        padding-right:0;
+        padding-bottom:0;
+        border-right:0 !important;
+      }
+      .log-heading{gap:.35rem;margin-bottom:.4rem;font-size:9px}
+      .log-shell{display:flex;flex:1 1 0;min-height:0;flex-direction:column}
+      .log-shell pre{height:auto;min-height:0;flex:1 1 0;margin:.4rem .4rem 0}
+      .log-footer{gap:.4rem;margin:.4rem .5rem .25rem;padding-top:.35rem;font-size:8px}
+      #pallas-canvas{font-size:9px;line-height:1.2}
+      #pallas-canvas .log-entry{min-height:0;padding:.08rem .2rem;line-height:1.15}
+      #pallas-canvas .log-break{display:none}
+      #diagnostic-report{inset:0}
+      .workspace{width:calc(100vw - 1rem) !important}
+      .engine-report-sheet{padding:.55rem}
+      .engine-report-brand img{width:26px;height:26px}
+      .engine-report-brand strong{font-size:10px}
+      .engine-report-brand span{font-size:8px}
+      .engine-report-title-row{gap:.4rem;margin:.5rem 0;padding-bottom:.35rem}
+      .engine-report-title-row h3{font-size:10px}
+      .engine-report-badge{padding:.2rem .3rem;font-size:7px}
+      .engine-report-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;margin-bottom:.4rem}
+      .engine-report-meta div{padding:.3rem}
+      .engine-report-meta div:first-child{grid-column:1/-1}
+      .engine-report-meta span{font-size:7px}
+      .engine-report-meta strong{font-size:8px}
+      .engine-report-table,
+      .engine-report-table tbody{display:block}
+      .engine-report-table thead{
+        position:absolute;
+        width:1px;
+        height:1px;
+        padding:0;
+        overflow:hidden;
+        clip:rect(0,0,0,0);
+        white-space:nowrap;
+        clip-path:inset(50%);
+      }
+      .engine-report-table tbody tr{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        margin-bottom:.35rem;
+        border:1px solid #d7dee6;
+      }
+      .engine-report-table td{display:block;padding:.28rem .35rem;border:0;font-size:8px}
+      .engine-report-table td::before{
+        display:block;
+        margin-bottom:.1rem;
+        color:#5b6b7b;
+        content:attr(data-label);
+        font-size:7px;
+        font-weight:700;
+        letter-spacing:.03em;
+        text-transform:uppercase;
+      }
+      .engine-report-table td[data-label="Metric"],
+      .engine-report-table td[data-label="Gate / Threshold"],
+      .engine-report-table td[data-label="Action Required"]{grid-column:1/-1}
+      .engine-report-table td[data-label="Metric"]{font-weight:700;background:#f7f9fb}
+      .engine-report-table td[data-label="Metric"]::before{display:none}
+      .engine-report-note{margin-top:.35rem;font-size:8px}
+      
+      
+      .control-lane{padding:.4rem .25rem 0}
+      .control-lane .milestones{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8rem;font-size:8px;line-height:1.15}
+      .milestone{grid-template-columns:1.5em minmax(0,1fr);column-gap:.25rem;min-height:0;padding:.12rem 0}
+      .percent{font-size:2.2rem !important;margin:.2rem 0 !important}
+      .percent-sign{font-size:1rem}
+      .progress-track{margin-top:.3rem}
+      .status{min-height:0;margin:.3rem 0;font-size:8px;line-height:1.2}
+      .control-rule{margin:.35rem 0}
+      .control-kicker{font-size:8px}
+      .cta{margin-top:3rem;padding:2.5rem 0}
       .safeharbor-flow{grid-template-columns:1fr}
       .cta-contact{align-items:flex-start;flex-direction:column;gap:1rem}
-      .footer-grid{grid-template-columns:1fr;gap:1.25rem}
-      .footer-links{justify-content:flex-start}
       footer{padding-bottom:2rem}
     }
   </style>
-  <link rel="stylesheet" href="/assets/site.css?v=mobile-20261206">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
   <a class="site-skip-link" href="#main-content">Skip to main content</a>
   <header class="lane bar">
-    <a class="site-brand" href="/?v=ef8199a" aria-label="Pallas Engine home">
-      <img class="site-brand-mark" src="/assets/favicon.svg?v=8794543" alt="" aria-hidden="true">
+    <a class="site-brand" href="/" aria-label="Pallas Engine home">
+      <img class="site-brand-mark" src="/assets/favicon.svg" alt="" aria-hidden="true">
       <span>THE <span class="site-brand-accent">PALLAS</span> ENGINE</span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="/?v=ef8199a" aria-current="page">Overview</a>
+      <a href="/" aria-current="page">Overview</a>
       <a href="/engine/">Engine</a>
-      <a href="/about/?v=e295a65">About</a>
-      <a href="/contact">Reach Us</a>
-      <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security</a>
+      <a href="/about">About</a>
+      <a href="/contact">Reach us</a>
+      <a href="/compliance-security">Compliance &amp; Security</a>
     </nav>
   </header>
 
@@ -402,224 +807,103 @@
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
-      <div class="benchmark"><span class="metric">48 HOURS</span><span class="label">Summary delivered</span></div>
-      <div class="benchmark"><span class="metric">$0 COST</span><span class="label">First audit is free</span></div>
-      <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back</span></div>
-      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">Data stays with you</span></div>
+      <div class="benchmark"><span class="metric">0-EGRESS</span><span class="label">Local synthetic evaluation only</span></div>
+      <div class="benchmark"><span class="metric">READ-ONLY FHIR R4</span><span class="label">Least-privilege, sponsor-authorized access</span></div>
+      <div class="benchmark"><span class="metric">321 PASSING</span><span class="label">Deterministic verification tests</span></div>
+      <div class="benchmark"><span class="metric">FHIR R4 ADAPTER</span><span class="label">Fail-closed ingestion checks</span></div>
     </section>
 
-    <section class="lane section" aria-labelledby="fusion-heading">
-      <p class="section-kicker">02 // THE ENGINE</p>
-      <h2 class="section-heading" id="fusion-heading">Three streams. One review. No guessing.</h2>
-      <p class="section-intro">Cross-checks diagnoses, vitals, and orders from your EHR before calling anything a gap.</p>
-      <div class="fusion" aria-label="Tri-modal fusion diagram">
-        <div class="fusion-inputs">
-          <div class="fusion-input">
-            <span class="fusion-input-tag">DIAGNOSES</span>
-            <h3>What was coded</h3>
-          </div>
-          <div class="fusion-input">
-            <span class="fusion-input-tag">VITALS</span>
-            <h3>What was charted</h3>
-          </div>
-          <div class="fusion-input">
-            <span class="fusion-input-tag">ORDERS</span>
-            <h3>What was prescribed</h3>
-          </div>
-        </div>
-        <div class="fusion-core">
-          <span class="fusion-core-tag">CROSS-CHECK</span>
-          <h3>Unknown is never absent. Absent is never normal.</h3>
-        </div>
-        <div class="fusion-outputs">
-          <div class="fusion-output routine">
-            <span class="fusion-output-tag">COMPLETE</span>
-          </div>
-          <div class="fusion-output watch">
-            <span class="fusion-output-tag">APPROACHING</span>
-          </div>
-          <div class="fusion-output critical">
-            <span class="fusion-output-tag">GAP FOUND</span>
-          </div>
-        </div>
-      </div>
-      <p class="fusion-note"><a href="/engine/" style="color:#38bdf8;text-decoration:underline;text-underline-offset:3px">How it works →</a></p>
-    </section>
-
-    <section class="lane section section-green" aria-labelledby="engine-model-heading">
-      <p class="section-kicker" style="color:var(--green)">03 // WHAT WE REVIEW</p>
-      <h2 class="section-heading" id="engine-model-heading">Two windows. One review.</h2>
-      <div class="section-grid">
-        <article class="section-card">
-          <h3>72h–Day 10 BP Recheck</h3>
-          <p>Missed postpartum blood pressure follow-ups.</p>
-        </article>
-        <article class="section-card">
-          <h3>HEDIS Day 7–84</h3>
-          <p>Approaching or past the postpartum care window.</p>
-        </article>
-        <article class="section-card">
-          <h3>Data Quality</h3>
-          <p>Invalid records rejected, never guessed.</p>
-        </article>
-      </div>
-    </section>
-
-
-    <section class="lane example-section" aria-labelledby="simulation-heading">
-      <div class="simulation-header">
-        <div>
-              <p class="simulation-kicker">04 // EXAMPLE</p>
-              <h2 class="simulation-heading" id="simulation-heading">Day 45 postpartum review.</h2>
-        </div>
-        <span class="simulation-badge">SYNTHETIC DATA</span>
-      </div>
-      <div class="simulation-flow" aria-label="Postpartum review stages">
-        <article class="simulation-card">
-          <p class="simulation-step">INPUT</p>
-          <h3>One delivery</h3>
-          <ul class="simulation-timeline">
-            <li class="simulation-event">
-              <span class="simulation-time">DAY 0</span>
-              <div><strong>Delivery</strong><span>Validated</span></div>
-            </li>
-            <li class="simulation-event">
-              <span class="simulation-time">DAY 3–10</span>
-              <div><strong>BP window</strong><span>No readings</span></div>
-            </li>
-            <li class="simulation-event">
-              <span class="simulation-time">DAY 45</span>
-              <div><strong>Review</strong><span>No follow-up</span></div>
-            </li>
-          </ul>
-        </article>
-        <article class="simulation-card">
-          <p class="simulation-step">RULES</p>
-          <h3>Check windows</h3>
-          <ul class="simulation-rule-list">
-            <li class="simulation-rule">
-              <strong>BP recheck</strong>
-              <span>72h–240h</span>
-              <span class="simulation-rule-result">0 found</span>
-            </li>
-            <li class="simulation-rule">
-              <strong>HEDIS follow-up</strong>
-              <span>Days 7–84</span>
-              <span class="simulation-rule-result">Not overdue</span>
-            </li>
-          </ul>
-        </article>
-        <article class="simulation-card">
-          <p class="simulation-step">OUTPUT</p>
-          <h3>Care-gap summary</h3>
-          <ul class="simulation-result-list">
-            <li><span>Deliveries</span><strong>1</strong></li>
-            <li><span>Missed BP</span><strong>1</strong></li>
-            <li><span>HEDIS</span><strong>Approaching</strong></li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="lane filters" aria-label="Postpartum review parameters">
-      <p class="section-label">05 // REVIEW PARAMETERS</p>
-      <div class="filter-grid">
-        <div class="filter"><strong>BP Recheck Window:</strong> 72 hours–Day 10 postpartum</div>
-        <div class="filter"><strong>HEDIS Follow-Up:</strong> Day 7–84 postpartum care visit</div>
-        <div class="filter"><strong>Turnaround:</strong> 48-hour care-gap summary</div>
-        <div class="filter"><strong>Data Quality:</strong> Invalid BP data rejected before review</div>
-      </div>
-    </section>
-
-    <section class="lane report-preview" aria-label="Care-gap summary preview">
-      <p class="section-label">06 // WHAT YOU RECEIVE</p>
-      <h2 class="report-preview-heading">A care-gap summary your team can act on.</h2>
-      <div class="report-doc" aria-label="Sample care-gap summary document">
-        <div class="report-doc-header">
-          <h3 class="report-doc-title">Clinic Gap Audit — Executive Digest</h3>
-          <div class="report-doc-meta">
-            Cohort: Outpatient OB/GYN<br>
-            Profile: Outpatient Clinic (Shadow Pilot)<br>
-            Generated: Within 48 hours
+    <section class="scroll-track" aria-label="Synthetic retrospective audit trace">
+      <div class="sticky">
+        <div class="lane workspace">
+          <div class="workspace-topline"><span><strong>LOCAL SYNTHETIC AUDIT / NO LIVE EHR DATA</strong></span><span class="live">● RETROSPECTIVE / NO CLINICAL ALERTS</span></div>
+          <span class="crosshair tl">+</span><span class="crosshair tr">+</span><span class="crosshair bl">+</span><span class="crosshair br">+</span>
+          <span class="axis loc">RULE_SET // POSTPARTUM</span>
+          <span class="axis frame">RENDER_MODE // DEMO</span>
+          <span class="axis node">INPUT // SYNTHETIC</span>
+          <div class="workspace-grid">
+            <div class="log-lane">
+              <div class="log-heading"><span>PREAUTHORED SYNTHETIC FIXTURE / RULE TRACE</span><strong id="stream-state">IDLE</strong></div>
+              <div class="log-shell">
+                <pre aria-live="polite"><code id="pallas-canvas"></code></pre>
+                <div class="log-footer"><span>SYNTHETIC TRACE / NO PATIENT DATA</span><span id="stream-tail">SCROLL TO REVIEW</span></div>
+              </div>
+              <div id="diagnostic-report" role="region" aria-labelledby="engine-report-title" aria-live="polite" aria-hidden="true">
+                <div class="engine-report-sheet">
+                  <div class="engine-report-brand">
+                    <img src="/assets/owl-medallion.png" alt="" aria-hidden="true">
+                    <div><strong>THE PALLAS ENGINE</strong><span>Postpartum review / synthetic sample</span></div>
+                  </div>
+                  <div class="engine-report-title-row">
+                    <h3 id="engine-report-title">KPI Detail Table</h3>
+                    <span class="engine-report-badge">Synthetic Preview</span>
+                  </div>
+                  <div class="engine-report-meta">
+                    <div><span>Source</span><strong>Complete synthetic FHIR bundle</strong></div>
+                    <div><span>Eligible deliveries</span><strong>1</strong></div>
+                    <div><span>Batch cutoff</span><strong>Day +45</strong></div>
+                  </div>
+                  <table class="engine-report-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" style="width:28%">Metric</th>
+                        <th scope="col" style="width:14%">Value</th>
+                        <th scope="col" style="width:20%">Gate / Threshold</th>
+                        <th scope="col" style="width:18%">Status</th>
+                        <th scope="col" style="width:20%">Action Required</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Metric">Missed 72-Hour BP Rechecks</td>
+                        <td data-label="Value" class="report-value review">1</td>
+                        <td data-label="Gate / Threshold">Caller-defined 72-hour measure; Day 3–10 (72–240h)</td>
+                        <td data-label="Status" class="report-status review">REVIEW</td>
+                        <td data-label="Action Required">Review source records under the approved clinic workflow</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Metric">Approaching HEDIS Deadline</td>
+                        <td data-label="Value" class="report-value yes">Yes</td>
+                        <td data-label="Gate / Threshold">Postpartum Days 7–84; approaching at Day 45</td>
+                        <td data-label="Status" class="report-status">Reported</td>
+                        <td data-label="Action Required">Informational aggregate only</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Metric">HEDIS Postpartum Gaps</td>
+                        <td data-label="Value" class="report-value no">No</td>
+                        <td data-label="Gate / Threshold">Overdue only after Day 84 without a qualifying visit</td>
+                        <td data-label="Status" class="report-status">Reported</td>
+                        <td data-label="Action Required">Informational aggregate only</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="engine-report-note">At Day +45, no qualifying visit is found, so the deadline is approaching but not overdue. Scheduling status is not evaluated. This preauthored synthetic sample is not a live browser run or clinical validation.</p>
+                </div>
+              </div>
+              
+            </div>
+            <aside class="control-lane">
+              <div class="percent-readout"><span id="percent" class="percent">0</span><span class="percent-sign">%</span></div>
+              <div class="progress-track"><span id="progress-meter"></span></div>
+              <div id="status" class="status">SCROLL TO REVIEW THE SYNTHETIC TRACE</div>
+              <hr class="control-rule">
+              <div class="control-kicker">SYNTHETIC RULE TRACE STEPS</div>
+              <div id="milestones" class="milestones">
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Synthetic input and schema checks</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Timestamp and source-completeness checks</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Postpartum BP and HEDIS day-window rules</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Explicit eligibility and unknown-state handling</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Aggregate retrospective review output</span></div>
+              </div>
+            </aside>
           </div>
         </div>
-        <div class="report-doc-section">
-          <h4>Delivery Cohort</h4>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Eligible deliveries reviewed</span>
-            <span class="report-doc-value">14</span>
-          </div>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Source completeness</span>
-            <span class="report-doc-value green">Complete — all records validated</span>
-          </div>
-        </div>
-        <div class="report-doc-section">
-          <h4>BP Recheck Windows (72h–Day 10)</h4>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Valid rechecks documented</span>
-            <span class="report-doc-value green">11 of 14</span>
-          </div>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Missed rechecks</span>
-            <span class="report-doc-value amber">3 patients</span>
-          </div>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Windows still open</span>
-            <span class="report-doc-value">0 patients (all windows closed)</span>
-          </div>
-        </div>
-        <div class="report-doc-section">
-          <h4>HEDIS Postpartum Follow-Up (Days 7–84)</h4>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Qualifying visits documented</span>
-            <span class="report-doc-value green">12 of 14</span>
-          </div>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Approaching window</span>
-            <span class="report-doc-value amber">2 patients (Day 55–65)</span>
-          </div>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Overdue</span>
-            <span class="report-doc-value green">0 patients</span>
-          </div>
-        </div>
-        <div class="report-doc-section">
-          <h4>Data Quality</h4>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Malformed BP readings</span>
-            <span class="report-doc-value green">0 (rejected before review)</span>
-          </div>
-          <div class="report-doc-row">
-            <span class="report-doc-label">Quarantined records</span>
-            <span class="report-doc-value green">0</span>
-          </div>
-        </div>
-      </div>
-      <span class="report-preview-badge">SYNTHETIC DATA</span>
-    </section>
-
-    <section class="lane site-attestation" id="security-attestation" aria-labelledby="attestation-title">
-      <p class="section-label">07 // TRUST</p>
-      <div class="site-attestation-grid">
-        <article class="site-attestation-card">
-          <h2 id="attestation-title">Read-only.</h2>
-          <p>No write-back. No alerts. Past records only.</p>
-        </article>
-        <article class="site-attestation-card">
-          <h2>Data stays with you.</h2>
-          <p>Never leaves your clinic environment.</p>
-        </article>
-        <article class="site-attestation-card">
-          <h2>Not a medical device.</h2>
-          <p><a href="/compliance-security/">Compliance details →</a></p>
-        </article>
       </div>
     </section>
 
     <section class="lane cta" aria-label="Free pilot audit">
       <div class="cta-intro">
-        <p class="cta-kicker">08 // FREE PILOT</p>
+        <p class="cta-kicker">03 // FREE PILOT</p>
         <h2>No-cost review of your postpartum care gaps.</h2>
         <p class="cta-copy">Send a de-identified export. Receive a care-gap summary in 48 hours.</p>
       </div>
@@ -631,25 +915,189 @@
   </main>
 
   <footer class="lane">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        THE PALLAS ENGINE
-        <span>Guardian Clinical Informatics, LLC · Lancaster, CA</span>
-      </div>
-      <div class="footer-links">
-        <a href="/">Overview</a>
-        <a href="/engine/">Engine</a>
-        <a href="/about/">About</a>
-        <a href="/contact">Reach Us</a>
-        <a href="/compliance-security/">Compliance &amp; Security</a>
-        <span class="footer-contact-label">Contact:</span>
-        <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a>
-        <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a>
-        <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a>
-      </div>
-      <p class="footer-note">Retrospective documentation review under 21st Century Cures Act § 3060. Non-device framing is preliminary engineering context — not a legal determination, FDA clearance, or production approval.</p>
-    </div>
+    <p class="footer-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
   </footer>
 
+  <script>
+    "use strict";
+    (function(){
+      var logArray = [
+        "[DEMO] SYNTHETIC FHIR BUNDLE / NO PATIENT DATA",
+        "trace_source=preauthored  engine_execution=not_run_in_browser",
+        "source_complete=attested  batch_cutoff=Day_45",
+        "delivery=delivery-001  allowlist_match=explicit",
+        "eligible_delivery_count=1  quarantine_reasons=0",
+        "BP_window=72h_to_240h  Day_3_to_Day_10",
+        "valid_BP_panels_in_window=0",
+        "window_closed=true  cutoff_after_Day_10=true",
+        "missed_72hr_bp_rechecks=1",
+        "HEDIS_window=calendar_Day_7_to_Day_84",
+        "qualifying_follow_up_encounters_by_Day_45=0",
+        "approaching_hedis_deadline=true",
+        "hedis_postpartum_gaps=false  overdue_after_Day_84=false",
+        "scheduling_status=not_evaluated",
+        "output=aggregate_retrospective_digest  eligible_deliveries=1",
+        "guardrail_example=incomplete_source  absence_metrics=unknown",
+        "guardrail_example=invalid_BP_components  outcome=quarantined",
+        "diagnosis=none  clinical_alerts=none  treatment_advice=none",
+        "ehr_writeback=none  patient_data_egress=none",
+        "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
+      ];
+      var canvas=document.getElementById("pallas-canvas");
+      var report=document.getElementById("diagnostic-report");
+      var percent=document.getElementById("percent");
+      var progressMeter=document.getElementById("progress-meter");
+      var status=document.getElementById("status");
+      var streamState=document.getElementById("stream-state");
+      var streamTail=document.getElementById("stream-tail");
+      var milestones=Array.prototype.slice.call(document.querySelectorAll(".milestone"));
+      var stepThresholds=[.2,.5,.7,.9,1];
+      var logBatchSize=4;
+      var track=document.querySelector(".scroll-track");
+      var logLane=document.querySelector(".log-lane");
+      var renderFrame=null;
+      var lastRenderedBatchCount=-1;
+      var lastProgressValue=-1;
+      var findingsRevealTimer=null;
+      var findingsRevealed=false;
+      var completionLocked=false;
+      var endZoneActive=false;
+      var trackTop=0;
+      var trackTravel=0;
+
+      function measureTrack(){
+        var rect=track.getBoundingClientRect();
+        trackTop=rect.top+window.scrollY;
+        // Reserve a sticky runway after completion so the panel does not snap away.
+        trackTravel=Math.max(0,track.offsetHeight-window.innerHeight*1.4);
+      }
+
+      function getCurrentRatio(){
+        return trackTravel>0
+          ? Math.max(0,Math.min(1,(window.scrollY-trackTop)/trackTravel))
+          : 0;
+      }
+
+      function decorateLog(lines){
+        return lines.map(function(line){
+          var entry=line
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/  /g,'<br class="log-break">  ')
+            .replace(/(0x[0-9A-Fa-f]+)/g,'<span class="address">$1</span>')
+            .replace(/(\[(?:DEMO|LOCAL_AUDIT_REPORT)\])/g,'<span class="node">$1</span>')
+            .replace(/(\[i\])/g,'<span class="target">$1</span>');
+          return '<span class="log-entry">'+entry+'</span>';
+        }).join("");
+      }
+
+      function renderNow(){
+        if(completionLocked){return;}
+        var rawRatio=getCurrentRatio();
+        // Keep completion stable across tiny reversals at the end of the track.
+        if(rawRatio>=.999){
+          endZoneActive=true;
+        }else if(rawRatio<.99){
+          endZoneActive=false;
+        }
+        var ratio=endZoneActive?1:rawRatio;
+        var tracePosition=ratio*logArray.length;
+        var lastBatchIndex=Math.ceil(logArray.length/logBatchSize)-1;
+        var activeBatchIndex=Math.min(lastBatchIndex,Math.floor(tracePosition/logBatchSize));
+        var batchCount=ratio===0?0:activeBatchIndex+1;
+        if(batchCount!==lastRenderedBatchCount){
+          var batches=[];
+          for(var batchIndex=0;batchIndex<batchCount;batchIndex++){
+            var batchStart=batchIndex*logBatchSize;
+            var batchEnd=Math.min(batchStart+logBatchSize,logArray.length);
+            batches.push('<span class="log-batch">'+decorateLog(logArray.slice(batchStart,batchEnd))+'</span>');
+          }
+          canvas.innerHTML=batches.join("");
+          lastRenderedBatchCount=batchCount;
+        }
+        var activeBatch=canvas.lastElementChild;
+        if(activeBatch){
+          var batchProgress=ratio>=1
+            ? 1
+            : Math.max(0,Math.min(1,(tracePosition-activeBatchIndex*logBatchSize)/logBatchSize));
+          activeBatch.style.clipPath="inset(0 0 "+((1-batchProgress)*100)+"% 0)";
+        }
+        var linesToShow=Math.floor(tracePosition);
+        var progressValue=endZoneActive?100:Math.min(99,Math.round(ratio*100));
+        var progressChanged=progressValue!==lastProgressValue;
+        if(progressChanged){
+          percent.textContent=String(progressValue);
+          progressMeter.style.width=progressValue+"%";
+          lastProgressValue=progressValue;
+          milestones.forEach(function(item,index){
+            var threshold=stepThresholds[index];
+            var mark=item.querySelector(".mark");
+            var start=index===0?0:stepThresholds[index-1];
+            item.classList.toggle("active",ratio>start&&ratio<threshold);
+            item.classList.toggle("done",ratio>=threshold);
+            mark.textContent=ratio>=threshold?"[x]":ratio>start?"[>]":"[ ]";
+          });
+        }
+        if(ratio>=1 && findingsRevealTimer===null && !findingsRevealed){
+          findingsRevealTimer=window.setTimeout(function(){
+            findingsRevealTimer=null;
+            if(getCurrentRatio()<.999){return;}
+            findingsRevealed=true;
+            logLane.classList.add("findings-revealed");
+            report.setAttribute("aria-hidden","false");
+            completionLocked=true;
+            window.removeEventListener("scroll",scheduleRender);
+            window.removeEventListener("resize",handleResize);
+            if(renderFrame!==null){
+              window.cancelAnimationFrame(renderFrame);
+              renderFrame=null;
+            }
+          },250);
+        }else if(ratio<1){
+          if(findingsRevealTimer!==null){
+            window.clearTimeout(findingsRevealTimer);
+            findingsRevealTimer=null;
+          }
+          if(findingsRevealed){
+            findingsRevealed=false;
+            logLane.classList.remove("findings-revealed");
+          }
+          report.setAttribute("aria-hidden","true");
+        }
+        var state=linesToShow===0?"IDLE":ratio>=1?"COMPLETE":"VIEWING";
+        var tail=linesToShow===0?"SCROLL TO REVIEW":ratio>=1?"DEMO TRACE COMPLETE":"SYNTHETIC TRACE";
+        var statusText=ratio>=1
+          ? "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
+          : ratio===0?"SCROLL TO REVIEW THE SYNTHETIC TRACE":"VIEWING SYNTHETIC RETROSPECTIVE TRACE";
+        if(streamState.textContent!==state){streamState.textContent=state;}
+        if(streamTail.textContent!==tail){streamTail.textContent=tail;}
+        if(status.textContent!==statusText){status.textContent=statusText;}
+        if(percent.classList.contains("completed")!==(ratio>=1)){
+          percent.classList.toggle("completed",ratio>=1);
+        }
+        if(canvas.classList.contains("complete")!==(ratio>=1)){
+          canvas.classList.toggle("complete",ratio>=1);
+        }
+        var reportDisplay=ratio>=1?"block":"none";
+        if(report.style.display!==reportDisplay){report.style.display=reportDisplay;}
+      }
+      function scheduleRender(){
+        if(renderFrame!==null || completionLocked){return;}
+        renderFrame=window.requestAnimationFrame(function(){
+          renderFrame=null;
+          renderNow();
+        });
+      }
+      function handleResize(){
+        measureTrack();
+        scheduleRender();
+      }
+      window.addEventListener("scroll",scheduleRender,{passive:true});
+      window.addEventListener("resize",handleResize);
+      measureTrack();
+      renderNow();
+    }());
+  </script>
 </body>
 </html>
