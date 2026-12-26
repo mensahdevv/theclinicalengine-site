@@ -397,154 +397,126 @@
   <main id="main-content">
     <section class="lane hero">
       <h1>Your practice may be missing <span class="hero-title-followup">postpartum follow-ups. <span class="accent">This finds them.</span></span></h1>
-      <p>Catches missed 72-hour and Day 10 postpartum blood pressure rechecks, and flags Day 7–84 HEDIS care gaps — then delivers a summary within 48 hours. Reviews your clinic's EHR documentation: diagnoses, vitals, and medication orders.</p>
-      <p class="hero-sub">Read-only. No EHR write-back. No interruptive alerts. No diagnosis. Patient data stays within your clinic environment.</p>
+      <p>Reads your EHR documentation. Catches missed BP rechecks and HEDIS care gaps. Delivers a summary in 48 hours.</p>
+      <p class="hero-sub">Read-only. No alerts. No write-back.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
-      <div class="benchmark"><span class="metric">48 HOURS</span><span class="label">Care-gap summary delivered</span></div>
-      <div class="benchmark"><span class="metric">$0 COST</span><span class="label">First audit is complimentary</span></div>
-      <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back or alerts</span></div>
-      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">Data stays in your environment</span></div>
-    </section>
-
-    <section class="lane cta-inline" aria-label="Quick start">
-      <a href="/contact" class="cta-inline-link">Start your free audit →</a>
+      <div class="benchmark"><span class="metric">48 HOURS</span><span class="label">Summary delivered</span></div>
+      <div class="benchmark"><span class="metric">$0 COST</span><span class="label">First audit is free</span></div>
+      <div class="benchmark"><span class="metric">READ-ONLY</span><span class="label">No EHR write-back</span></div>
+      <div class="benchmark"><span class="metric">LOCAL ONLY</span><span class="label">Data stays with you</span></div>
     </section>
 
     <section class="lane section" aria-labelledby="fusion-heading">
       <p class="section-kicker">02 // THE ENGINE</p>
-      <h2 class="section-heading" id="fusion-heading">Three data streams. One review. No guessing.</h2>
-      <p class="section-intro">Pallas Engine cross-checks three data streams from your EHR documentation — coded diagnoses, vital signs, and medication orders — before calling anything a gap. A finding only appears when the streams agree the documentation supports it, and every finding keeps its reasoning visible.</p>
+      <h2 class="section-heading" id="fusion-heading">Three streams. One review. No guessing.</h2>
+      <p class="section-intro">Cross-checks diagnoses, vitals, and orders from your EHR before calling anything a gap.</p>
       <div class="fusion" aria-label="Tri-modal fusion diagram">
         <div class="fusion-inputs">
           <div class="fusion-input">
-            <span class="fusion-input-tag">STREAM 1 // DIAGNOSES</span>
-            <h3>What was diagnosed</h3>
-            <p>Coded conditions and procedures from your EHR, linked to each delivery encounter.</p>
+            <span class="fusion-input-tag">DIAGNOSES</span>
+            <h3>What was coded</h3>
           </div>
           <div class="fusion-input">
-            <span class="fusion-input-tag">STREAM 2 // VITALS</span>
-            <h3>What was measured</h3>
-            <p>Blood-pressure readings already charted in the record. Malformed or out-of-range values are rejected, never guessed.</p>
+            <span class="fusion-input-tag">VITALS</span>
+            <h3>What was charted</h3>
           </div>
           <div class="fusion-input">
-            <span class="fusion-input-tag">STREAM 3 // ORDERS</span>
+            <span class="fusion-input-tag">ORDERS</span>
             <h3>What was prescribed</h3>
-            <p>Medication orders from your EHR. The engine checks whether expected postpartum follow-up or intervention is documented.</p>
           </div>
         </div>
         <div class="fusion-core">
-          <span class="fusion-core-tag">FUSION CORE // CROSS-CHECK</span>
-          <h3>Cross-check, then review</h3>
-          <p>Each delivery is checked against both care-gap windows using your clinic's approved code allowlist. Invalid or incomplete data is rejected before results are produced — an unmatched record is never counted as evidence of missed care.</p>
-          <code>fail-closed: unknown is never treated as absent or normal</code>
+          <span class="fusion-core-tag">CROSS-CHECK</span>
+          <h3>Unknown is never absent. Absent is never normal.</h3>
         </div>
         <div class="fusion-outputs">
           <div class="fusion-output routine">
             <span class="fusion-output-tag">COMPLETE</span>
-            <p>Documented, validated, and within window. No action needed.</p>
           </div>
           <div class="fusion-output watch">
             <span class="fusion-output-tag">APPROACHING</span>
-            <p>Window still open or nearly closed. Your team can act before the gap closes.</p>
           </div>
           <div class="fusion-output critical">
             <span class="fusion-output-tag">GAP FOUND</span>
-            <p>No qualifying record inside a closed window. Listed in the summary PDF with its full reasoning.</p>
           </div>
         </div>
       </div>
-      <p class="fusion-note">Retrospective documentation review only. Findings describe what your records show — not a diagnosis, and not proof that care was or wasn't given. <a href="/engine/" style="color:#38bdf8;text-decoration:underline;text-underline-offset:3px">See the full engine documentation →</a></p>
+      <p class="fusion-note"><a href="/engine/" style="color:#38bdf8;text-decoration:underline;text-underline-offset:3px">How it works →</a></p>
     </section>
 
     <section class="lane section section-green" aria-labelledby="engine-model-heading">
       <p class="section-kicker" style="color:var(--green)">03 // WHAT WE REVIEW</p>
-      <h2 class="section-heading" id="engine-model-heading">Two clinical windows. One documentation review.</h2>
-      <p class="section-intro">The same cross-check logic is applied to your postpartum EHR documentation. We look at what's coded and charted — not what's missing from the record alone.</p>
+      <h2 class="section-heading" id="engine-model-heading">Two windows. One review.</h2>
       <div class="section-grid">
         <article class="section-card">
-          <h3>72h–Day 10 Blood Pressure Recheck</h3>
-          <p>Identifies deliveries where no qualifying BP reading was documented in the critical 72-hour to 10-day postpartum window.</p>
+          <h3>72h–Day 10 BP Recheck</h3>
+          <p>Missed postpartum blood pressure follow-ups.</p>
         </article>
         <article class="section-card">
-          <h3>HEDIS Day 7–84 Follow-Up</h3>
-          <p>Flags patients approaching or past the HEDIS postpartum care follow-up window, so your team can intervene before the gap closes.</p>
+          <h3>HEDIS Day 7–84</h3>
+          <p>Approaching or past the postpartum care window.</p>
         </article>
         <article class="section-card">
-          <h3>Data Completeness</h3>
-          <p>Invalid, malformed, or incomplete source records are rejected before review—not guessed or imputed. You see exactly what was and wasn't documented.</p>
+          <h3>Data Quality</h3>
+          <p>Invalid records rejected, never guessed.</p>
         </article>
       </div>
-      <div class="section-audience">
-        <article>
-          <h3>For OB/GYN clinical teams</h3>
-          <p>See which patients were missed and why. Your team decides what to do next — no alerts, no diagnosis, no automatic work assignment.</p>
-        </article>
-        <article>
-          <h3>For clinic office managers</h3>
-          <p>Track HEDIS windows and catch missed follow-ups before they affect quality scores and reimbursement. 48-hour turnaround on every audit.</p>
-        </article>
-      </div>
-      <p class="section-foot">Retrospective review of past records only. No diagnosis, interruptive alerts, or automatic work assignment.</p>
     </section>
 
 
     <section class="lane example-section" aria-labelledby="simulation-heading">
       <div class="simulation-header">
         <div>
-              <p class="simulation-kicker">04 // POSTPARTUM REVIEW EXAMPLE</p>
-              <h2 class="simulation-heading" id="simulation-heading">What a Day 45 postpartum review looks like.</h2>
-              <p class="simulation-intro">This sample scenario shows what a postpartum follow-up review result looks like using synthetic data. No patient information is used.</p>
+              <p class="simulation-kicker">04 // EXAMPLE</p>
+              <h2 class="simulation-heading" id="simulation-heading">Day 45 postpartum review.</h2>
         </div>
-        <span class="simulation-badge">ILLUSTRATIVE ONLY</span>
+        <span class="simulation-badge">SYNTHETIC DATA</span>
       </div>
-      <div class="simulation-flow" aria-label="Synthetic postpartum review stages">
-        <article class="simulation-card" aria-labelledby="simulation-input-heading">
-          <p class="simulation-step">STEP 1 // INPUT</p>
-          <h3 id="simulation-input-heading">One synthetic delivery</h3>
+      <div class="simulation-flow" aria-label="Postpartum review stages">
+        <article class="simulation-card">
+          <p class="simulation-step">INPUT</p>
+          <h3>One delivery</h3>
           <ul class="simulation-timeline">
             <li class="simulation-event">
               <span class="simulation-time">DAY 0</span>
-              <div><strong>Delivery record</strong><span>Source validated and complete</span></div>
+              <div><strong>Delivery</strong><span>Validated</span></div>
             </li>
             <li class="simulation-event">
               <span class="simulation-time">DAY 3–10</span>
-              <div><strong>BP recheck window</strong><span>No BP readings found in the source data</span></div>
+              <div><strong>BP window</strong><span>No readings</span></div>
             </li>
             <li class="simulation-event">
               <span class="simulation-time">DAY 45</span>
-              <div><strong>Review date</strong><span>No qualifying follow-up encounter by this date</span></div>
+              <div><strong>Review</strong><span>No follow-up</span></div>
             </li>
           </ul>
         </article>
-        <article class="simulation-card" aria-labelledby="simulation-rules-heading">
-          <p class="simulation-step">STEP 2 // RULES</p>
-          <h3 id="simulation-rules-heading">Evaluate the timeline</h3>
+        <article class="simulation-card">
+          <p class="simulation-step">RULES</p>
+          <h3>Check windows</h3>
           <ul class="simulation-rule-list">
             <li class="simulation-rule">
-              <strong>Postpartum BP recheck</strong>
-              <span>72h–240h window</span>
-              <span class="simulation-rule-result">0 BP readings found</span>
+              <strong>BP recheck</strong>
+              <span>72h–240h</span>
+              <span class="simulation-rule-result">0 found</span>
             </li>
             <li class="simulation-rule">
-              <strong>Postpartum care follow-up</strong>
-              <span>HEDIS Days 7–84</span>
-              <span class="simulation-rule-result">No qualifying visit by Day 45</span>
+              <strong>HEDIS follow-up</strong>
+              <span>Days 7–84</span>
+              <span class="simulation-rule-result">Not overdue</span>
             </li>
           </ul>
-          <p class="simulation-footnote">Scheduling is not checked. Invalid or incomplete BP data is rejected before results are produced.</p>
         </article>
-        <article class="simulation-card" aria-labelledby="simulation-output-heading">
-          <p class="simulation-step">STEP 3 // OUTPUT</p>
-          <h3 id="simulation-output-heading">Prepare a care-gap summary</h3>
+        <article class="simulation-card">
+          <p class="simulation-step">OUTPUT</p>
+          <h3>Care-gap summary</h3>
           <ul class="simulation-result-list">
-            <li><span>Eligible deliveries</span><strong>1</strong></li>
-            <li><span>Missed BP rechecks (72h–240h)</span><strong>1</strong></li>
-            <li><span>HEDIS window</span><strong>Approaching; not overdue</strong></li>
-            <li><span>Source status</span><strong>Complete; no data gaps</strong></li>
+            <li><span>Deliveries</span><strong>1</strong></li>
+            <li><span>Missed BP</span><strong>1</strong></li>
+            <li><span>HEDIS</span><strong>Approaching</strong></li>
           </ul>
-          <p class="simulation-footnote">Complete data source was provided. This is an aggregate review of past records—not diagnosis or treatment advice.</p>
         </article>
       </div>
     </section>
@@ -623,55 +595,36 @@
             <span class="report-doc-value green">0</span>
           </div>
         </div>
-        <p class="report-doc-note">This is a review of past records—not a diagnosis, triage, or treatment recommendation. Verify all findings in your EHR before clinical action.</p>
       </div>
-      <span class="report-preview-badge">MOCKUP // SYNTHETIC DATA</span>
+      <span class="report-preview-badge">SYNTHETIC DATA</span>
     </section>
 
     <section class="lane site-attestation" id="security-attestation" aria-labelledby="attestation-title">
-      <p class="section-label">07 // BUILT TO BE TRUSTED</p>
+      <p class="section-label">07 // TRUST</p>
       <div class="site-attestation-grid">
         <article class="site-attestation-card">
-          <h2 id="attestation-title">Read-only by design.</h2>
-          <p>Pallas never writes back to your EHR and never fires an alert. Findings cover past records only — your team decides what to review and when.</p>
+          <h2 id="attestation-title">Read-only.</h2>
+          <p>No write-back. No alerts. Past records only.</p>
         </article>
         <article class="site-attestation-card">
           <h2>Data stays with you.</h2>
-          <p><strong>Patient data never leaves your clinic environment.</strong> The EHR connection is read-only. For the Safe Harbor pilot, identifiers are removed before processing and clinical values never appear in audit output.</p>
+          <p>Never leaves your clinic environment.</p>
         </article>
         <article class="site-attestation-card">
-          <h2>Honest about limits.</h2>
-          <p>Not a medical device — retrospective documentation review under 21st Century Cures Act §3060 (preliminary engineering context, not a legal determination). Software behavior is tested; clinical validity requires prospective evaluation.</p>
-          <p><a href="/compliance-security/?v=security-with-own-line-20261206">Full Compliance &amp; Security brief →</a></p>
+          <h2>Not a medical device.</h2>
+          <p><a href="/compliance-security/">Compliance details →</a></p>
         </article>
       </div>
     </section>
 
-    <section class="lane cta" aria-label="Free pilot audit and research collaboration">
+    <section class="lane cta" aria-label="Free pilot audit">
       <div class="cta-intro">
-        <p class="cta-kicker">08 // COMPLIMENTARY $0 PILOT</p>
-        <h2>Start with a no-cost review of your postpartum care gaps.</h2>
-        <p class="cta-copy">For practices ready to start without an EHR integration, we offer a Safe Harbor pilot. Send us a de-identified export of past records and we’ll return a care-gap summary within 48 hours.</p>
-      </div>
-      <div class="safeharbor-flow" aria-label="Three-step pilot audit flow">
-        <article class="safeharbor-step">
-          <span class="safeharbor-step-index">STEP 1 // SEND</span>
-          <h3>De-Identified Data Export</h3>
-          <p>Your clinic removes all 18 HIPAA identifier categories and uses relative day offsets. A properly de-identified export generally does not require a BAA; your privacy staff or counsel must verify before sending.</p>
-        </article>
-        <article class="safeharbor-step">
-          <span class="safeharbor-step-index">STEP 2 // REVIEW</span>
-          <h3>48-Hour Care-Gap Summary</h3>
-          <p>Within 48 hours of receiving your data, we send back a care-gap summary through your approved secure channel. It shows missed BP rechecks, approaching HEDIS windows, and data-source status.</p>
-        </article>
-        <article class="safeharbor-step">
-          <span class="safeharbor-step-index">STEP 3 // COLLABORATE</span>
-          <h3>Optional Research Collaboration</h3>
-          <p>Clinical co-authors may help calibrate outpatient thresholds and explore IEEE/AMIA research collaboration. Authorship is optional and subject to mutual agreement.</p>
-        </article>
+        <p class="cta-kicker">08 // FREE PILOT</p>
+        <h2>No-cost review of your postpartum care gaps.</h2>
+        <p class="cta-copy">Send a de-identified export. Receive a care-gap summary in 48 hours.</p>
       </div>
       <div class="cta-contact">
-        <p class="cta-meta">FREE PILOT AUDIT FOR<br>OUTPATIENT OB/GYN PRACTICES</p>
+        <p class="cta-meta">FOR OUTPATIENT OB/GYN PRACTICES</p>
         <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Get started →</a>
       </div>
     </section>
