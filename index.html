@@ -778,7 +778,7 @@
   <main id="main-content">
     <section class="lane hero">
       <h1>Postpartum patients fall through the cracks. <span class="hero-title-followup"><span class="accent">This catches them.</span></span></h1>
-      <p>Missed blood-pressure rechecks. Lapsed HEDIS follow-ups. Documentation gaps that hurt quality scores and patient safety. The engine reads your EHR, finds what was missed, and delivers a summary in 48 hours.</p>
+      <p>Missed blood-pressure rechecks. Lapsed HEDIS follow-ups. Gaps that hurt quality scores and patient safety. The engine reads your EHR and finds what was missed.</p>
     </section>
 
     <section class="lane benchmarks" aria-label="Platform benchmarks">
@@ -798,14 +798,14 @@
           <span class="axis node">INPUT // SYNTHETIC</span>
           <div class="workspace-grid">
             <div class="log-lane">
-              <div class="log-heading"><span>TRI-MODAL ENGINE TRACE / SYNTHETIC</span><strong id="stream-state">IDLE</strong></div>
+              <div class="log-heading"><span>POSTPARTUM CARE-GAP REVIEW / SYNTHETIC</span><strong id="stream-state">IDLE</strong></div>
               <div class="log-shell">
                 <pre aria-live="polite"><code id="pallas-canvas"></code></pre>
-                <div class="log-footer"><span>SYNTHETIC TRACE / NO PATIENT INFO</span><span id="stream-tail">SCROLL TO REVIEW</span></div>
+                <div class="log-footer"><span>SYNTHETIC REVIEW / NO PATIENT DATA</span><span id="stream-tail">SCROLL TO SEE THE REVIEW</span></div>
               </div>
               <div id="diagnostic-report">
                 <div style="border:1px solid rgba(16,185,129,.4);border-radius:4px;padding:1.5rem;background:rgba(16,185,129,.04);">
-                  <div style="color:#10b981;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;font-weight:600;">Result</div>
+                  <div style="color:#10b981;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;font-weight:600;">What we found</div>
                   <div style="color:#f8fafc;font-size:15px;line-height:1.7;margin-bottom:1.25rem;">
                     <strong style="color:#f87171;">1 patient</strong> missed her 72-hour blood pressure recheck after delivery.<br>
                     She is now <strong style="color:#f59e0b;">approaching her HEDIS deadline</strong> without a qualifying follow-up visit.
@@ -876,11 +876,11 @@
               <hr class="control-rule">
               <div class="control-kicker">SYNTHETIC RULE TRACE STEPS</div>
               <div id="milestones" class="milestones">
-                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Ingest: three data streams from your EHR</span></div>
-                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Validate: reject malformed data, never guess</span></div>
-                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Cross-check: BP windows, HEDIS deadlines, care gaps</span></div>
-                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Classify: fail-closed — unknown is never normal</span></div>
-                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Output: aggregate care-gap summary</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Reading your postpartum records</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Checking blood-pressure rechecks</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Checking HEDIS follow-up deadlines</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Validating data quality</span></div>
+                <div class="milestone"><span class="mark">[ ]</span><span class="milestone-label">Preparing your care-gap summary</span></div>
               </div>
             </aside>
           </div>
@@ -892,7 +892,7 @@
       <div class="cta-intro">
         <p class="cta-kicker">03 // FREE PILOT</p>
         <h2>No-cost review of your postpartum care gaps.</h2>
-        <p class="cta-copy">Your staff exports one file. We find the gaps. You get a summary in 48 hours.</p>
+        <p class="cta-copy">Your staff exports one file. We find the gaps. You get a summary in 48 hours. No EHR integration needed to start.</p>
       </div>
       <div class="cta-contact">
         <p class="cta-meta">FOR OUTPATIENT OB/GYN PRACTICES</p>
@@ -909,26 +909,20 @@
     "use strict";
     (function(){
       var logArray = [
-        "[DEMO] WATCH THE ENGINE FIND A CARE GAP / SYNTHETIC DATA / NO PATIENT INFO",
-        "INGEST: conditions + vitals + orders from de-identified export",
-        "STREAM 1: SNOMED-coded diagnoses linked to delivery encounters",
-        "STREAM 2: LOINC-coded blood-pressure readings in record",
-        "STREAM 3: RxNorm-coded medication orders from EHR",
-        "VALIDATE: schema checks — malformed records rejected, never guessed",
-        "VALIDATE: source completeness attested — batch cutoff Day +45",
-        "CROSS-CHECK: BP window 72h–240h — 0 valid panels found",
-        "CROSS-CHECK: window closed (after Day 10) — missed rechecks = 1",
-        "CROSS-CHECK: HEDIS Day 7–84 — no qualifying visit by Day 45",
-        "CLASSIFY: approaching HEDIS deadline — not overdue",
-        "CLASSIFY: fail-closed — unknown is never absent or normal",
-        "GUARDRAIL: incomplete source → absence metrics unavailable",
-        "GUARDRAIL: invalid BP components → quarantined before results",
-        "OUTPUT: aggregate retrospective digest — 1 eligible delivery",
-        "OUTPUT: missed 72h BP rechecks = 1 — HEDIS approaching",
-        "LIMITS: no diagnosis — no clinical alerts — no treatment advice",
-        "LIMITS: no EHR write-back — no patient data egress",
-        "LIMITS: scheduling not evaluated — documentation review only",
-        "[i] NON-DEVICE RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT § 3060)"
+        "Reading your postpartum records...",
+        "Checking: did every patient get a blood-pressure recheck?",
+        "Window: 72 hours to Day 10 after delivery",
+        "Found: 1 patient with no BP reading on file",
+        "Checking: did she get her HEDIS follow-up visit?",
+        "Window: Day 7 to Day 84 after delivery",
+        "Found: no qualifying visit yet — deadline approaching",
+        "Cross-checking: are these findings reliable?",
+        "Source data validated — no gaps, no errors",
+        "Invalid records rejected — nothing guessed",
+        "Compiling your care-gap summary...",
+        "1 missed recheck · 1 approaching deadline",
+        "Summary ready — your team decides next steps",
+        "No alert sent · No order created · No EHR modified"
       ];
       var canvas=document.getElementById("pallas-canvas");
       var report=document.getElementById("diagnostic-report");
@@ -1054,7 +1048,7 @@
           owl.setAttribute("aria-hidden","true");
         }
         var state=linesToShow===0?"IDLE":ratio>=1?"COMPLETE":"VIEWING";
-        var tail=linesToShow===0?"SCROLL TO REVIEW":ratio>=1?"DEMO TRACE COMPLETE":"SYNTHETIC TRACE";
+        var tail=linesToShow===0?"SCROLL TO SEE THE REVIEW":ratio>=1?"DEMO TRACE COMPLETE":"SYNTHETIC TRACE";
         var statusText=ratio>=1
           ? "[i] NON-DEVICE QUALITY SIGNAL LOGGED — FOR RETROSPECTIVE REVIEW (21ST CENTURY CURES ACT SEC. 3060)"
           : ratio===0?"SCROLL TO WATCH THE ENGINE REVIEW A PATIENT":"VIEWING SYNTHETIC RETROSPECTIVE TRACE";
