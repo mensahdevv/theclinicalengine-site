@@ -80,7 +80,7 @@
     <section class="site-hero">
       <p class="site-eyebrow">01 / THE QUESTION</p>
       <h1>Your records exist. <span>Do they agree?</span></h1>
-      <p>Three data streams \u2014 diagnoses, vitals, orders \u2014 cross-checked deterministically. When they disagree, the engine says so. It never guesses. It never acts. Read the code and verify.</p>
+      <p>Three data streams — diagnoses, vitals, orders — cross-checked deterministically. When they disagree, the engine says so. It never guesses. It never acts. Read the code and verify.</p>
     </section>
     <section class="doc-section" aria-labelledby="props-heading">
       <p class="doc-kicker">02 // PROPERTIES</p>
@@ -89,7 +89,7 @@
         <div class="prop"><span class="prop-value">DETERMINISTIC</span><h3>Same input, same output</h3><p>No ML. No randomness. Every result reproducible from the repository.</p></div>
         <div class="prop"><span class="prop-value">READ-ONLY</span><h3>Never writes back</h3><p>No orders created. No EHR modified. No alerts sent.</p></div>
         <div class="prop"><span class="prop-value">OPEN SOURCE</span><h3>Inspect the logic</h3><p>Code is public. Run the tests yourself.</p></div>
-        <div class="prop"><span class="prop-value">FAIL-CLOSED</span><h3>Unknown stays unknown</h3><p>Missing data reported as unknown \u2014 never guessed.</p></div>
+        <div class="prop"><span class="prop-value">FAIL-CLOSED</span><h3>Unknown stays unknown</h3><p>Missing data reported as unknown — never guessed.</p></div>
       </div>
     </section>
     <section class="doc-section" aria-labelledby="example-heading">
@@ -126,12 +126,12 @@ resource_type,id,patient_id,
 <strong>Eligible deliveries:</strong> 1
 <strong>Source:</strong> complete, validated
 
-<strong>72h\u2013Day 10 BP recheck:</strong>
-  <span class="flag">MISSED</span> \u2014 0 valid panels found
+<strong>72h–Day 10 BP recheck:</strong>
+  <span class="flag">MISSED</span> — 0 valid panels found
   in the 72-hour to Day 10 window
 
-<strong>HEDIS Day 7\u201384 follow-up:</strong>
-  <span class="flag">APPROACHING</span> \u2014 no qualifying
+<strong>HEDIS Day 7–84 follow-up:</strong>
+  <span class="flag">APPROACHING</span> — no qualifying
   visit by Day 45 (not overdue)
 
 <strong>Data quality:</strong>
@@ -151,24 +151,24 @@ No EHR modified.</span>
       <div class="logic-steps">
         <div class="logic-step"><span class="logic-step-num">STEP 1</span><h3>Ingest</h3><p>Read the export. Validate every record. Reject malformed data before evaluation.</p></div>
         <div class="logic-step"><span class="logic-step-num">STEP 2</span><h3>Check windows</h3><p>Was a valid BP panel documented between Day 3 and Day 10? Was a follow-up visit documented by Day 84?</p></div>
-        <div class="logic-step"><span class="logic-step-num">STEP 3</span><h3>Apply allowlists</h3><p>Only your clinic\u2019s approved code allowlist counts. Empty allowlist fails closed.</p></div>
+        <div class="logic-step"><span class="logic-step-num">STEP 3</span><h3>Apply allowlists</h3><p>Only your clinic’s approved code allowlist counts. Empty allowlist fails closed.</p></div>
         <div class="logic-step"><span class="logic-step-num">STEP 4</span><h3>Report</h3><p>Aggregate counts with data-quality status. Every result keeps its reason.</p></div>
       </div>
-      <p class="doc-copy" style="margin-top:1.25rem"><a href="/engine/">Read the full engine documentation \u2192</a></p>
+      <p class="doc-copy" style="margin-top:1.25rem"><a href="/engine/">Read the full engine documentation →</a></p>
     </section>
     <section class="doc-section site-callout" aria-labelledby="cta-heading">
       <p class="doc-kicker" style="color:var(--site-amber)">05 // INSPECT</p>
       <h2 class="doc-heading" id="cta-heading" style="color:var(--site-amber)">The logic is open. The repository is public.</h2>
       <p class="doc-copy">Every classification is reproducible. Every unknown stays unknown. Read the code, run the tests, verify the results yourself.</p>
       <div class="cta-links">
-        <a class="cta-link primary" href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Run a free pilot audit \u2192</a>
-        <a class="cta-link" href="https://github.com/mensahdevv/maternal_fusion_engine">View on GitHub \u2192</a>
+        <a class="cta-link primary" href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Run a free pilot audit →</a>
+        <a class="cta-link" href="https://github.com/mensahdevv/maternal_fusion_engine">View on GitHub →</a>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="site-shell">
-      <p class="site-copy">Guardian Clinical Informatics, LLC \u00b7 Lancaster, CA \u00b7 <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> \u00b7 <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> \u00b7 <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> \u00b7 Retrospective documentation review under 21st Century Cures Act \u00a7 3060.</p>
+      <p class="site-copy">Guardian Clinical Informatics, LLC · Lancaster, CA · <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> · <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> · <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> · Retrospective documentation review under 21st Century Cures Act § 3060.</p>
     </div>
   </footer>
 </body>
