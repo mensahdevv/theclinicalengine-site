@@ -32,61 +32,61 @@ permalink: /about/
   <a class="site-skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="site-shell site-header-inner">
-      <a class="site-brand" href="/?v=ef8199a" aria-label="Pallas Engine home">
+      <a class="site-brand" href="/" aria-label="Pallas Engine home">
         <img class="site-brand-mark" src="/assets/favicon.svg?v=8794543" alt="" aria-hidden="true">
         <span>THE <span class="site-brand-accent">PALLAS</span> ENGINE</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="/?v=ef8199a">Overview</a>
+        <a href="/">Overview</a>
         <a href="/engine/">Engine</a>
-        <a href="/about/?v=e295a65" aria-current="page">About</a>
+        <a href="/about/" aria-current="page">About</a>
         <a href="/contact">Reach Us</a>
-        <a href="/compliance-security/?v=security-with-own-line-20261206">Compliance &amp; Security</a>
+        <a href="/compliance-security/">Compliance &amp; Security</a>
       </nav>
     </div>
   </header>
   <main class="site-shell site-main" id="main-content">
     <section class="site-hero">
-      <p class="site-eyebrow">01 / SYSTEM ORIENTATION</p>
-      <h1>Catch care gaps <span>before they affect quality scores.</span></h1>
-      <p>The Pallas Engine is a read-only review tool for outpatient OB/GYN practices. It checks documented postpartum follow-up against configured rules and produces a retrospective summary for your team. It does not establish whether care occurred or replace a clinician's assessment.</p>
+      <p class="site-eyebrow">01 / ABOUT</p>
+      <h1>Open-source care-gap review. <span>Inspect the logic.</span></h1>
+      <p>Pallas Engine is a deterministic, read-only middleware that cross-checks diagnoses, vitals, and medication orders from your EHR documentation. When the streams disagree, it says so — with its reasoning visible. It never guesses, never acts, and never writes back.</p>
     </section>
 
     <section class="site-section" aria-labelledby="scope-heading">
-      <h2 class="site-section-heading" id="scope-heading">What gets checked</h2>
+      <h2 class="site-section-heading" id="scope-heading">What gets reviewed</h2>
       <div class="site-grid">
         <article class="site-card">
-          <span class="site-card-value">72 hours–Day 10</span>
-          <h3>Postpartum blood-pressure rechecks</h3>
-          <p>Counts a valid recheck in the Day 3–10 window. Absence is not counted as missed while the window is open; results require a complete, validated source.</p>
+          <span class="site-card-value">72h–Day 10</span>
+          <h3>Postpartum BP rechecks</h3>
+          <p>Was a valid blood-pressure panel documented in the critical window? Open windows contribute zero — never guessed.</p>
         </article>
         <article class="site-card">
-          <span class="site-card-value">Days 7–84</span>
-          <h3>HEDIS Timely Postpartum Care</h3>
-          <p>Uses explicit, clinic-approved postpartum eligibility evidence. An encounter alone does not qualify, and an empty code allowlist fails closed.</p>
+          <span class="site-card-value">Day 7–84</span>
+          <h3>HEDIS postpartum follow-up</h3>
+          <p>Did a qualifying visit occur before the deadline? Only your clinic's approved code allowlist counts. Empty allowlist fails closed.</p>
         </article>
         <article class="site-card">
-          <span class="site-card-value">Divergence score ≥ 0.70</span>
-          <h3>Engineering review marker</h3>
-          <p>A repository threshold for documentary-state review—not a diagnosis, clinical alert, validated care standard, or patient-outcome measure.</p>
+          <span class="site-card-value">Deterministic</span>
+          <h3>Reproducible results</h3>
+          <p>Same input, same output — every time. No ML, no randomness. Any reader can recompute from the repository.</p>
         </article>
       </div>
     </section>
 
     <section class="site-section" aria-labelledby="boundaries-heading">
-      <h2 class="site-section-heading" id="boundaries-heading">What it does and does not do</h2>
+      <h2 class="site-section-heading" id="boundaries-heading">Boundaries</h2>
       <div class="site-grid">
         <article class="site-card">
-          <h3>Read-only review</h3>
-          <p>Pallas parses and validates your approved records. Missing or malformed data stays unknown or quarantined—never guessed. Results are for retrospective review only.</p>
+          <h3>Read-only</h3>
+          <p>Never writes back. No orders created. No EHR modified. A mirror, not a hand.</p>
         </article>
         <article class="site-card">
-          <h3>Team review support</h3>
-          <p>A concise summary helps your team focus on documented follow-up across prenatal and postpartum care.</p>
+          <h3>Fail-closed</h3>
+          <p>Missing or malformed data stays unknown — never guessed, never defaulted to normal.</p>
         </article>
         <article class="site-card">
-          <h3>No live clinical workflow</h3>
-          <p>This public site is not a clinician portal. The prototype does not provide diagnosis, triage, emergency response, treatment recommendations, interruptive alerts, or EHR write-back.</p>
+          <h3>Not a medical device</h3>
+          <p>Retrospective documentation review. No diagnosis, triage, alerts, or treatment recommendations.</p>
         </article>
       </div>
     </section>
