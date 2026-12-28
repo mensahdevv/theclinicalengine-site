@@ -205,12 +205,15 @@
       h+='<div class="insp-label">Clinical Rationale</div><div class="insp-val">'+esc(f.rationale)+'</div>';
       h+='<div class="insp-label">Recommended Clinic Action</div><div class="insp-action">'+esc(f.action)+'</div>';
       h+='<div class="insp-sep"></div>';
-      h+='<div class="insp-heading">Deterministic Rule &amp; FHIR Evidence</div>';
+      h+='<details class="desktop-tech-proof">';
+      h+='<summary style="cursor:pointer;color:var(--site-cyan);font:600 11px/1.4 \'Segoe UI Variable\',\'Segoe UI\',sans-serif;list-style:none;margin-bottom:8px">Technical &amp; FHIR Verification ▾</summary>';
+      h+='<div class="insp-heading" style="margin-top:8px">Deterministic Rule &amp; FHIR Evidence</div>';
       h+='<div class="insp-label">Rule ID</div><div class="insp-code">'+esc(f.ruleId)+'</div>';
       h+='<div class="insp-label">Code Match</div><div class="insp-code">'+esc(f.codes).replace(/\n/g,"<br>")+'</div>';
       h+='<div class="insp-label">FHIR Resource Snippet</div><div class="insp-json">'+esc(f.fhir)+'</div>';
       h+='<button class="insp-copy-btn" id="insp-copy-fhir">Copy Snippet</button>';
       h+='<div class="insp-label">Resource Detail</div><div class="insp-val">'+esc(f.resource)+'</div>';
+      h+='</details>';
       h+='</div>';
       document.getElementById("inspector").innerHTML=h;
       document.getElementById("insp-copy-fhir").addEventListener("click",function(){

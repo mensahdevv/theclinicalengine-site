@@ -44,11 +44,16 @@
     </div>
   </header>
   <main class="site-shell site-main doc" id="main-content">
-    <section class="site-hero">
+    <section class="site-hero" id="top">
       <p class="site-eyebrow">POSTPARTUM CONTINUITY // READ-ONLY EHR AUDIT</p>
-      <h1>Catch missed postpartum blood-pressure checks before emergencies happen—<span class="site-accent">and close HEDIS care gaps without changing your EHR.</span></h1>
+      <h1>Catch missed postpartum blood-pressure checks before emergencies happen — and close HEDIS care gaps <span class="hero-accent">without changing your EHR.</span></h1>
       <p>Pallas cross-checks your existing Athenahealth records after delivery and delivers a clear, physician-verified follow-up list. Zero EHR write-backs. Zero workflow disruption.</p>
+      <div class="cta-links" style="margin-top:1.5rem">
+        <a class="cta-link primary" href="/contact/">Book a 15-Minute Walkthrough &#8594;</a>
+        <a class="cta-link" href="#pallas-app-window">See Live Sample Audit &#8595;</a>
+      </div>
     </section>
+    <div id="pallas-app-window"></div>
     <p class="site-eyebrow" style="margin:0 0 .4rem">LIVE REVIEW // POSTPARTUM CARE-GAP PANEL</p>
     <p class="intro-copy">Click through three sample postpartum charts below to see how Pallas surfaces missed Day 3–10 blood pressure checks and approaching Day 84 HEDIS deadlines.</p>
     <div class="app" id="app">
@@ -133,16 +138,19 @@
                 <div class="insp-label">Recommended Clinic Action</div>
                 <div class="insp-action">Schedule a blood pressure recheck if clinically indicated. Document any patient home monitoring.</div>
                 <div class="insp-sep"></div>
-                <div class="insp-heading">Deterministic Rule &amp; FHIR Evidence</div>
-                <div class="insp-label">Rule ID</div>
-                <div class="insp-code">check_72hr_bp_rechecks</div>
-                <div class="insp-label">Code Match</div>
-                <div class="insp-code">LOINC 8480-6 (systolic)<br>LOINC 8462-4 (diastolic)<br>UCUM mm[Hg]<br>BP panel: LOINC 85354-9</div>
-                <div class="insp-label">FHIR Resource Snippet</div>
-                <div class="insp-json">{"resourceType":"Observation","status":"final",\n "code":{"coding":[{"system":"http://loinc.org",\n "code":"85354-9"}]},\n "component":[\n   {"code":{"coding":[{"system":"http://loinc.org",\n    "code":"8480-6"}]},\n    "valueQuantity":{"value":125,"system":\n    "http://unitsofmeasure.org","code":"mm[Hg]"}}\n ]}</div>
-                <button class="insp-copy-btn" id="insp-copy-fhir">Copy Snippet</button>
-                <div class="insp-label">Resource Detail</div>
-                <div class="insp-val">No qualifying Observation found. 0 records matched within Day 3&#8211;10.</div>
+                <details class="desktop-tech-proof">
+                  <summary style="cursor:pointer;color:var(--site-cyan);font:600 11px/1.4 'Segoe UI Variable','Segoe UI',sans-serif;list-style:none;margin-bottom:8px">Technical &amp; FHIR Verification ▾</summary>
+                  <div class="insp-heading" style="margin-top:8px">Deterministic Rule &amp; FHIR Evidence</div>
+                  <div class="insp-label">Rule ID</div>
+                  <div class="insp-code">check_72hr_bp_rechecks</div>
+                  <div class="insp-label">Code Match</div>
+                  <div class="insp-code">LOINC 8480-6 (systolic)<br>LOINC 8462-4 (diastolic)<br>UCUM mm[Hg]<br>BP panel: LOINC 85354-9</div>
+                  <div class="insp-label">FHIR Resource Snippet</div>
+                  <div class="insp-json">{"resourceType":"Observation","status":"final",\n "code":{"coding":[{"system":"http://loinc.org",\n "code":"85354-9"}]},\n "component":[\n   {"code":{"coding":[{"system":"http://loinc.org",\n    "code":"8480-6"}]},\n    "valueQuantity":{"value":125,"system":\n    "http://unitsofmeasure.org","code":"mm[Hg]"}}\n ]}</div>
+                  <button class="insp-copy-btn" id="insp-copy-fhir">Copy Snippet</button>
+                  <div class="insp-label">Resource Detail</div>
+                  <div class="insp-val">No qualifying Observation found. 0 records matched within Day 3&#8211;10.</div>
+                </details>
               </div>
             </div>
           </div>
@@ -239,6 +247,29 @@
 
     <section class="doc-section site-callout" aria-labelledby="cta-heading" style="margin-top:2.5rem">
       <h2 class="doc-heading" id="cta-heading" style="color:var(--site-amber)">See what’s slipping through the cracks in your clinic</h2>
+    <!-- ═══ 3-Column Clinic Value Grid ═══ -->
+    <section class="doc-section" aria-labelledby="clinic-benefits-heading" style="margin-top:2.5rem">
+      <p class="site-eyebrow" style="margin:0 0 .4rem;color:var(--site-cyan)">WHY OB/GYNs &amp; OFFICE MANAGERS CHOOSE PALLAS</p>
+      <h2 class="doc-heading" id="clinic-benefits-heading" style="color:var(--site-ink);font-size:1.35rem">Built for outpatient clinics, not enterprise IT queues</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.25rem;">
+        <div style="background:#141923;border:1px solid rgba(148,163,184,.18);border-radius:8px;padding:20px;">
+          <div style="width:32px;height:32px;border-radius:6px;background:rgba(56,189,248,.1);color:#38bdf8;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;">01</div>
+          <h3 style="color:#f3f3f3;font-size:1.05rem;font-weight:600;margin-bottom:8px;">No IT Project Required</h3>
+          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin:0;">Start with a guided 10-minute export from your existing EHR—no hospital interface wait times or complex API approvals.</p>
+        </div>
+        <div style="background:#141923;border:1px solid rgba(148,163,184,.18);border-radius:8px;padding:20px;">
+          <div style="width:32px;height:32px;border-radius:6px;background:rgba(245,158,11,.1);color:#f59e0b;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;">02</div>
+          <h3 style="color:#f3f3f3;font-size:1.05rem;font-weight:600;margin-bottom:8px;">Zero Pop-Up Alert Fatigue</h3>
+          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin:0;">Delivers one prioritized Monday morning call sheet instead of interrupting live patient visits or provider workflows.</p>
+        </div>
+        <div style="background:#141923;border:1px solid rgba(148,163,184,.18);border-radius:8px;padding:20px;">
+          <div style="width:32px;height:32px;border-radius:6px;background:rgba(45,212,191,.1);color:#2dd4bf;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;">03</div>
+          <h3 style="color:#f3f3f3;font-size:1.05rem;font-weight:600;margin-bottom:8px;">100% Physician Controlled</h3>
+          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin:0;">Strictly read-only review—your clinical team verifies every patient finding and decides outreach without automated risk.</p>
+        </div>
+      </div>
+    </section>
+
       <p class="doc-copy">Book a 15-minute walkthrough to see if your clinic qualifies for a free, zero-EHR-integration care-gap audit. We guide your team step-by-step through a simple export—no IT project required.</p>
       <div class="cta-links">
         <a class="cta-link primary" href="/contact/">Book a 15-Minute Walkthrough &#8594;</a>
