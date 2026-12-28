@@ -222,9 +222,6 @@ body.site-body::after {
   text-wrap: balance;
 }
 
-.hero-subdisplay { font-size: clamp(1.28rem, 2.3vw, 1.8rem); font-weight: 600; color: #94a3b8; line-height: 1.25; margin: 12px 0 18px; }
-.hero-accent-muted { color: #e07777; }
-
 .site-hero h1 span,
 .site-accent {
   color: var(--site-red);
@@ -232,12 +229,12 @@ body.site-body::after {
 
 .site-hero > p:not(.site-eyebrow) {
   max-width: 720px;
-  margin: 2rem 0 0;
+  margin: 1.5rem 0 0;
   padding-left: 1rem;
   border-left: 2px solid var(--site-red);
   color: #94a3b8;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 .site-section {
