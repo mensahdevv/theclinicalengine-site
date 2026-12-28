@@ -77,7 +77,7 @@ permalink: /compliance-security/
           <p>Converter regression tests cover missing or unparseable timestamps and out-of-bounds inputs; invalid values are quarantined instead of guessed.</p>
         </article>
       </div>
-      <p class="site-copy" style="margin-top:1rem">Scope-count note: the checked-in SMART authorization example verifies two scopes (Patient and MedicationRequest). The sponsor-approved resource scope is deployment-specific; this site does not assert an unverified seven-scope count.</p>
+      <p class="site-copy" style="margin-top:1rem">Scope-count note: while the checked-in SMART fixture verifies Patient and MedicationRequest scopes, portal_api.py configures six read-only Athenahealth SMART scopes (system/Patient.rs, system/Observation.rs, system/MedicationRequest.rs, system/Condition.rs, system/DocumentReference.rs, system/Binary.r). Sponsor-approved scopes remain deployment-specific.</p>
     </section>
 
     <section class="site-section" aria-labelledby="data-heading">
