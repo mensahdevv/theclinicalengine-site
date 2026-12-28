@@ -26,38 +26,20 @@
   <style>
     .doc{padding-bottom:2rem}
     .doc-section{margin-top:clamp(3rem,6vw,4.5rem)}
-    .doc-kicker{margin:0 0 .75rem;color:var(--site-green);font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-    .doc-heading{margin:0 0 1rem;color:var(--site-ink);font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:500;letter-spacing:-.01em;line-height:1.25}
-    .doc-copy{max-width:760px;margin:0 0 1rem;color:var(--site-muted);font-size:.92rem;line-height:1.75}
-    .doc-copy strong{color:var(--site-ink);font-weight:600}
-    .doc-copy a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
-    .divergence{margin-top:1.25rem;border:1px solid rgba(56,189,248,.3);background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96));padding:1.5rem}
-    .divergence-row{display:grid;grid-template-columns:120px 1fr;gap:.75rem;padding:.6rem 0;border-bottom:1px solid rgba(30,41,59,.6)}
-    .divergence-row:last-child{border-bottom:0}
-    .divergence-label{color:var(--site-muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding-top:.15rem}
-    .divergence-value{color:var(--site-ink);font-size:.88rem;line-height:1.5}
-    .divergence-value .flag{color:var(--site-amber);font-weight:600}
-    .divergence-value .ok{color:var(--site-green)}
-    .divergence-value .alert{color:var(--site-red)}
-    .divergence-formula{margin-top:1rem;padding:.8rem 1rem;border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.04);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;color:var(--site-green);line-height:1.6}
-    .divergence-formula .result{color:var(--site-amber);font-weight:700}
-    .props{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--site-line);background:var(--site-line);margin-top:1.25rem}
-    .prop{min-width:0;padding:1.3rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
-    .prop-value{display:block;margin-bottom:.6rem;color:var(--site-cyan);font-size:1.1rem;font-weight:700;letter-spacing:-.02em}
-    .prop h3{margin:0 0 .4rem;color:var(--site-ink);font-size:.82rem;font-weight:600}
-    .prop p{margin:0;color:var(--site-muted);font-size:.78rem;line-height:1.6}
-    .logic-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--site-line);background:var(--site-line);margin-top:1.25rem}
-    .logic-step{min-width:0;padding:1.2rem;background:linear-gradient(145deg,rgba(9,26,46,.92),rgba(2,7,13,.96))}
-    .logic-step-num{display:block;margin-bottom:.5rem;color:var(--site-cyan);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-    .logic-step h3{margin:0 0 .5rem;color:var(--site-ink);font-size:.88rem;font-weight:600}
-    .logic-step p{margin:0;color:var(--site-muted);font-size:.82rem;line-height:1.6}
+    .trace{margin-top:1.25rem;border:1px solid rgba(56,189,248,.25);background:rgba(2,7,13,.85);padding:1.5rem 1.75rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.8;color:var(--site-muted);overflow-x:auto}
+    .trace .header{color:var(--site-cyan);font-weight:600}
+    .trace .found{color:var(--site-amber);font-weight:600}
+    .trace .ok{color:var(--site-green)}
+    .trace .dim{color:#475569}
+    .trace .result{color:var(--site-ink);font-weight:600}
+    .prop-line{margin-top:1.5rem;color:var(--site-muted);font-size:.85rem;letter-spacing:.04em}
+    .prop-line strong{color:var(--site-ink);font-weight:600}
     .cta-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
     .cta-link{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.2rem;border:1px solid rgba(56,189,248,.4);color:var(--site-cyan);font-size:.85rem;text-decoration:none;transition:border-color .2s ease,background .2s ease}
     .cta-link:hover{border-color:var(--site-cyan);background:rgba(56,189,248,.08)}
     .cta-link.primary{border-color:rgba(245,158,11,.5);color:var(--site-amber);background:rgba(245,158,11,.04)}
     .cta-link.primary:hover{border-color:var(--site-amber);background:rgba(245,158,11,.1)}
-    @media(max-width:900px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}.logic-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:760px){.props,.logic-steps{grid-template-columns:1fr}.divergence{padding:1rem}.divergence-row{grid-template-columns:1fr;gap:.25rem}}
+    @media(max-width:760px){.trace{padding:1rem;font-size:.75rem;line-height:1.7}}
   </style>
 </head>
 <body class="site-body">
@@ -79,64 +61,37 @@
   </header>
   <main class="site-shell site-main doc" id="main-content">
     <section class="site-hero">
-      <p class="site-eyebrow">01 / THE PROBLEM</p>
+      <p class="site-eyebrow">THE PROBLEM</p>
       <h1>Your EHR records diagnoses, vitals, and orders in separate stores. <span>Nobody cross-checks them. This engine does.</span></h1>
       <p>Read-only. Deterministic. Open source. No alerts, no write-back, no guessing.</p>
     </section>
-    <section class="doc-section" aria-labelledby="divergence-heading">
-      <p class="doc-kicker">02 / THE DIVERGENCE MOMENT</p>
-      <h2 class="doc-heading" id="divergence-heading">Here's what the engine sees when records disagree.</h2>
-      <p class="doc-copy">Synthetic example. No patient data. This is the actual cross-check — visible, reproducible, with its reasoning.</p>
-      <div class="divergence">
-        <div class="divergence-row">
-          <span class="divergence-label">Diagnosis</span>
-          <span class="divergence-value">Severe preeclampsia <span class="flag">(SNOMED 398056003, weight 4.8)</span></span>
-        </div>
-        <div class="divergence-row">
-          <span class="divergence-label">Vitals</span>
-          <span class="divergence-value"><span class="alert">168/112 mmHg</span> — crisis range (threshold: 160/110)</span>
-        </div>
-        <div class="divergence-row">
-          <span class="divergence-label">Orders</span>
-          <span class="divergence-value"><span class="flag">No magnesium sulfate found</span> in the visible record set</span>
-        </div>
-        <div class="divergence-row">
-          <span class="divergence-label">Elapsed</span>
-          <span class="divergence-value">25 minutes since symptom recorded</span>
-        </div>
-        <div class="divergence-formula">
-          CDI = 4.8 × 25 min = <strong>120</strong> → normalized 120/150 = <strong>0.80</strong> → threshold 0.70<br>
-          <span class="result">⚠ SEVERE + TARGET ABSENT — flagged for human review</span>
-        </div>
+    <section class="doc-section" aria-labelledby="trace-heading">
+      <h2 class="doc-heading" id="trace-heading">Here's what the engine does with one delivery.</h2>
+      <p class="doc-copy" style="color:var(--site-muted);font-size:.85rem">Synthetic data. No patient information. This is the actual review logic — every step visible, every result reproducible.</p>
+      <div class="trace" role="region" aria-label="Engine review trace">
+<span class="header">Synthetic delivery P001 — Day 0</span>
+  Source: complete, attested, no malformed records
+
+<span class="header">BP recheck window: Day 3–10 (72h–240h)</span>
+  Searching for valid BP panel (LOINC 8480-6 + 8462-4, mm[Hg])
+  Result: <span class="found">0 valid panels found</span>
+  Window closed: yes (cutoff after Day 10)
+  <span class="dim">→</span> <span class="found">MISSED</span>
+
+<span class="header">HEDIS follow-up window: Day 7–84</span>
+  Searching for allowlist-qualified visit
+  Allowlist: clinic-approved codes only (empty = fails closed)
+  Result: no qualifying visit by Day 45
+  <span class="dim">→</span> <span class="found">APPROACHING</span> (not overdue)
+
+<span class="result">Summary: 1 delivery reviewed, 1 missed recheck, HEDIS approaching</span>
+<span class="ok">No alert sent. No order created. No EHR modified.</span>
       </div>
-      <p class="doc-copy" style="margin-top:1rem"><strong>That's it.</strong> One formula. One decision. Visible reasoning. No black box. The same input produces the same output every time — you can verify it from the repository.</p>
-    </section>
-    <section class="doc-section" aria-labelledby="props-heading">
-      <p class="doc-kicker">03 / PROPERTIES</p>
-      <h2 class="doc-heading" id="props-heading">Why you can trust what you just saw.</h2>
-      <div class="props">
-        <div class="prop"><span class="prop-value">DETERMINISTIC</span><h3>Same input, same output</h3><p>The formula above is the same every time. No ML, no randomness.</p></div>
-        <div class="prop"><span class="prop-value">READ-ONLY</span><h3>Never writes back</h3><p>The flag is informational. No order was created. No EHR was modified.</p></div>
-        <div class="prop"><span class="prop-value">OPEN SOURCE</span><h3>Inspect the logic</h3><p>Formula, thresholds, validation — all in the repository.</p></div>
-        <div class="prop"><span class="prop-value">FAIL-CLOSED</span><h3>Unknown stays unknown</h3><p>If the BP reading were malformed, the engine reports "unknown" — never guesses.</p></div>
-      </div>
-    </section>
-    <section class="doc-section" aria-labelledby="logic-heading">
-      <p class="doc-kicker">04 / THE LOGIC</p>
-      <h2 class="doc-heading" id="logic-heading">How the engine decides.</h2>
-      <p class="doc-copy">Four deterministic steps. No inference.</p>
-      <div class="logic-steps">
-        <div class="logic-step"><span class="logic-step-num">STEP 1</span><h3>Ingest</h3><p>Read the export. Validate every record against a strict schema. Reject malformed data.</p></div>
-        <div class="logic-step"><span class="logic-step-num">STEP 2</span><h3>Cross-check</h3><p>For each delivery: was a valid BP panel documented? Was a follow-up visit documented? Do the streams agree?</p></div>
-        <div class="logic-step"><span class="logic-step-num">STEP 3</span><h3>Apply allowlists</h3><p>Only your clinic's approved code allowlist counts. Empty allowlist fails closed — never zero gaps.</p></div>
-        <div class="logic-step"><span class="logic-step-num">STEP 4</span><h3>Report</h3><p>Aggregate counts with data-quality status. Every result keeps its reason and is reproducible.</p></div>
-      </div>
-      <p class="doc-copy" style="margin-top:1.25rem"><a href="/engine/">Read the full engine documentation →</a></p>
+      <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown — never guessed.</p>
     </section>
     <section class="doc-section site-callout" aria-labelledby="cta-heading">
-      <p class="doc-kicker" style="color:var(--site-amber)">05 / INSPECT</p>
       <h2 class="doc-heading" id="cta-heading" style="color:var(--site-amber)">The logic is open. Read it.</h2>
-      <p class="doc-copy">Every classification is reproducible. The CDI formula is <code>severity_weight × minutes_without_target</code>. The validation rejects malformed data. The allowlist fails closed. All of it is in the repository.</p>
+      <p class="doc-copy">Every classification is reproducible. The window definitions, code allowlists, validation logic, and report format — all in the repository. Run the tests. Verify the results yourself.</p>
       <div class="cta-links">
         <a class="cta-link primary" href="https://github.com/mensahdevv/maternal_fusion_engine">Read the code on GitHub →</a>
         <a class="cta-link" href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Email us about your practice →</a>
