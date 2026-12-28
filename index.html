@@ -22,8 +22,8 @@
   <meta name="twitter:title" content="Pallas Engine | Open-Source Postpartum Care-Gap Review">
   <meta name="twitter:description" content="Read-only engine. Deterministic. Fail-closed. Inspect the logic.">
   <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
-  <link rel="stylesheet" href="/assets/site.css?v=20261227v9">
-  <link rel="stylesheet" href="/assets/app.css?v=20261227v9">
+  <link rel="stylesheet" href="/assets/site.css?v=20261227v10">
+  <link rel="stylesheet" href="/assets/app.css?v=20261227v10">
   </style>
 </head>
 <body class="site-body">
@@ -45,12 +45,12 @@
   </header>
   <main class="site-shell site-main doc" id="main-content">
     <section class="site-hero">
-      <p class="site-eyebrow">THE PROBLEM</p>
-      <h1>Your EHR records diagnoses, vitals, and orders in separate stores. <span>Nobody cross-checks them. This engine does.</span></h1>
-      <p>Read-only. Deterministic. Open source. No alerts, no write-back, no guessing.</p>
+      <p class="site-eyebrow">POSTPARTUM CONTINUITY // READ-ONLY EHR AUDIT</p>
+      <h1>Catch missed postpartum blood pressure checks and HEDIS gaps—without pop-up alerts or extra charting.</h1>
+      <p>Pallas cross-checks your existing Athenahealth records after delivery and delivers a clear, physician-verified follow-up list. Zero EHR write-backs. Zero workflow disruption.</p>
     </section>
     <p class="site-eyebrow" style="margin:0 0 .4rem">LIVE REVIEW // POSTPARTUM CARE-GAP PANEL</p>
-    <p class="intro-copy">Select a synthetic patient cohort below to inspect how Pallas flags missed postpartum follow-ups and incomplete records—without pop-up alerts or chart edits.</p>
+    <p class="intro-copy">Click through three sample postpartum charts below to see how Pallas surfaces missed Day 3–10 blood pressure checks and approaching Day 84 HEDIS deadlines.</p>
     <div class="app" id="app">
       <!-- ═══ iOS Pro Status Bar & Dynamic Island ═══ -->
       <div class="ios-status-bar" aria-hidden="true">
@@ -166,8 +166,8 @@
               <tr><td>system/Condition.rs</td><td class="allowed">ALLOWED (READ / SEARCH)</td></tr>
               <tr><td>system/DocumentReference.rs</td><td class="allowed">ALLOWED (READ / SEARCH)</td></tr>
               <tr><td>system/Binary.r</td><td class="allowed">ALLOWED (READ ONLY)</td></tr>
-              <tr><td>system/.cud</td><td class="blocked">FAIL-CLOSED &#183; NOT REQUESTED</td></tr>
-              <tr><td>system/.write</td><td class="blocked">FAIL-CLOSED &#183; NOT REQUESTED</td></tr>
+              <tr><td>system/*.cud</td><td class="blocked">FAIL-CLOSED &#183; NOT REQUESTED</td></tr>
+              <tr><td>system/*.write</td><td class="blocked">FAIL-CLOSED &#183; NOT REQUESTED</td></tr>
               <tr><td>order/*</td><td class="blocked">FAIL-CLOSED &#183; NOT REQUESTED</td></tr>
             </tbody>
           </table>
@@ -195,13 +195,13 @@
       <!-- ═══ iOS Home Indicator Bar ═══ -->
       <div class="ios-home-indicator" aria-hidden="true"></div>
     </div>
-    <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown &#8212; never guessed.</p>
+    <p class="prop-line"><strong>Zero alert fatigue.</strong> Retrospective review only—never interrupts clinic visits. <strong>Zero chart changes.</strong> Strictly read-only access; clinicians verify every finding. <strong>Auditable &amp; deterministic.</strong> Every window boundary and clinical rule is documented for your IT team.</p>
     <section class="doc-section site-callout" aria-labelledby="cta-heading">
-      <h2 class="doc-heading" id="cta-heading" style="color:var(--site-amber)">The logic is open. Read it.</h2>
-      <p class="doc-copy">Every classification is reproducible. The window definitions, code allowlists, validation logic, and report format &#8212; all in the repository. Run the tests. Verify the results yourself.</p>
+      <h2 class="doc-heading" id="cta-heading" style="color:var(--site-amber)">See what’s slipping through the cracks in your clinic.</h2>
+      <p class="doc-copy">Start with a read-only retrospective postpartum care-gap audit on de-identified records—or have your IT lead review our full clinical ruleset and security architecture.</p>
       <div class="cta-links">
-        <a class="cta-link primary" href="https://github.com/mensahdevv/maternal_fusion_engine">Read the code on GitHub &#8594;</a>
-        <a class="cta-link" href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Email us about your practice &#8594;</a>
+        <a class="cta-link primary" href="/contact/">Request a Read-Only Clinic Audit &#8594;</a>
+        <a class="cta-link" href="/engine/">Review Rules &amp; Architecture &#8594;</a>
       </div>
     </section>
   </main>
@@ -209,6 +209,6 @@
     <div class="site-shell">
       <p class="site-copy">Guardian Clinical Informatics, LLC &#183; Lancaster, CA &#183; <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> &#183; <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> &#183; <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> &#183; Retrospective documentation review under 21st Century Cures Act &#167; 3060.</p>
     </div>
-  <script src="/assets/app.js?v=20261227v9"></script>
+  <script src="/assets/app.js?v=20261227v10"></script>
 </body>
 </html>
