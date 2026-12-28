@@ -30,22 +30,22 @@
     .site-hero > p:not(.site-eyebrow){font-size:15px;line-height:1.7;margin-top:1.5rem}
     .doc{padding-bottom:3rem}
 
-    /* Desktop window */
-    .win{margin-top:1.5rem;border-radius:10px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);background:#0d1117}
-    .win-bar{display:flex;align-items:center;height:38px;padding:0 12px;background:#161b22;border-bottom:1px solid #21262d;user-select:none}
+    /* Real desktop window */
+    .win{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);background:#0d1117;margin-top:1.5rem}
+    .win.dragging{position:fixed;z-index:1000;box-shadow:0 16px 64px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
+    .win.minimized{display:none}
+    .win-bar{display:flex;align-items:center;height:38px;padding:0 12px;background:#161b22;border-bottom:1px solid #21262d;cursor:grab;user-select:none}
+    .win-bar:active{cursor:grabbing}
     .win-dots{display:flex;gap:8px;align-items:center}
-    .win-dot{width:12px;height:12px;border-radius:50%;position:relative}
-    .win-dot::after{content:'';position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .15s}
-    .win:hover .win-dot::after{opacity:1}
-    .win-dot.r{background:#ff5f57}.win-dot.r::after{content:'×';display:flex;align-items:center;justify-content:center;font-size:9px;color:#82071e;font-weight:700}
-    .win-dot.y{background:#febc2e}.win-dot.y::after{content:'−';display:flex;align-items:center;justify-content:center;font-size:11px;color:#995700;font-weight:700}
-    .win-dot.g{background:#28c840}.win-dot.g::after{content:'+';display:flex;align-items:center;justify-content:center;font-size:10px;color:#136120;font-weight:700}
-    .win-title{flex:1;text-align:center;color:#7d8590;font-size:.73rem;font-weight:500;letter-spacing:.02em}
-    .win-controls{display:flex;gap:6px;width:56px;justify-content:flex-end}
-    .win-ctrl{width:14px;height:14px;border-radius:3px;border:1px solid #30363d;display:flex;align-items:center;justify-content:center}
-    .win-ctrl svg{width:8px;height:8px;stroke:#7d8590;fill:none;stroke-width:1.5}
+    .win-dot{width:12px;height:12px;border-radius:50%;border:none;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:transparent;transition:color .1s}
+    .win:hover .win-dot{color:rgba(0,0,0,.6)}
+    .win-dot.r{background:#ff5f57}
+    .win-dot.y{background:#febc2e}
+    .win-dot.g{background:#28c840}
+    .win-title{flex:1;text-align:center;color:#7d8590;font-size:.73rem;font-weight:500;letter-spacing:.02em;pointer-events:none}
+    .win-resize{position:absolute;bottom:0;right:0;width:16px;height:16px;cursor:nwse-resize;z-index:10}
 
-    .win-body{display:grid;grid-template-columns:200px 1fr;min-height:380px}
+    .win-body{display:grid;grid-template-columns:200px 1fr;min-height:320px}
     .win-sidebar{border-right:1px solid #21262d;padding:1rem;background:#0d1117;display:flex;flex-direction:column;gap:1.25rem}
     .win-sidebar h4{margin:0;color:#484f58;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
     .win-sidebar p{margin:.25rem 0 0;color:#c9d1d9;font-size:.75rem;line-height:1.5}
@@ -117,18 +117,14 @@
       <p>Read-only. Deterministic. Open source. No alerts, no write-back, no guessing.</p>
     </section>
     <section aria-label="Care-gap review output">
-      <div class="win">
-        <div class="win-bar">
+      <div class="win" id="pallas-win">
+        <div class="win-bar" id="win-bar">
           <div class="win-dots">
-            <span class="win-dot r"></span>
-            <span class="win-dot y"></span>
-            <span class="win-dot g"></span>
+            <button class="win-dot r" id="win-close" title="Close" aria-label="Close window">&#215;</button>
+            <button class="win-dot y" id="win-min" title="Minimize" aria-label="Minimize window">&#8722;</button>
+            <button class="win-dot g" id="win-max" title="Maximize" aria-label="Maximize window">+</button>
           </div>
           <span class="win-title">Pallas Engine &#8212; Postpartum Care-Gap Review</span>
-          <div class="win-controls">
-            <span class="win-ctrl"><svg viewBox="0 0 8 8"><path d="M1 4h6"/></svg></span>
-            <span class="win-ctrl"><svg viewBox="0 0 8 8"><rect x="1" y="1" width="6" height="6" rx="1"/></svg></span>
-          </div>
         </div>
         <div class="win-body">
           <aside class="win-sidebar">
@@ -190,7 +186,9 @@
           <span>No alert sent &#183; No order created &#183; No EHR modified</span>
           <span>Synthetic data &#183; Format matches production output &#183; v1.0</span>
         </div>
+        <div class="win-resize" id="win-resize"></div>
       </div>
+      <button id="win-restore" style="display:none;margin-top:1rem;padding:.5rem 1rem;border:1px solid #30363d;border-radius:6px;background:#161b22;color:#7d8590;font-size:.75rem;cursor:pointer;font-family:inherit">Open Pallas Engine</button>
       <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown &#8212; never guessed.</p>
     </section>
     <section class="doc-section site-callout" aria-labelledby="cta-heading">
@@ -208,14 +206,109 @@
     </div>
   </footer>
   <script>
-    document.querySelectorAll('.win-how').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var el=document.getElementById(this.dataset.target);
-        var open=el.classList.toggle('open');
-        this.setAttribute('aria-expanded',open);
-        this.textContent=open?'hide':'how';
+    (function(){
+      var win=document.getElementById('pallas-win');
+      var bar=document.getElementById('win-bar');
+      var closeBtn=document.getElementById('win-close');
+      var minBtn=document.getElementById('win-min');
+      var maxBtn=document.getElementById('win-max');
+      var resizeHandle=document.getElementById('win-resize');
+      var restoreBtn=document.getElementById('win-restore');
+      var isDragging=false,offsetX=0,offsetY=0;
+      var isResizing=false,startW=0,startH=0,startX=0,startY=0;
+      var isMaximized=false,savedStyle={};
+
+      // Methodology toggles
+      document.querySelectorAll('.win-how').forEach(function(btn){
+        btn.addEventListener('click',function(e){
+          e.stopPropagation();
+          var el=document.getElementById(this.dataset.target);
+          var open=el.classList.toggle('open');
+          this.setAttribute('aria-expanded',open);
+          this.textContent=open?'hide':'how';
+        });
       });
-    });
+
+      // Drag
+      bar.addEventListener('mousedown',function(e){
+        if(e.target.tagName==='BUTTON')return;
+        isDragging=true;
+        win.classList.add('dragging');
+        var rect=win.getBoundingClientRect();
+        offsetX=e.clientX-rect.left;
+        offsetY=e.clientY-rect.top;
+        win.style.left=rect.left+'px';
+        win.style.top=rect.top+'px';
+        win.style.width=rect.width+'px';
+        win.style.marginTop='0';
+        e.preventDefault();
+      });
+      document.addEventListener('mousemove',function(e){
+        if(!isDragging)return;
+        win.style.left=(e.clientX-offsetX)+'px';
+        win.style.top=(e.clientY-offsetY)+'px';
+      });
+      document.addEventListener('mouseup',function(){
+        isDragging=false;
+      });
+
+      // Resize
+      resizeHandle.addEventListener('mousedown',function(e){
+        isResizing=true;
+        var rect=win.getBoundingClientRect();
+        startW=rect.width;startH=rect.height;
+        startX=e.clientX;startY=e.clientY;
+        win.classList.add('dragging');
+        e.preventDefault();e.stopPropagation();
+      });
+      document.addEventListener('mousemove',function(e){
+        if(!isResizing)return;
+        var w=startW+(e.clientX-startX);
+        var h=startH+(e.clientY-startY);
+        if(w>400)win.style.width=w+'px';
+        if(h>200)win.style.minHeight=h+'px';
+      });
+      document.addEventListener('mouseup',function(){
+        isResizing=false;
+      });
+
+      // Close
+      closeBtn.addEventListener('click',function(){
+        win.style.display='none';
+        restoreBtn.style.display='inline-block';
+      });
+
+      // Minimize
+      minBtn.addEventListener('click',function(){
+        win.classList.add('minimized');
+        restoreBtn.style.display='inline-block';
+      });
+
+      // Maximize
+      maxBtn.addEventListener('click',function(){
+        if(!isMaximized){
+          savedStyle={left:win.style.left,top:win.style.top,width:win.style.width,minHeight:win.style.minHeight};
+          win.classList.add('dragging');
+          win.style.left='2vw';win.style.top='2vh';
+          win.style.width='96vw';win.style.minHeight='90vh';
+          isMaximized=true;
+        }else{
+          win.style.left=savedStyle.left||'';
+          win.style.top=savedStyle.top||'';
+          win.style.width=savedStyle.width||'';
+          win.style.minHeight=savedStyle.minHeight||'';
+          if(!savedStyle.left)win.classList.remove('dragging');
+          isMaximized=false;
+        }
+      });
+
+      // Restore
+      restoreBtn.addEventListener('click',function(){
+        win.style.display='';
+        win.classList.remove('minimized');
+        restoreBtn.style.display='none';
+      });
+    })();
   </script>
 </body>
 </html>
