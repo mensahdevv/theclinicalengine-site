@@ -73,6 +73,28 @@ permalink: /about/
       </div>
     </section>
 
+    <section class="site-section" aria-labelledby="workflow-heading">
+      <p class="site-eyebrow">// DEPLOYMENT WORKFLOW</p>
+      <h2 class="site-section-heading" id="workflow-heading">How a clinic runs Pallas</h2>
+      <div class="site-grid">
+        <article class="site-card">
+          <span class="site-card-value">PHASE 1</span>
+          <h3>Safe Harbor Baseline Audit</h3>
+          <p>Start with a one-time de-identified CSV export (18 HIPAA identifiers removed). Your office keeps a local <code>patient_id</code> crosswalk file on your own workstation so staff can match flagged rows back to charts locally without sending PHI to Pallas.</p>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">PHASE 2</span>
+          <h3>Daily Scheduled Read-Only Sync</h3>
+          <p>Once approved under a clinic BAA, the same deterministic rules run automatically on a daily scheduled read-only Athenahealth FHIR pull—surfacing Day 4–7 blood pressure gaps while the Day 10 window is still open.</p>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">OB/GYN</span>
+          <h3>Built for Independent Practices</h3>
+          <p>Unlike generic EHR quality trackers that only check whether an encounter occurred, Pallas enforces strict temporal windows (72h–240h), paired systolic/diastolic LOINC validation (<code>mm[Hg]</code>), and fail-closed quarantine diagnostics without requiring an enterprise informatics team.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="site-section" aria-labelledby="boundaries-heading">
       <h2 class="site-section-heading" id="boundaries-heading">Boundaries</h2>
       <div class="site-grid">
