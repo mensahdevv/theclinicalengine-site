@@ -28,92 +28,122 @@
     .site-hero{margin-bottom:clamp(2rem,4vw,3.5rem)}
     .site-hero>p:not(.site-eyebrow){font-size:15px;line-height:1.7;margin-top:1.5rem}
     .doc{padding-bottom:3rem}
-    .app{max-width:1100px;margin:1.5rem auto 0;background:#0b0e14;border:1px solid #1f242d;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
-    .tbar{display:flex;align-items:center;height:38px;padding:0 12px;background:#11151d;border-bottom:1px solid #1f242d;gap:10px}
+    /* ── App shell ── */
+    .app{max-width:1120px;margin:1.5rem auto 0;background:#0d1117;border:1px solid #232a35;border-radius:14px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;box-shadow:0 28px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.08)}
+    /* ── Title bar (42px) ── */
+    .tbar{display:flex;align-items:center;height:42px;padding:0 14px;background:#11151d;border-bottom:1px solid #1e242e;gap:10px}
     .tbar-dots{display:flex;gap:7px}.tbar-dot{width:12px;height:12px;border-radius:50%}
     .tbar-dot.r{background:#ff5f57}.tbar-dot.y{background:#febc2e}.tbar-dot.g{background:#28c840}
-    .tbar-toggle{background:none;border:1px solid #1f242d;border-radius:4px;color:#7d8590;font:13px/1 ui-monospace,monospace;cursor:pointer;padding:2px 6px;margin-left:4px}
+    .tbar-toggle{background:none;border:1px solid #1e242e;border-radius:4px;color:#7d8590;font:13px/1 ui-monospace,monospace;cursor:pointer;padding:2px 6px;margin-left:4px;flex-shrink:0}
     .tbar-toggle:hover{border-color:#38bdf8;color:#38bdf8}
-    .tbar-crumb{flex:1;text-align:center;font:12px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,monospace;color:#7d8590;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tbar-crumb{flex:1;text-align:center;font:12px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#7d8590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .tbar-crumb b{color:#e6edf3;font-weight:500}
-    .tbar-right{display:flex;align-items:center;gap:8px}
-    .cmd-pill{display:flex;align-items:center;gap:4px;padding:3px 10px;border-radius:5px;background:#161b26;border:1px solid #1f242d;color:#7d8590;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+    .tbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .cmd-pill{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;background:#161b26;border:1px solid #1e242e;color:#7d8590;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;white-space:nowrap}
     .cmd-pill:hover{border-color:#38bdf8;color:#e6edf3}
-    .cmd-pill kbd{font:10px/1 "JetBrains Mono",ui-monospace,monospace;color:#484f58;background:#0b0e14;padding:2px 4px;border-radius:3px;border:1px solid #1f242d}
-    .tbar-btn{background:none;border:1px solid #1f242d;border-radius:4px;color:#7d8590;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:4px 10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+    .cmd-pill kbd{font:10px/1 "JetBrains Mono",ui-monospace,monospace;color:#484f58;background:#0b0e14;padding:2px 4px;border-radius:3px;border:1px solid #1e242e}
+    .tbar-btn{background:none;border:1px solid #1e242e;border-radius:6px;color:#7d8590;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:5px 12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
     .tbar-btn:hover{border-color:#38bdf8;color:#38bdf8}
-    .stbar{display:flex;align-items:center;height:38px;padding:0 12px;background:#11151d;border-bottom:1px solid #1f242d;gap:8px}
-    .cohort-sel{background:#0b0e14;border:1px solid #1f242d;border-radius:4px;color:#e6edf3;font:11px/1 "JetBrains Mono",ui-monospace,monospace;padding:4px 22px 4px 8px;cursor:pointer;font-variant-numeric:tabular-nums;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='8' height='5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%237d8590'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}
+    /* ── Unified toolbar (44px) ── */
+    .stbar{display:flex;align-items:center;height:44px;padding:0 14px;background:#11151d;border-bottom:1px solid #1e242e;gap:8px}
+    .cohort-sel{background:#0d1117;border:1px solid #1e242e;border-radius:6px;color:#e6edf3;font:11px/1 "JetBrains Mono",ui-monospace,monospace;padding:5px 24px 5px 10px;cursor:pointer;font-variant-numeric:tabular-nums;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='8' height='5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%237d8590'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center}
     .cohort-sel:focus{outline:none;border-color:#38bdf8}
     .stbar-right{margin-left:auto;display:flex;align-items:center;gap:6px}
-    .stbar-btn{background:#161b26;border:1px solid #1f242d;border-radius:4px;color:#e6edf3;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:4px 10px;display:inline-flex;align-items:center;gap:4px;position:relative;overflow:hidden}
+    .stbar-btn{background:#161b26;border:1px solid #1e242e;border-radius:6px;color:#e6edf3;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:5px 12px;display:inline-flex;align-items:center;gap:4px;position:relative;overflow:hidden;white-space:nowrap;flex-shrink:0}
     .stbar-btn:hover{border-color:#38bdf8;color:#38bdf8}
     .stbar-btn.running{pointer-events:none;opacity:.6}
     .progress-bar{position:absolute;bottom:0;left:0;height:2px;background:#38bdf8;width:0;transition:width 60ms linear}
-    .app-body{display:flex;min-height:440px;position:relative}
-    .rail{width:190px;border-right:1px solid #1f242d;background:#11151d;display:flex;flex-direction:column;flex-shrink:0}
-    .rail-item{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#7d8590;font:12px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;border:none;background:none;width:100%;text-align:left;border-bottom:1px solid #1f242d}
+    /* ── App body ── */
+    .app-body{display:flex;min-height:480px;position:relative}
+    .rail{width:190px;border-right:1px solid #1e242e;background:#11151d;display:flex;flex-direction:column;flex-shrink:0}
+    .rail-item{display:flex;align-items:center;gap:8px;padding:11px 16px;color:#7d8590;font:12px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;border:none;background:none;width:100%;text-align:left;border-bottom:1px solid #1e242e;transition:background .1s,color .1s}
     .rail-item:hover{background:#161b26;color:#c9d1d9}
-    .rail-item.active{background:#161b26;color:#e6edf3;border-left:2px solid #38bdf8;padding-left:12px}
-    .rail-item kbd{margin-left:auto;font:10px/1 "JetBrains Mono",ui-monospace,monospace;padding:2px 5px;border-radius:3px;border:1px solid #1f242d;background:#0b0e14;color:#484f58}
-    .rail-foot{margin-top:auto;padding:12px 14px;border-top:1px solid #1f242d;color:#484f58;font-size:10px;line-height:1.6}
-    .content{flex:1;overflow-y:auto;position:relative}
-    .view{display:none;padding:0}.view.active{display:block}
-    .master-detail{display:flex;min-height:100%}
-    .md-left{flex:1;min-width:0;border-right:1px solid #1f242d}
-    .md-right{width:340px;flex-shrink:0;background:#0d1017;overflow-y:auto;padding:16px}
-    .md-right h4{color:#7d8590;font:600 10px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
-    .insp-label{color:#484f58;font:600 10px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px}
-    .insp-val{color:#e6edf3;font:12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
-    .insp-code{color:#38bdf8;font:11px/1.6 "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-    .insp-json{color:#7d8590;font:11px/1.6 "JetBrains Mono",ui-monospace,monospace;background:#0b0e14;border:1px solid #1f242d;padding:8px;border-radius:4px;white-space:pre-wrap;word-break:break-all;margin-top:4px}
-    .ribbon{display:flex;gap:0;border-bottom:1px solid #1f242d;font-size:11px;color:#7d8590;background:#11151d}
-    .ribbon span{padding:8px 14px;border-right:1px solid #1f242d}
+    .rail-item.active{background:#161b26;color:#e6edf3;border-left:3px solid #38bdf8;padding-left:13px}
+    .rail-item kbd{margin-left:auto;font:10px/1 "JetBrains Mono",ui-monospace,monospace;padding:2px 5px;border-radius:3px;border:1px solid #1e242e;background:#0b0e14;color:#484f58}
+    .rail-foot{margin-top:auto;padding:14px 16px;border-top:1px solid #1e242e;color:#484f58;font-size:10px;line-height:1.6}
+    .content{flex:1;overflow-y:auto;position:relative;display:flex;flex-direction:column}
+    .view{display:none;padding:0;flex:1;flex-direction:column}.view.active{display:flex}
+    /* ── Telemetry ribbon ── */
+    .ribbon{display:flex;gap:0;border-bottom:1px solid #1e242e;font-size:11px;color:#7d8590;background:#0d1117;flex-wrap:wrap}
+    .ribbon span{padding:9px 16px;border-right:1px solid #1e242e}
     .ribbon strong{color:#e6edf3;font-weight:500}
-    .frow{border-bottom:1px solid #1f242d;cursor:pointer;transition:background .1s}
-    .frow:hover{background:#161b26}
-    .frow.selected{background:#161b26;border-left:2px solid #38bdf8}
-    .frow-head{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 14px}
-    .frow-title{color:#e6edf3;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,sans-serif}
-    .frow-sub{color:#7d8590;font:11px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;margin-top:2px}
-    .fbadge{padding:3px 8px;border-radius:3px;font:600 10px/1.3 "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .fbadge.missed{background:rgba(248,81,73,.12);color:#f85149}
-    .fbadge.approaching{background:rgba(210,153,34,.12);color:#d29922}
-    .fbadge.pass{background:rgba(63,185,80,.1);color:#3fb950}
-    .fbadge.hold{background:rgba(139,148,158,.12);color:#8b949e}
-    .fbadge.ok{background:rgba(63,185,80,.1);color:#3fb950}
-    .fhir-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #1f242d;background:#11151d}
+    /* ── Master–detail ── */
+    .master-detail{display:flex;flex:1;min-height:0}
+    .md-left{flex:1;min-width:0;border-right:1px solid #1e242e;display:flex;flex-direction:column}
+    .md-right{width:360px;flex-shrink:0;background:#0a0e16;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:0}
+    /* ── Clinical finding cards ── */
+    .fcard{border-bottom:1px solid #1e242e;cursor:pointer;transition:background .12s;padding:16px 20px}
+    .fcard:last-of-type{border-bottom:none}
+    .fcard:hover{background:#161b26}
+    .fcard.selected{background:#161b26;border-left:3px solid #38bdf8;padding-left:17px}
+    .fcard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+    .fcard-title{color:#e6edf3;font:600 14px/1.35 -apple-system,BlinkMacSystemFont,sans-serif}
+    .fcard-sub{color:#8b949e;font:12px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;margin-top:4px}
+    .fpill{padding:4px 10px;border-radius:20px;font:600 10px/1.3 "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0;letter-spacing:.03em}
+    .fpill.missed{background:rgba(248,81,73,.1);color:#f85149;border:1px solid rgba(248,81,73,.18)}
+    .fpill.approaching{background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.18)}
+    .fpill.pass{background:rgba(45,212,191,.1);color:#2dd4bf;border:1px solid rgba(45,212,191,.18)}
+    .fpill.hold{background:rgba(139,148,158,.1);color:#8b949e;border:1px solid rgba(139,148,158,.18)}
+    .fpill.ok{background:rgba(45,212,191,.1);color:#2dd4bf;border:1px solid rgba(45,212,191,.18)}
+    /* ── Safety strip ── */
+    .safety-strip{margin-top:auto;border-top:1px solid #1e242e;display:flex;align-items:center;justify-content:center;gap:0;padding:0;background:#0d1117}
+    .safety-item{padding:10px 20px;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#7d8590;border-right:1px solid #1e242e;display:flex;align-items:center;gap:6px}
+    .safety-item:last-child{border-right:none}
+    .safety-item strong{color:#e6edf3;font-weight:500}
+    .safety-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+    .safety-dot.green{background:#2dd4bf}
+    .safety-dot.amber{background:#f59e0b}
+    /* ── Inspector pane ── */
+    .insp-section{margin-bottom:16px}
+    .insp-section:last-child{margin-bottom:0}
+    .insp-heading{color:#7d8590;font:600 10px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #1e242e}
+    .insp-label{color:#484f58;font:600 9px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:12px 0 4px}
+    .insp-label:first-of-type{margin-top:0}
+    .insp-val{color:#e6edf3;font:13px/1.65 -apple-system,BlinkMacSystemFont,sans-serif}
+    .insp-code{color:#38bdf8;font:11px/1.6 "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+    .insp-json{color:#8b949e;font:11px/1.6 "JetBrains Mono",ui-monospace,monospace;background:#0d1117;border:1px solid #1e242d;padding:10px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-all;margin-top:4px;font-variant-numeric:tabular-nums}
+    .insp-action{color:#2dd4bf;font:12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+    .insp-copy-btn{background:#161b26;border:1px solid #1e242e;border-radius:5px;color:#7d8590;font:10px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:4px 10px;margin-top:6px;display:inline-block}
+    .insp-copy-btn:hover{border-color:#38bdf8;color:#38bdf8}
+    .insp-empty{color:#484f58;font:12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+    /* ── FHIR viewer ── */
+    .fhir-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #1e242e;background:#0d1117}
     .fhir-header span{color:#7d8590;font:11px/1 "JetBrains Mono",ui-monospace,monospace}
-    .fhir-json{padding:14px;font:11px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#7d8590;white-space:pre-wrap;word-break:break-all;font-variant-numeric:tabular-nums;max-height:380px;overflow-y:auto}
-    .fhir-json .fk{color:#38bdf8}.fhir-json .fv{color:#e6edf3}.fhir-json .fn{color:#d29922}
+    .fhir-json{padding:16px;font:11px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#8b949e;white-space:pre-wrap;word-break:break-all;font-variant-numeric:tabular-nums;flex:1;overflow-y:auto}
+    .fhir-json .fk{color:#38bdf8}.fhir-json .fv{color:#e6edf3}.fhir-json .fn{color:#f59e0b}
+    /* ── Scopes ── */
     .scope-table{width:100%;border-collapse:collapse;font-size:11px}
-    .scope-table th{text-align:left;padding:8px 14px;color:#484f58;font:600 10px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #1f242d;background:#11151d}
-    .scope-table td{padding:8px 14px;border-bottom:1px solid #1f242d;color:#c9d1d9;font:11px/1.4 "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-    .scope-table .allowed{color:#3fb950}.scope-table .blocked{color:#f85149}
-    .spec-block{padding:14px;font:11px/1.8 "JetBrains Mono",ui-monospace,monospace;color:#7d8590;white-space:pre-wrap;border-top:1px solid #1f242d;background:#0d1017;font-variant-numeric:tabular-nums}
-    .trace-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #1f242d;background:#11151d}
+    .scope-table th{text-align:left;padding:9px 16px;color:#484f58;font:600 10px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #1e242e;background:#0d1117}
+    .scope-table td{padding:9px 16px;border-bottom:1px solid #1e242e;color:#c9d1d9;font:11px/1.4 "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+    .scope-table .allowed{color:#2dd4bf}.scope-table .blocked{color:#f85149}
+    .spec-block{padding:16px;font:11px/1.8 "JetBrains Mono",ui-monospace,monospace;color:#8b949e;white-space:pre-wrap;border-top:1px solid #1e242e;background:#0a0e16;font-variant-numeric:tabular-nums}
+    /* ── Trace ── */
+    .trace-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #1e242e;background:#0d1117}
     .trace-header span{color:#7d8590;font:11px/1 "JetBrains Mono",ui-monospace,monospace}
-    .trace-lines{padding:0;font:11px/1 "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;max-height:380px;overflow-y:auto}
-    .trace-line{display:block;padding:4px 14px;border-bottom:1px solid rgba(31,36,45,.4);color:#7d8590}
+    .trace-lines{padding:0;font:11px/1 "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;flex:1;overflow-y:auto}
+    .trace-line{display:block;padding:5px 16px;border-bottom:1px solid rgba(30,36,46,.5);color:#8b949e}
     .trace-line:hover{background:#161b26}
-    .trace-line .ln{display:inline-block;width:24px;color:#484f58;text-align:right;margin-right:12px;user-select:none}
-    .trace-line .ts{color:#484f58}.trace-line .ok{color:#3fb950}.trace-line .warn{color:#d29922}
-    .copy-btn{background:#161b26;border:1px solid #1f242d;border-radius:4px;color:#7d8590;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:4px 10px}
+    .trace-line .ln{display:inline-block;width:26px;color:#484f58;text-align:right;margin-right:14px;user-select:none}
+    .trace-line .ts{color:#484f58}.trace-line .ok{color:#2dd4bf}.trace-line .warn{color:#f59e0b}
+    .copy-btn{background:#161b26;border:1px solid #1e242e;border-radius:5px;color:#7d8590;font:11px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:5px 12px;white-space:nowrap}
     .copy-btn:hover{border-color:#38bdf8;color:#38bdf8}
-    .statusbar{display:flex;align-items:center;justify-content:space-between;height:24px;padding:0 12px;background:#11151d;border-top:1px solid #1f242d;font:10px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#484f58}
+    /* ── Status bar ── */
+    .statusbar{display:flex;align-items:center;justify-content:space-between;height:26px;padding:0 14px;background:#11151d;border-top:1px solid #1e242e;font:10px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#484f58}
     .statusbar-left{display:flex;align-items:center;gap:6px}
-    .pulse-dot{width:6px;height:6px;border-radius:50%;background:#3fb950;animation:pulse 2s infinite}
+    .pulse-dot{width:6px;height:6px;border-radius:50%;background:#2dd4bf;animation:pulse 2s infinite}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-    .cmd-overlay{display:none;position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:flex-start;justify-content:center;padding-top:80px}
+    /* ── Command palette ── */
+    .cmd-overlay{display:none;position:absolute;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:flex-start;justify-content:center;padding-top:80px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
     .cmd-overlay.open{display:flex}
-    .cmd-box{width:420px;max-width:90%;background:#161b26;border:1px solid #1f242d;border-radius:8px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.5)}
-    .cmd-input{width:100%;padding:12px 14px;background:none;border:none;border-bottom:1px solid #1f242d;color:#e6edf3;font:13px/1 -apple-system,BlinkMacSystemFont,sans-serif;outline:none;box-sizing:border-box}
+    .cmd-box{width:440px;max-width:90%;background:#161b26;border:1px solid #232a35;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+    .cmd-input{width:100%;padding:13px 16px;background:none;border:none;border-bottom:1px solid #1e242e;color:#e6edf3;font:13px/1 -apple-system,BlinkMacSystemFont,sans-serif;outline:none;box-sizing:border-box}
     .cmd-input::placeholder{color:#484f58}
-    .cmd-list{max-height:260px;overflow-y:auto}
-    .cmd-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:#c9d1d9;font:12px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;border-bottom:1px solid rgba(31,36,45,.4)}
-    .cmd-item:hover,.cmd-item.active{background:#1f242d;color:#e6edf3}
-    .cmd-item kbd{font:10px/1 "JetBrains Mono",ui-monospace,monospace;color:#484f58;background:#0b0e14;padding:2px 5px;border-radius:3px;border:1px solid #1f242d}
-    .cmd-empty{padding:20px 14px;color:#484f58;font:12px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-align:center}
+    .cmd-list{max-height:280px;overflow-y:auto}
+    .cmd-item{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;color:#c9d1d9;font:12px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;border-bottom:1px solid rgba(30,36,46,.4);transition:background .1s}
+    .cmd-item:hover,.cmd-item.active{background:#1e242e;color:#e6edf3}
+    .cmd-item kbd{font:10px/1 "JetBrains Mono",ui-monospace,monospace;color:#484f58;background:#0b0e14;padding:2px 6px;border-radius:3px;border:1px solid #1e242e}
+    .cmd-empty{padding:24px 16px;color:#484f58;font:12px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-align:center}
+    /* ── Shared ── */
     .prop-line{margin-top:2rem;color:var(--site-muted);font-size:.85rem;line-height:1.7}
     .prop-line strong{color:var(--site-ink);font-weight:600}
     .cta-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
@@ -121,17 +151,33 @@
     .cta-link:hover{border-color:var(--site-cyan);background:rgba(56,189,248,.08)}
     .cta-link.primary{border-color:rgba(245,158,11,.5);color:var(--site-amber);background:rgba(245,158,11,.04)}
     .cta-link.primary:hover{border-color:var(--site-amber);background:rgba(245,158,11,.1)}
+    /* ── Mobile ≤768px ── */
     @media(max-width:768px){
       .app-body{flex-direction:column}
-      .rail{width:100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #1f242d}
-      .rail-item{padding:8px 12px;white-space:nowrap;border-bottom:none;border-right:1px solid #1f242d}
+      .rail{width:100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #1e242e}
+      .rail-item{padding:9px 12px;white-space:nowrap;border-bottom:none;border-right:1px solid #1e242e;font-size:11px}
       .rail-item.active{border-left:none;border-bottom:2px solid #38bdf8;padding-left:12px}
       .rail-item kbd,.rail-foot{display:none}
       .tbar-crumb{font-size:10px}.tbar-right{display:none}
       .master-detail{flex-direction:column}
-      .md-right{width:100%;border-top:1px solid #1f242d;border-right:0}
+      .md-right{width:100%;border-top:1px solid #1e242e;border-right:0;max-height:300px}
       .cmd-box{width:95%}
+      .stbar{flex-wrap:wrap;height:auto;padding:8px 14px;gap:6px}
+      .cohort-sel{width:100%;order:1}
+      .stbar-right{width:100%;order:2;margin-left:0}
+      .stbar-btn{flex:1;justify-content:center}
+      .safety-strip{flex-wrap:wrap}
+      .safety-item{flex:1;justify-content:center;padding:8px 10px;font-size:10px}
     }
+    /* ── ≤640px: compact 4-col tab grid ── */
+    @media(max-width:640px){
+      .rail{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+      .rail-item{padding:8px 4px;text-align:center;justify-content:center;border-right:1px solid #1e242e;border-bottom:none;font-size:10px}
+      .rail-item.active{border-left:none;border-bottom:2px solid #38bdf8;padding-left:4px}
+      .rail-label-full{display:none}.rail-label-short{display:inline}
+      .crumb-full{display:none}.crumb-short{display:inline}
+    }
+    @media(min-width:641px){.rail-label-short{display:none}.crumb-short{display:none}}
   </style>
 </head>
 <body class="site-body">
@@ -161,29 +207,29 @@
       <div class="tbar">
         <div class="tbar-dots"><span class="tbar-dot r"></span><span class="tbar-dot y"></span><span class="tbar-dot g"></span></div>
         <button class="tbar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">[</button>
-        <span class="tbar-crumb">Pallas Engine / <b>outpatient_clinic</b> / postpartum-v1</span>
+        <span class="tbar-crumb"><span class="crumb-full">Pallas Engine &#183; <b>Postpartum Care-Gap Review</b></span><span class="crumb-short"><b>Pallas Engine</b></span></span>
         <div class="tbar-right">
-          <button class="cmd-pill" id="cmd-trigger" aria-label="Command palette"><kbd>&#8984;K</kbd></button>
-          <a class="tbar-btn" href="/engine/">Open App &#8599;</a>
+          <button class="cmd-pill" id="cmd-trigger" aria-label="Quick Actions"><kbd>&#8984;K</kbd></button>
+          <a class="tbar-btn" href="/engine/">Open Pallas Engine &#8599;</a>
         </div>
       </div>
       <div class="stbar">
-        <select class="cohort-sel" id="cohort-select" aria-label="Switch cohort">
-          <option value="SYN-001">#SYN-001 &#183; Day +45 (Gap)</option>
-          <option value="SYN-002">#SYN-002 &#183; Day +52 (Compliant)</option>
-          <option value="SYN-003">#SYN-003 &#183; Incomplete Source (Hold)</option>
+        <select class="cohort-sel" id="cohort-select" aria-label="Switch patient cohort">
+          <option value="SYN-001">Patient #SYN-001 &#183; Day 45 Postpartum (Action Needed)</option>
+          <option value="SYN-002">Patient #SYN-002 &#183; Day 52 Postpartum (All Goals Met)</option>
+          <option value="SYN-003">Patient #SYN-003 &#183; Incomplete Chart (Safely Held)</option>
         </select>
         <div class="stbar-right">
           <button class="stbar-btn" id="btn-rerun">&#9654; Re-run Audit<span class="progress-bar" id="rerun-progress"></span></button>
-          <button class="stbar-btn" id="btn-export">Export JSON</button>
+          <button class="stbar-btn" id="btn-export">Export Audit JSON</button>
         </div>
       </div>
       <div class="app-body">
         <nav class="rail" id="rail">
-          <button class="rail-item active" data-view="review">Care-Gap Review <kbd>1</kbd></button>
-          <button class="rail-item" data-view="fhir">FHIR Payload <kbd>2</kbd></button>
-          <button class="rail-item" data-view="scopes">Scopes &amp; Ruleset <kbd>3</kbd></button>
-          <button class="rail-item" data-view="trace">Execution Trace <kbd>4</kbd></button>
+          <button class="rail-item active" data-view="review"><span class="rail-label-full">Care-Gap Review</span><span class="rail-label-short">Review</span> <kbd>1</kbd></button>
+          <button class="rail-item" data-view="fhir"><span class="rail-label-full">FHIR Payload</span><span class="rail-label-short">FHIR</span> <kbd>2</kbd></button>
+          <button class="rail-item" data-view="scopes"><span class="rail-label-full">Scopes &amp; Ruleset</span><span class="rail-label-short">Scopes</span> <kbd>3</kbd></button>
+          <button class="rail-item" data-view="trace"><span class="rail-label-full">Execution Trace</span><span class="rail-label-short">Trace</span> <kbd>4</kbd></button>
           <div class="rail-foot">No alerts. No writes. No orders.<br>Verify in EHR.</div>
         </nav>
         <div class="content">
@@ -192,10 +238,10 @@
             <div class="master-detail">
               <div class="md-left" id="finding-list"></div>
               <div class="md-right" id="inspector">
-                <h4>Inspector</h4>
-                <p class="insp-val" style="color:#484f58">Select a finding to inspect evaluation logic, code matches, and FHIR resource details.</p>
+                <p class="insp-empty">Select a finding to review clinical rationale and deterministic evidence.</p>
               </div>
             </div>
+            <div class="safety-strip" id="safety-strip"></div>
           </div>
           <div class="view" id="v-fhir">
             <div class="fhir-header">
@@ -237,8 +283,8 @@
         </div>
       </div>
       <div class="statusbar">
-        <div class="statusbar-left"><span class="pulse-dot"></span> Athenahealth FHIR R4 &#183; Read-Only</div>
-        <div>Zero-Egress &#183; Fail-Closed &#183; v1.0</div>
+        <div class="statusbar-left"><span class="pulse-dot"></span> Athenahealth EHR Connected &#183; Read-Only Mode</div>
+        <div>Zero Data Leaves Clinic &#183; v1.0</div>
       </div>
     </div>
     <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown &#8212; never guessed.</p>
@@ -258,350 +304,106 @@
   </footer>
   <script>
   (function(){
-    /* ── Cohort data (aligned to generate_digest.py + postpartum_digest.py) ── */
-    var cohorts = {
-      "SYN-001": {
-        label: "#SYN-001 · Day +45 (Gap)",
-        ribbon: [
-          ["Cohort","1 delivery"],["Source","complete, attested, no malformed records"],
-          ["Cutoff","Day +45"],["Profile","outpatient_clinic"],["Ruleset","postpartum-v1 (1.0.0)"]
-        ],
-        findings: [
-          {id:"bp",title:"BP Recheck (Day 3\u201310)",sub:"0 valid panels found. Window closed.",
-           badge:"WINDOW CLOSED \u00b7 MISSED",badgeClass:"missed",
+    var cohorts={
+      "SYN-001":{
+        label:"#SYN-001 \u00b7 Day 45 Postpartum (Action Needed)",
+        ribbon:[["Cohort","1 delivery"],["Source","complete, attested"],["Cutoff","Day +45"],["Profile","outpatient_clinic"],["Ruleset","postpartum-v1 (1.0.0)"]],
+        safety:[["green","0 EHR Pop-Up Alerts"],["green","0 Chart Write-Backs"],["amber","Human Review Required"]],
+        findings:[
+          {id:"bp",title:"Postpartum Blood Pressure Recheck",subtitle:"Days 3\u201310 post-delivery",
+           sub:"No valid blood pressure panel was recorded within the 72-hour to 10-day postpartum window.",
+           pill:"WINDOW CLOSED \u00b7 MISSED",pillClass:"missed",
            ruleId:"check_72hr_bp_rechecks",
-           logic:"Window: 72h\u2013240h postpartum (Day 3\u201310). Searches for LOINC 8480-6 (systolic) + 8462-4 (diastolic) with UCUM mm[Hg]. Cutoff strictly after Day 10 \u2192 window closed \u2192 absence counted as missed.",
-           codes:'LOINC 8480-6 (systolic)\nLOINC 8462-4 (diastolic)\nUCUM mm[Hg]\nBP panel: LOINC 85354-9',
+           rationale:"The engine searched for a complete blood pressure panel (systolic and diastolic in mmHg) between Day 3 and Day 10 after delivery. No qualifying measurement was found. Because the window has closed, this is counted as a missed recheck.",
+           action:"Schedule a blood pressure recheck if clinically indicated. Document any patient home monitoring.",
+           codes:"LOINC 8480-6 (systolic)\nLOINC 8462-4 (diastolic)\nUCUM mm[Hg]\nBP panel: LOINC 85354-9",
            fhir:'{"resourceType":"Observation","status":"final",\n "code":{"coding":[{"system":"http://loinc.org",\n "code":"85354-9"}]},\n "component":[\n   {"code":{"coding":[{"system":"http://loinc.org",\n    "code":"8480-6"}]},\n    "valueQuantity":{"value":125,"system":\n    "http://unitsofmeasure.org","code":"mm[Hg]"}}\n ]}',
-           resource:"No qualifying Observation found in bundle. 0 records matched LOINC 8480-6 + 8462-4 within Day 3\u201310."},
-          {id:"hedis",title:"HEDIS Follow-Up (Day 7\u201384)",sub:"No allowlist-qualified visit by Day 45. Not overdue.",
-           badge:"DAY 45 \u00b7 APPROACHING",badgeClass:"approaching",
+           resource:"No qualifying Observation found. 0 records matched within Day 3\u201310."},
+          {id:"hedis",title:"HEDIS Postpartum Care Visit",subtitle:"Days 7\u201384 quality window",
+           sub:"No qualifying postpartum visit with an approved follow-up code by Day 45. Deadline approaching.",
+           pill:"DAY 45 \u00b7 APPROACHING",pillClass:"approaching",
            ruleId:"check_hedis_postpartum_window",
-           logic:"Window: Day 7\u201384 postpartum. Matches encounters against clinic-approved ICD-10-CM Z39.2 allowlist. Day 45 approaching threshold; Day 84 not yet passed. Empty allowlist fails closed: metrics unavailable, never zero.",
-           codes:'ICD-10-CM Z39.2\nSystem: http://hl7.org/fhir/sid/icd-10-cm\nAllowlist role: postpartum_follow_up',
+           rationale:"The engine searched for a postpartum follow-up encounter with ICD-10-CM Z39.2 within Day 7 to Day 84. No qualifying visit by Day 45. Approaching threshold reached, 84-day window still open.",
+           action:"Encourage the patient to schedule a postpartum follow-up before Day 84.",
+           codes:"ICD-10-CM Z39.2\nSystem: http://hl7.org/fhir/sid/icd-10-cm\nAllowlist role: postpartum_follow_up",
            fhir:'{"resourceType":"Encounter","status":"finished",\n "type":[{"coding":[{"system":"urn:clinic:test",\n "code":"delivery"}]}],\n "diagnosis":[{"condition":{"reference":\n "Condition/postpartum-1"}}]}',
-           resource:"No qualifying Encounter with ICD-10-CM Z39.2 found by Day 45. Day 84 cutoff not yet reached."},
-          {id:"dq",title:"Data Quality",sub:"0 malformed. 0 quarantined. Attestation verified.",
-           badge:"0 MALFORMED \u00b7 VERIFIED",badgeClass:"ok",
+           resource:"No qualifying Encounter with ICD-10-CM Z39.2 found by Day 45."},
+          {id:"dq",title:"Record Completeness & Safety Check",subtitle:"Source attestation & quarantine",
+           sub:"All source records passed validation. Zero malformed. Zero quarantined. Attestation verified.",
+           pill:"VERIFIED \u00b7 SAFE",pillClass:"ok",
            ruleId:"PostpartumSourceCoverage",
-           logic:"Source completeness attested. Input format: fhir-json. All resource counts displayable. Quarantine diagnostics: 0 malformed, 0 quarantined.",
-           codes:'completeness_attested: true\ninput_format: fhir-json\nResource counts: Encounter, Condition, Procedure, Observation',
+           rationale:"The source FHIR bundle was ingested and validated. All resource counts are displayable. No malformed or quarantined records found. Completeness attestation verified.",
+           action:"No action required. Records are clean and validated.",
+           codes:"completeness_attested: true\ninput_format: fhir-json\nResource counts: Encounter, Condition, Procedure, Observation",
            fhir:'{"metric_ruleset_version":"1.0.0",\n "code_allowlist_sha256":"a1b2c3...",\n "completeness_attested":true}',
            resource:"DigestMetrics validated. No QuarantinedPostpartumDataError raised."}
         ],
-        bundle: {"resourceType":"Bundle","type":"collection","entry":[
+        bundle:{"resourceType":"Bundle","type":"collection","entry":[
           {"resource":{"resourceType":"Encounter","id":"delivery-1","status":"finished","subject":{"reference":"Patient/p-1"},"period":{"start":"2024-01-01T00:00:00Z"},"type":[{"coding":[{"system":"urn:clinic:test","code":"delivery"}]}]}},
           {"resource":{"resourceType":"Encounter","id":"follow-up-1","status":"finished","subject":{"reference":"Patient/p-1"},"period":{"start":"2024-02-15T00:00:00Z"},"location":[{"location":{"reference":"Location/clinic-1"}}],"diagnosis":[{"condition":{"reference":"Condition/postpartum-1"}}]}},
           {"resource":{"resourceType":"Condition","id":"postpartum-1","subject":{"reference":"Patient/p-1"},"encounter":{"reference":"Encounter/follow-up-1"},"code":{"coding":[{"system":"ICD-10-CM","code":"Z39.2"}]}}},
           {"resource":{"resourceType":"Observation","id":"bp-1","status":"final","subject":{"reference":"Patient/p-1"},"effectiveDateTime":"2024-01-05T00:00:00Z","code":{"coding":[{"system":"http://loinc.org","code":"85354-9"}]},"component":[{"code":{"coding":[{"system":"http://loinc.org","code":"8480-6"}]},"valueQuantity":{"value":125,"system":"http://unitsofmeasure.org","code":"mm[Hg]","unit":"mmHg"}},{"code":{"coding":[{"system":"http://loinc.org","code":"8462-4"}]},"valueQuantity":{"value":80,"system":"http://unitsofmeasure.org","code":"mm[Hg]","unit":"mmHg"}}]}}
         ]},
-        trace: function(cutoff){return [
+        trace:function(c){return[
           {ts:"00:00.012",msg:"build_postpartum_digest() \u2014 input_format: fhir-json",cls:"ok"},
           {ts:"00:00.018",msg:"_read_fhir_resources(): Bundle parsed, 4 entries extracted",cls:"ok"},
           {ts:"00:00.022",msg:"_fhir_records(): Encounter=2, Condition=1, Observation=1",cls:"ok"},
           {ts:"00:00.026",msg:"_validate_allowlisted_evidence_links(): PASS",cls:"ok"},
           {ts:"00:00.030",msg:"PostpartumSourceCoverage: completeness_attested=true",cls:"ok"},
-          {ts:"00:00.034",msg:"Delivery identification: 1 validated delivery encounter (delivery-1)",cls:"ok"},
-          {ts:"00:00.038",msg:"check_72hr_bp_rechecks(): Day 3\u201310, cutoff="+cutoff+", 0 valid panels \u2192",cls:"warn",extra:"MISSED"},
+          {ts:"00:00.034",msg:"Delivery identification: 1 validated delivery (delivery-1)",cls:"ok"},
+          {ts:"00:00.038",msg:"check_72hr_bp_rechecks(): Day 3\u201310, cutoff="+c+", 0 panels \u2192",cls:"warn",extra:"MISSED"},
           {ts:"00:00.042",msg:"check_hedis_postpartum_window(): Day 7\u201384, allowlist Z39.2",cls:"ok"},
-          {ts:"00:00.046",msg:"  \u2192 approaching=True, overdue=False (Day 45, Day 84 not passed)",cls:"warn",extra:"APPROACHING"},
-          {ts:"00:00.050",msg:"Quarantine diagnostics: 0 malformed, 0 quarantined",cls:"ok",extra:"CLEAN"},
-          {ts:"00:00.054",msg:"DigestMetrics: missed_72hr_bp_rechecks=1, approaching_hedis=True",cls:"ok"},
+          {ts:"00:00.046",msg:"  \u2192 approaching=True, overdue=False (Day 45)",cls:"warn",extra:"APPROACHING"},
+          {ts:"00:00.050",msg:"Quarantine: 0 malformed, 0 quarantined",cls:"ok",extra:"CLEAN"},
+          {ts:"00:00.054",msg:"DigestMetrics: missed_bp=1, approaching_hedis=True",cls:"ok"},
           {ts:"00:00.058",msg:"execution_mode: passive_cds \u00b7 requires_human_verification: true",cls:"ok"}
         ]}
       },
-      "SYN-002": {
-        label: "#SYN-002 \u00b7 Day +52 (Compliant)",
-        ribbon: [
-          ["Cohort","1 delivery"],["Source","complete, attested, no malformed records"],
-          ["Cutoff","Day +52"],["Profile","outpatient_clinic"],["Ruleset","postpartum-v1 (1.0.0)"]
-        ],
-        findings: [
-          {id:"bp",title:"BP Recheck (Day 3\u201310)",sub:"118/76 mm[Hg] recorded Day 6. Window satisfied.",
-           badge:"WINDOW SATISFIED \u00b7 PASS",badgeClass:"pass",
-           ruleId:"check_72hr_bp_rechecks",
-           logic:"Window: 72h\u2013240h postpartum (Day 3\u201310). Valid systolic/diastolic panel found on Day 6 within bounds (40\u2013350 / 20\u2013250 mm[Hg]).",
-           codes:'LOINC 8480-6 (systolic): 118\nLOINC 8462-4 (diastolic): 76\nUCUM mm[Hg]\nDay offset: +6',
-           fhir:'{"resourceType":"Observation","status":"final",\n "effectiveDateTime":"2024-01-07T00:00:00Z",\n "code":{"coding":[{"system":"http://loinc.org",\n "code":"85354-9"}]},\n "component":[{"code":{"coding":[{"system":\n "http://loinc.org","code":"8480-6"}]},\n "valueQuantity":{"value":118,"system":\n "http://unitsofmeasure.org","code":"mm[Hg]"}},\n {"code":{"coding":[{"system":\n "http://loinc.org","code":"8462-4"}]},\n "valueQuantity":{"value":76,"system":\n "http://unitsofmeasure.org","code":"mm[Hg]"}}]}',
-           resource:"Observation bp-1: systolic 118 mm[Hg], diastolic 76 mm[Hg] at Day 6. Within physiological bounds."},
-          {id:"hedis",title:"HEDIS Follow-Up (Day 7\u201384)",sub:"ICD-10-CM Z39.2 encounter verified on Day 38.",
-           badge:"COMPLETED \u00b7 PASS",badgeClass:"pass",
-           ruleId:"check_hedis_postpartum_window",
-           logic:"Window: Day 7\u201384 postpartum. Qualifying encounter found on Day 38 with ICD-10-CM Z39.2. qualifies_for_hedis=true.",
-           codes:'ICD-10-CM Z39.2\nSystem: http://hl7.org/fhir/sid/icd-10-cm\nDay offset: +38\nqualifies_for_hedis: true',
-           fhir:'{"resourceType":"Encounter","id":"follow-up-1",\n "status":"finished",\n "period":{"start":"2024-02-08T00:00:00Z"},\n "diagnosis":[{"condition":{"reference":\n "Condition/postpartum-1"}}]}',
-           resource:"Encounter follow-up-1 at Day 38 with Condition Z39.2. Within Day 7\u201384 window."},
-          {id:"dq",title:"Data Quality",sub:"0 malformed. 0 quarantined. Attestation verified.",
-           badge:"0 MALFORMED \u00b7 VERIFIED",badgeClass:"ok",
-           ruleId:"PostpartumSourceCoverage",
-           logic:"Source completeness attested. Input format: fhir-json. All resource counts displayable.",
-           codes:'completeness_attested: true\ninput_format: fhir-json',
-           fhir:'{"metric_ruleset_version":"1.0.0",\n "code_allowlist_sha256":"d4e5f6...",\n "completeness_attested":true}',
-           resource:"DigestMetrics validated. No QuarantinedPostpartumDataError raised."}
-        ],
-        bundle: {"resourceType":"Bundle","type":"collection","entry":[
-          {"resource":{"resourceType":"Encounter","id":"delivery-1","status":"finished","subject":{"reference":"Patient/p-1"},"period":{"start":"2024-01-01T00:00:00Z"},"type":[{"coding":[{"system":"urn:clinic:test","code":"delivery"}]}]}},
-          {"resource":{"resourceType":"Encounter","id":"follow-up-1","status":"finished","subject":{"reference":"Patient/p-1"},"period":{"start":"2024-02-08T00:00:00Z"},"location":[{"location":{"reference":"Location/clinic-1"}}],"diagnosis":[{"condition":{"reference":"Condition/postpartum-1"}}]}},
-          {"resource":{"resourceType":"Condition","id":"postpartum-1","subject":{"reference":"Patient/p-1"},"encounter":{"reference":"Encounter/follow-up-1"},"code":{"coding":[{"system":"ICD-10-CM","code":"Z39.2"}]}}},
-          {"resource":{"resourceType":"Observation","id":"bp-1","status":"final","subject":{"reference":"Patient/p-1"},"effectiveDateTime":"2024-01-07T00:00:00Z","code":{"coding":[{"system":"http://loinc.org","code":"85354-9"}]},"component":[{"code":{"coding":[{"system":"http://loinc.org","code":"8480-6"}]},"valueQuantity":{"value":118,"system":"http://unitsofmeasure.org","code":"mm[Hg]","unit":"mmHg"}},{"code":{"coding":[{"system":"http://loinc.org","code":"8462-4"}]},"valueQuantity":{"value":76,"system":"http://unitsofmeasure.org","code":"mm[Hg]","unit":"mmHg"}}]}}
-        ]},
-        trace: function(cutoff){return [
-          {ts:"00:00.012",msg:"build_postpartum_digest() \u2014 input_format: fhir-json",cls:"ok"},
-          {ts:"00:00.018",msg:"_read_fhir_resources(): Bundle parsed, 4 entries extracted",cls:"ok"},
-          {ts:"00:00.022",msg:"_fhir_records(): Encounter=2, Condition=1, Observation=1",cls:"ok"},
-          {ts:"00:00.026",msg:"_validate_allowlisted_evidence_links(): PASS",cls:"ok"},
-          {ts:"00:00.030",msg:"PostpartumSourceCoverage: completeness_attested=true",cls:"ok"},
-          {ts:"00:00.034",msg:"Delivery identification: 1 validated delivery encounter (delivery-1)",cls:"ok"},
-          {ts:"00:00.038",msg:"check_72hr_bp_rechecks(): Day 3\u201310, 118/76 mm[Hg] at Day 6 \u2192",cls:"ok",extra:"PASS"},
-          {ts:"00:00.042",msg:"check_hedis_postpartum_window(): Day 7\u201384, Z39.2 at Day 38",cls:"ok"},
-          {ts:"00:00.046",msg:"  \u2192 approaching=False, overdue=False, qualifying_visit=True",cls:"ok",extra:"COMPLETED"},
-          {ts:"00:00.050",msg:"Quarantine diagnostics: 0 malformed, 0 quarantined",cls:"ok",extra:"CLEAN"},
-          {ts:"00:00.054",msg:"DigestMetrics: missed_72hr_bp_rechecks=0, hedis_postpartum_gaps=False",cls:"ok"},
-          {ts:"00:00.058",msg:"execution_mode: passive_cds \u00b7 requires_human_verification: true",cls:"ok"}
-        ]}
-      },
-      "SYN-003": {
-        label:"#SYN-003 \u00b7 Incomplete Source (Hold)",
-        ribbon:[
-          ["Cohort","1 delivery"],["Source","incomplete \u2014 missing delivery discharge timestamp"],
-          ["Cutoff","N/A (held)"],["Profile","outpatient_clinic"],["Ruleset","postpartum-v1 (1.0.0)"]
-        ],
-        findings:[
-          {id:"bp",title:"BP Recheck (Day 3\u201310)",sub:"Missing delivery discharge timestamp. Window cannot be evaluated.",
-           badge:"FAIL-CLOSED \u00b7 HELD",badgeClass:"hold",
-           ruleId:"check_72hr_bp_rechecks",
-           logic:"source_complete=False \u2192 QuarantinedPostpartumDataError. Missing delivery discharge timestamp prevents window boundary calculation. Open/unverified windows contribute zero, never guessed.",
-           codes:"source_complete: false\nQuarantinedPostpartumDataError: observation source is incomplete",
-           fhir:'{"error":"QuarantinedPostpartumDataError",\n "reason":"observation source is incomplete"}',
-           resource:"Delivery encounter missing period.start. Source cannot be safely normalized."},
-          {id:"hedis",title:"HEDIS Follow-Up (Day 7\u201384)",sub:"Upstream source incomplete; metric withheld.",
-           badge:"FAIL-CLOSED \u00b7 HELD",badgeClass:"hold",
-           ruleId:"check_hedis_postpartum_window",
-           logic:"source_complete=False \u2192 QuarantinedPostpartumDataError. Postpartum encounter source incomplete. HEDIS window evaluation cannot proceed.",
-           codes:"source_complete: false\nQuarantinedPostpartumDataError: postpartum encounter source is incomplete",
-           fhir:'{"error":"QuarantinedPostpartumDataError",\n "reason":"postpartum encounter source is incomplete"}',
-           resource:"Source coverage not attested. HEDIS evaluation withheld."},
-          {id:"dq",title:"Data Quality",sub:"Incomplete bundle quarantined. 0 write-backs.",
-           badge:"ATTESTATION FAILED \u00b7 HELD",badgeClass:"hold",
-           ruleId:"PostpartumSourceCoverage",
-           logic:"completeness_attested=False. Incomplete bundle quarantined. 0 write-backs. Metrics unavailable, never zero.",
-           codes:"completeness_attested: false\ninput_format: fhir-json\nquarantine_reasons: source completeness was not confirmed",
-           fhir:'{"metric_ruleset_version":"1.0.0",\n "completeness_attested":false,\n "quarantine_reasons":["source completeness was not confirmed"]}',
-           resource:"DigestMetrics quarantined. No metrics reported."}
-        ],
-        bundle:{"resourceType":"Bundle","type":"collection","entry":[
-          {"resource":{"resourceType":"Encounter","id":"delivery-1","status":"finished","subject":{"reference":"Patient/p-1"},"period":{"start":"2024-01-01T00:00:00Z"},"type":[{"coding":[{"system":"urn:clinic:test","code":"delivery"}]}]}},
-          {"resource":{"resourceType":"Condition","id":"postpartum-1","subject":{"reference":"Patient/p-1"},"encounter":{"reference":"Encounter/delivery-1"},"code":{"coding":[{"system":"ICD-10-CM","code":"Z39.2"}]}}}
-        ]},
-        trace:function(cutoff){return[
-          {ts:"00:00.012",msg:"build_postpartum_digest() \u2014 input_format: fhir-json",cls:"ok"},
-          {ts:"00:00.016",msg:"_read_fhir_resources(): Bundle parsed, 2 entries extracted",cls:"ok"},
-          {ts:"00:00.020",msg:"_fhir_records(): Encounter=1, Condition=1",cls:"ok"},
-          {ts:"00:00.024",msg:"source_complete=False \u2192 QuarantinedPostpartumDataError raised",cls:"warn",extra:"HELD"},
-          {ts:"00:00.028",msg:"PostpartumSourceCoverage: completeness_attested=false",cls:"warn"},
-          {ts:"00:00.032",msg:"check_72hr_bp_rechecks(): HELD \u2014 observation source incomplete",cls:"warn",extra:"HELD"},
-          {ts:"00:00.036",msg:"check_hedis_postpartum_window(): HELD \u2014 encounter source incomplete",cls:"warn",extra:"HELD"},
-          {ts:"00:00.040",msg:"Quarantine diagnostics: incomplete source, attestation not confirmed",cls:"warn"},
-          {ts:"00:00.044",msg:"DigestMetrics: all metrics withheld (null). 0 write-backs.",cls:"warn"},
-          {ts:"00:00.048",msg:"execution_mode: passive_cds \u00b7 requires_human_verification: true",cls:"ok"}
-        ]}
-      }
-    };
-    var activeCohort = "SYN-001";
-    var selectedFinding = null;
-    var lastRunTime = "Day +45";
-    /* ── Rendering ── */
+    var activeCohort="SYN-001",selectedFinding=null,lastRunTime="Day +45";
     function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
-    function renderRibbon(){
-      var c=cohorts[activeCohort], h="";
-      for(var i=0;i<c.ribbon.length;i++) h+='<span>'+esc(c.ribbon[i][0])+': <strong>'+esc(c.ribbon[i][1])+'</strong></span>';
-      document.getElementById("review-ribbon").innerHTML=h;
-    }
-    function renderFindings(){
-      var c=cohorts[activeCohort], list=document.getElementById("finding-list"), h="";
-      for(var i=0;i<c.findings.length;i++){
-        var f=c.findings[i];
-        h+='<div class="frow'+(selectedFinding===f.id?" selected":"")+'" data-fid="'+f.id+'">';
-        h+='<div class="frow-head"><div><div class="frow-title">'+esc(f.title)+'</div>';
-        h+='<div class="frow-sub">'+esc(f.sub)+'</div></div>';
-        h+='<span class="fbadge '+f.badgeClass+'">'+esc(f.badge)+'</span></div></div>';
-      }
-      list.innerHTML=h;
-      var rows=list.querySelectorAll(".frow");
-      rows.forEach(function(row){
-        row.addEventListener("click",function(){selectFinding(this.dataset.fid);});
-      });
-      if(!selectedFinding && c.findings.length) selectFinding(c.findings[0].id);
-    }
-    function selectFinding(fid){
-      selectedFinding=fid;
-      var c=cohorts[activeCohort], insp=document.getElementById("inspector");
-      var f=null;
-      for(var i=0;i<c.findings.length;i++) if(c.findings[i].id===fid) f=c.findings[i];
-      if(!f){insp.innerHTML='<h4>Inspector</h4><p class="insp-val" style="color:#484f58">Select a finding.</p>';return;}
-      var h='<h4>Inspector</h4>';
-      h+='<div class="insp-label">Rule ID</div><div class="insp-code">'+esc(f.ruleId)+'</div>';
-      h+='<div class="insp-label">Evaluation Logic</div><div class="insp-val">'+esc(f.logic)+'</div>';
-      h+='<div class="insp-label">Code Match</div><div class="insp-code">'+esc(f.codes).replace(/\n/g,"<br>");
-      h+='</div><div class="insp-label">FHIR Resource Snippet</div><div class="insp-json">'+esc(f.fhir)+'</div>';
-      h+='<div class="insp-label">Resource Detail</div><div class="insp-val">'+esc(f.resource)+'</div>';
-      insp.innerHTML=h;
-      renderFindings();
-    }
-    function renderFhir(){
-      var c=cohorts[activeCohort];
-      var json=JSON.stringify(c.bundle,null,2);
-      var highlighted=json.replace(/"([^"]+)":/g,'<span class="fk">"$1"</span>:')
-        .replace(/: "([^"]+)"/g,': <span class="fv">"$1"</span>')
-        .replace(/: (\d+\.?\d*)/g,': <span class="fn">$1</span>')
-        .replace(/: (true|false|null)/g,': <span class="fv">$1</span>');
-      document.getElementById("fhir-content").innerHTML=highlighted;
-      document.getElementById("fhir-label").textContent="FHIR R4 Bundle \u00b7 "+activeCohort;
-    }
-    function renderRuleset(){
-      document.getElementById("ruleset-block").textContent=
-        "POSTPARTUM_METRIC_RULESET_VERSION: 1.0.0\n"+
-        "PROFILE: outpatient_clinic\n"+
-        "BP_WINDOW: 72h\u2013240h (Day 3\u201310)\n"+
-        "BP_PANEL_CODE: LOINC 85354-9\n"+
-        "BP_SYSTOLIC: LOINC 8480-6 (http://loinc.org)\n"+
-        "BP_DIASTOLIC: LOINC 8462-4 (http://loinc.org)\n"+
-        "UCUM: mm[Hg] (http://unitsofmeasure.org)\n"+
-        "HEDIS_WINDOW: Day 7\u201384\n"+
-        "HEDIS_ALLOWLIST: ICD-10-CM Z39.2\n"+
-        "HEDIS_ALLOWLIST_SYSTEM: http://hl7.org/fhir/sid/icd-10-cm\n"+
-        "HEDIS_APPROACHING_THRESHOLD: Day 45\n"+
-        "ALLOWLIST_ROLE: postpartum_follow_up\n"+
-        "FAIL_MODE: empty allowlist \u2192 metrics unavailable\n"+
-        "OPEN_WINDOW: contributes zero (never guessed)\n"+
-        "ATTESTATION: required before metrics reported\n"+
-        "SOURCE_FORMATS: fhir-json, fhir-ndjson, safe-harbor-csv\n"+
-        "BP_BOUNDS: systolic 40\u2013350, diastolic 20\u2013250\n"+
-        "DELIVERY_ALLOWLIST_ROLE: delivery";
-    }
-    function renderTrace(){
-      var c=cohorts[activeCohort], lines=c.trace(lastRunTime), h="";
-      for(var i=0;i<lines.length;i++){
-        var l=lines[i];
-        h+='<span class="trace-line"><span class="ln">'+(i+1)+'</span>';
-        h+='<span class="ts">['+l.ts+']</span> '+esc(l.msg);
-        if(l.extra) h+=' <span class="'+l.cls+'">'+esc(l.extra)+'</span>';
-        h+='</span>';
-      }
-      document.getElementById("trace-content").innerHTML=h;
-      document.getElementById("trace-label").textContent="Digest Generator Log \u00b7 "+activeCohort+" \u00b7 cutoff: "+lastRunTime;
-    }
-    function renderAll(){
-      renderRibbon();renderFindings();renderFhir();renderRuleset();renderTrace();
-    }
-    /* ── View switching ── */
+    function renderRibbon(){var c=cohorts[activeCohort],h="";for(var i=0;i<c.ribbon.length;i++) h+='<span>'+esc(c.ribbon[i][0])+': <strong>'+esc(c.ribbon[i][1])+'</strong></span>';document.getElementById("review-ribbon").innerHTML=h;}
+    function renderFindings(){var c=cohorts[activeCohort],list=document.getElementById("finding-list"),h="";for(var i=0;i<c.findings.length;i++){var f=c.findings[i];h+='<div class="fcard'+(selectedFinding===f.id?" selected":"")+'" data-fid="'+f.id+'">';h+='<div class="fcard-head"><div><div class="fcard-title">'+esc(f.title)+'</div>';h+='<div class="fcard-sub">'+esc(f.subtitle)+'</div></div>';h+='<span class="fpill '+f.pillClass+'">'+esc(f.pill)+'</span></div>';h+='<div style="color:#8b949e;font:12px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;margin-top:6px">'+esc(f.sub)+'</div></div>';}list.innerHTML=h;var rows=list.querySelectorAll(".fcard");rows.forEach(function(row){row.addEventListener("click",function(){selectFinding(this.dataset.fid);});});if(!selectedFinding && c.findings.length) selectFinding(c.findings[0].id);}
+    function selectFinding(fid){selectedFinding=fid;var c=cohorts[activeCohort],insp=document.getElementById("inspector");var f=null;for(var i=0;i<c.findings.length;i++) if(c.findings[i].id===fid) f=c.findings[i];if(!f){insp.innerHTML='<p class="insp-empty">Select a finding.</p>';return;}var h='<div class="insp-section"><div class="insp-heading">Clinical Summary</div>';h+='<div class="insp-label">Clinical Rationale</div><div class="insp-val">'+esc(f.rationale)+'</div>';h+='<div class="insp-label">Recommended Clinic Action</div><div class="insp-action">'+esc(f.action)+'</div></div>';h+='<div class="insp-section"><div class="insp-heading">Deterministic Rule & FHIR Evidence</div>';h+='<div class="insp-label">Rule ID</div><div class="insp-code">'+esc(f.ruleId)+'</div>';h+='<div class="insp-label">Code Match</div><div class="insp-code">'+esc(f.codes).replace(/
+/g,"<br>");h+='</div><div class="insp-label">FHIR Resource Snippet</div><div class="insp-json">'+esc(f.fhir)+'</div>';h+='<button class="insp-copy-btn" id="insp-copy-fhir">Copy Snippet</button>';h+='<div class="insp-label">Resource Detail</div><div class="insp-val">'+esc(f.resource)+'</div></div>';insp.innerHTML=h;document.getElementById("insp-copy-fhir").addEventListener("click",function(){navigator.clipboard.writeText(f.fhir).then(function(){this.textContent="Copied ✓";var btn=this;setTimeout(function(){btn.textContent="Copy Snippet";},1500);});});renderFindings();}
+    function renderSafety(){var c=cohorts[activeCohort],h="";for(var i=0;i<c.safety.length;i++){h+='<div class="safety-item"><span class="safety-dot '+c.safety[i][0]+'"></span><strong>'+esc(c.safety[i][1])+'</strong></div>';}document.getElementById("safety-strip").innerHTML=h;}
+    function renderFhir(){var c=cohorts[activeCohort];var json=JSON.stringify(c.bundle,null,2);var highlighted=json.replace(/"([^"]+)":/g,'<span class="fk">"$1"</span>:').replace(/: "([^"]+)"/g,': <span class="fv">"$1"</span>').replace(/: (\d+\.?\d*)/g,': <span class="fn">$1</span>').replace(/: (true|false|null)/g,': <span class="fv">$1</span>');document.getElementById("fhir-content").innerHTML=highlighted;document.getElementById("fhir-label").textContent="FHIR R4 Bundle · "+activeCohort;}
+    function renderRuleset(){document.getElementById("ruleset-block").textContent="POSTPARTUM_METRIC_RULESET_VERSION: 1.0.0
+PROFILE: outpatient_clinic
+BP_WINDOW: 72h–240h (Day 3–10)
+BP_PANEL_CODE: LOINC 85354-9
+BP_SYSTOLIC: LOINC 8480-6 (http://loinc.org)
+BP_DIASTOLIC: LOINC 8462-4 (http://loinc.org)
+UCUM: mm[Hg] (http://unitsofmeasure.org)
+HEDIS_WINDOW: Day 7–84
+HEDIS_ALLOWLIST: ICD-10-CM Z39.2
+HEDIS_ALLOWLIST_SYSTEM: http://hl7.org/fhir/sid/icd-10-cm
+HEDIS_APPROACHING_THRESHOLD: Day 45
+ALLOWLIST_ROLE: postpartum_follow_up
+FAIL_MODE: empty allowlist → metrics unavailable
+OPEN_WINDOW: contributes zero (never guessed)
+ATTESTATION: required before metrics reported
+SOURCE_FORMATS: fhir-json, fhir-ndjson, safe-harbor-csv
+BP_BOUNDS: systolic 40–350, diastolic 20–250
+DELIVERY_ALLOWLIST_ROLE: delivery";}
+    function renderTrace(){var c=cohorts[activeCohort],lines=c.trace(lastRunTime),h="";for(var i=0;i<lines.length;i++){var l=lines[i];h+='<span class="trace-line"><span class="ln">'+(i+1)+'</span>';h+='<span class="ts">['+l.ts+']</span> '+esc(l.msg);if(l.extra) h+=' <span class="'+l.cls+'">'+esc(l.extra)+'</span>';h+='</span>';}document.getElementById("trace-content").innerHTML=h;document.getElementById("trace-label").textContent="Digest Generator Log · "+activeCohort+" · cutoff: "+lastRunTime;}
+    function renderAll(){renderRibbon();renderFindings();renderSafety();renderFhir();renderRuleset();renderTrace();}
     var items=document.querySelectorAll(".rail-item");
     var views=document.querySelectorAll(".view");
-    function switchView(name){
-      items.forEach(function(it){it.classList.toggle("active",it.dataset.view===name);});
-      views.forEach(function(v){v.classList.toggle("active",v.id==="v-"+name);});
-    }
+    function switchView(name){items.forEach(function(it){it.classList.toggle("active",it.dataset.view===name);});views.forEach(function(v){v.classList.toggle("active",v.id==="v-"+name);});}
     items.forEach(function(it){it.addEventListener("click",function(){switchView(this.dataset.view);});});
-    /* ── Cohort switching ── */
-    document.getElementById("cohort-select").addEventListener("change",function(){
-      activeCohort=this.value;selectedFinding=null;lastRunTime=this.value==="SYN-001"?"Day +45":this.value==="SYN-002"?"Day +52":"N/A (held)";
-      renderAll();
-    });
-    /* ── Keyboard shortcuts ── */
+    document.getElementById("cohort-select").addEventListener("change",function(){activeCohort=this.value;selectedFinding=null;lastRunTime=this.value==="SYN-001"?"Day +45":this.value==="SYN-002"?"Day +52":"N/A (held)";renderAll();});
     var cmdOpen=false;
-    document.addEventListener("keydown",function(e){
-      var overlay=document.getElementById("cmd-overlay");
-      if(e.key==="Escape"){
-        if(overlay.classList.contains("open")){overlay.classList.remove("open");cmdOpen=false;return;}
-      }
-      if((e.metaKey||e.ctrlKey)&&e.key==="k"){
-        e.preventDefault();
-        overlay.classList.toggle("open");cmdOpen=overlay.classList.contains("open");
-        if(cmdOpen){document.getElementById("cmd-input").value="";renderCmdList("");document.getElementById("cmd-input").focus();}
-        return;
-      }
-      if(cmdOpen)return;
-      if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")return;
-      if(e.key==="1")switchView("review");
-      if(e.key==="2")switchView("fhir");
-      if(e.key==="3")switchView("scopes");
-      if(e.key==="4")switchView("trace");
-    });
-    /* ── Sidebar toggle ── */
-    document.getElementById("sidebar-toggle").addEventListener("click",function(){
-      var rail=document.getElementById("rail");
-      rail.style.display=rail.style.display==="none"?"":"none";
-    });
-    /* ── Re-run Audit ── */
-    document.getElementById("btn-rerun").addEventListener("click",function(){
-      var btn=this,bar=document.getElementById("rerun-progress");
-      btn.classList.add("running");bar.style.width="0%";
-      var steps=[15,35,55,75,90,100];var i=0;
-      function tick(){
-        if(i>=steps.length){btn.classList.remove("running");bar.style.width="0%";return;}
-        bar.style.width=steps[i]+"%";i++;setTimeout(tick,60);
-      }
-      tick();
-    });
-    /* ── Export / Copy buttons ── */
-    document.getElementById("btn-export").addEventListener("click",function(){
-      var c=cohorts[activeCohort];
-      var payload={cohort:activeCohort,cutoff:lastRunTime,
-        findings:c.findings.map(function(f){return{id:f.id,rule:f.ruleId,badge:f.badge,status:f.badgeClass};}),
-        bundle:c.bundle,source_coverage:{completeness_attested:activeCohort!=="SYN-003",input_format:"fhir-json"}};
-      var text=JSON.stringify(payload,null,2);var btn=this;
-      navigator.clipboard.writeText(text).then(function(){
-        btn.textContent="Copied \u2713";setTimeout(function(){btn.textContent="Export JSON";},1500);
-      });
-    });
-    document.getElementById("btn-copy-bundle").addEventListener("click",function(){
-      var text=JSON.stringify(cohorts[activeCohort].bundle,null,2);var btn=this;
-      navigator.clipboard.writeText(text).then(function(){
-        btn.textContent="Copied \u2713";setTimeout(function(){btn.textContent="Copy Bundle";},1500);
-      });
-    });
-    document.getElementById("btn-copy-trace").addEventListener("click",function(){
-      var el=document.getElementById("trace-content");var text=el.innerText;var btn=this;
-      navigator.clipboard.writeText(text).then(function(){
-        btn.textContent="Copied \u2713";setTimeout(function(){btn.textContent="Copy Trace JSON";},1500);
-      });
-    });
-    /* ── Command Palette ── */
-    var cmdActions=[
-      {label:"Switch to #SYN-001",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll();}},
-      {label:"Switch to #SYN-002",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll();}},
-      {label:"Switch to #SYN-003",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll();}},
-      {label:"Re-run Deterministic Audit",kbd:"R",fn:function(){document.getElementById("btn-rerun").click();}},
-      {label:"Inspect FHIR R4 Bundle",kbd:"F",fn:function(){switchView("fhir");}},
-      {label:"View Athenahealth Scopes",kbd:"S",fn:function(){switchView("scopes");}},
-      {label:"Copy Audit Trace JSON",kbd:"C",fn:function(){document.getElementById("btn-copy-trace").click();}}
-    ];
-    function renderCmdList(filter){
-      var list=document.getElementById("cmd-list"),h="",f=filter.toLowerCase();
-      cmdActions.forEach(function(a){
-        if(f&&a.label.toLowerCase().indexOf(f)===-1)return;
-        h+='<div class="cmd-item" data-action="'+a.label+'"><span>'+esc(a.label)+'</span><kbd>'+a.kbd+'</kbd></div>';
-      });
-      if(!h)h='<div class="cmd-empty">No matching commands</div>';
-      list.innerHTML=h;
-      list.querySelectorAll(".cmd-item").forEach(function(item){
-        item.addEventListener("click",function(){
-          var action=this.dataset.action;
-          cmdActions.forEach(function(a){if(a.label===action)a.fn();});
-          document.getElementById("cmd-overlay").classList.remove("open");cmdOpen=false;
-        });
-      });
-    }
-    document.getElementById("cmd-trigger").addEventListener("click",function(){
-      document.getElementById("cmd-overlay").classList.add("open");cmdOpen=true;
-      document.getElementById("cmd-input").value="";renderCmdList("");
-      document.getElementById("cmd-input").focus();
-    });
+    document.addEventListener("keydown",function(e){var overlay=document.getElementById("cmd-overlay");if(e.key==="Escape"){if(overlay.classList.contains("open")){overlay.classList.remove("open");cmdOpen=false;return;}}if((e.metaKey||e.ctrlKey)&&e.key==="k"){e.preventDefault();overlay.classList.toggle("open");cmdOpen=overlay.classList.contains("open");if(cmdOpen){document.getElementById("cmd-input").value="";renderCmdList("");document.getElementById("cmd-input").focus();}return;}if(cmdOpen)return;if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")return;if(e.key==="1")switchView("review");if(e.key==="2")switchView("fhir");if(e.key==="3")switchView("scopes");if(e.key==="4")switchView("trace");});
+    document.getElementById("sidebar-toggle").addEventListener("click",function(){var rail=document.getElementById("rail");rail.style.display=rail.style.display==="none"?"":"none";});
+    document.getElementById("btn-rerun").addEventListener("click",function(){var btn=this,bar=document.getElementById("rerun-progress");btn.classList.add("running");bar.style.width="0%";var steps=[15,35,55,75,90,100];var i=0;function tick(){if(i>=steps.length){btn.classList.remove("running");bar.style.width="0%";return;}bar.style.width=steps[i]+"%";i++;setTimeout(tick,60);}tick();});
+    document.getElementById("btn-export").addEventListener("click",function(){var c=cohorts[activeCohort];var payload={cohort:activeCohort,cutoff:lastRunTime,findings:c.findings.map(function(f){return{id:f.id,rule:f.ruleId,pill:f.pill,status:f.pillClass};}),bundle:c.bundle,source_coverage:{completeness_attested:activeCohort!=="SYN-003",input_format:"fhir-json"}};var text=JSON.stringify(payload,null,2);var btn=this;navigator.clipboard.writeText(text).then(function(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Export Audit JSON";},1500);});});
+    document.getElementById("btn-copy-bundle").addEventListener("click",function(){var text=JSON.stringify(cohorts[activeCohort].bundle,null,2);var btn=this;navigator.clipboard.writeText(text).then(function(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy Bundle";},1500);});});
+    document.getElementById("btn-copy-trace").addEventListener("click",function(){var el=document.getElementById("trace-content");var text=el.innerText;var btn=this;navigator.clipboard.writeText(text).then(function(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy Trace JSON";},1500);});});
+    var cmdActions=[{label:"Switch to #SYN-001",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll();}},{label:"Switch to #SYN-002",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll();}},{label:"Switch to #SYN-003",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll();}},{label:"Re-run Deterministic Audit",kbd:"R",fn:function(){document.getElementById("btn-rerun").click();}},{label:"Inspect FHIR R4 Bundle",kbd:"F",fn:function(){switchView("fhir");}},{label:"View Athenahealth Scopes",kbd:"S",fn:function(){switchView("scopes");}},{label:"Copy Audit Trace JSON",kbd:"C",fn:function(){document.getElementById("btn-copy-trace").click();}}];
+    function renderCmdList(filter){var list=document.getElementById("cmd-list"),h="",f=filter.toLowerCase();cmdActions.forEach(function(a){if(f&&a.label.toLowerCase().indexOf(f)===-1)return;h+='<div class="cmd-item" data-action="'+a.label+'"><span>'+esc(a.label)+'</span><kbd>'+a.kbd+'</kbd></div>';});if(!h)h='<div class="cmd-empty">No matching commands</div>';list.innerHTML=h;list.querySelectorAll(".cmd-item").forEach(function(item){item.addEventListener("click",function(){var action=this.dataset.action;cmdActions.forEach(function(a){if(a.label===action)a.fn();});document.getElementById("cmd-overlay").classList.remove("open");cmdOpen=false;});});}
+    document.getElementById("cmd-trigger").addEventListener("click",function(){document.getElementById("cmd-overlay").classList.add("open");cmdOpen=true;document.getElementById("cmd-input").value="";renderCmdList("");document.getElementById("cmd-input").focus();});
     document.getElementById("cmd-input").addEventListener("input",function(){renderCmdList(this.value);});
-    document.getElementById("cmd-overlay").addEventListener("click",function(e){
-      if(e.target===this){this.classList.remove("open");cmdOpen=false;}
-    });
-    /* ── Initial render ── */
+    document.getElementById("cmd-overlay").addEventListener("click",function(e){if(e.target===this){this.classList.remove("open");cmdOpen=false;}});
     renderAll();
   })();
   </script>
