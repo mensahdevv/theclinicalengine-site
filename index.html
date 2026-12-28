@@ -50,9 +50,10 @@
       <p>Read-only. Deterministic. Open source. No alerts, no write-back, no guessing.</p>
     </section>
     <p class="site-eyebrow" style="margin:0 0 .4rem">LIVE REVIEW // POSTPARTUM CARE-GAP PANEL</p>
-    <p class="intro-copy">Watch Pallas review a synthetic postpartum panel the way it would run in your clinic. Pick a patient: <strong>#SYN-001 needs action</strong>, #SYN-002 met every goal, and #SYN-003 shows how incomplete records are safely held instead of guessed.</p>
+    <p class="intro-copy">Select a synthetic patient cohort below to inspect how Pallas flags missed postpartum follow-ups and incomplete records—without pop-up alerts or chart edits.</p>
     <div class="app" id="app">
       <!-- ═══ Windows 11 Title Bar ═══ -->
+      <div class="ios-dynamic-island" aria-hidden="true"></div>
       <div class="tbar">
         <div class="tbar-left">
           <img class="tbar-icon" src="/assets/favicon.svg?v=8794543" alt="" width="16" height="16">
@@ -75,7 +76,7 @@
         </select>
         <div class="stbar-right">
           <button class="stbar-btn stbar-secondary" id="cmd-trigger"><kbd style="font:10px/1 ui-monospace,monospace;padding:1px 4px;border-radius:3px;border:1px solid rgba(148,163,184,.15);background:#0f131a;color:#64748b;margin-right:4px">Ctrl+K</kbd> Commands</button>
-          <button class="stbar-btn stbar-primary" id="btn-rerun">&#9654; Re-run Audit<span class="progress-bar" id="rerun-progress"></span></button>
+          <button class="stbar-btn stbar-primary" id="btn-rerun"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg> Re-run Audit<span class="progress-bar" id="rerun-progress"></span></button>
           <button class="stbar-btn stbar-secondary" id="btn-export">Export Audit JSON</button>
         </div>
       </div>
@@ -184,6 +185,7 @@
         <div class="statusbar-left"><span class="pulse-dot"></span> Athenahealth EHR Connected &#183; Read-Only Mode</div>
         <div>Zero Data Leaves Clinic &#183; v1.0</div>
       </div>
+      <div class="ios-home-indicator" aria-hidden="true"></div>
     </div>
     <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown &#8212; never guessed.</p>
     <section class="doc-section site-callout" aria-labelledby="cta-heading">
