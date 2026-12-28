@@ -1,12 +1,12 @@
   (function(){
     var cohorts={
       "SYN-001":{
-        ribbon:[["Cohort","1 delivery"],["Source","complete, attested"],["Cutoff","Day +45"],["Profile","outpatient_clinic"],["Ruleset","postpartum-v1 (1.0.0)"]],
+        ribbon:[["Patient","#SYN-001 \u00b7 Day 45 postpartum"],["Reviewed","1 delivery"],["Source","complete and attested"],["Ruleset","postpartum-v1"]],
         safety:[["green","0 EHR Pop-Up Alerts"],["green","0 Chart Write-Backs"],["amber","Human Review Required"]],
         findings:[
           {id:"bp",title:"Postpartum Blood Pressure Recheck",subtitle:"Days 3\u201310 post-delivery",
-           sub:"No valid blood pressure panel was recorded within the 72-hour to 10-day postpartum window.",
-           pill:"WINDOW CLOSED \u00b7 MISSED",pillClass:"missed",
+           sub:"No valid blood pressure panel was recorded inside the Day 3\u201310 recheck window \u2014 the window has closed, so the recheck is counted as missed.",
+           pill:"WINDOW CLOSED \u00b7 MISSED",pillClass:"missed",win:{pct:100,cls:"missed"},
            ruleId:"check_72hr_bp_rechecks",
            rationale:"The engine searched for a complete blood pressure panel (systolic and diastolic in mmHg) between Day 3 and Day 10 after delivery. No qualifying measurement was found. Because the window has closed, this is counted as a missed recheck.",
            action:"Schedule a blood pressure recheck if clinically indicated. Document any patient home monitoring.",
@@ -14,8 +14,8 @@
            fhir:'{"resourceType":"Observation","status":"final",\n "code":{"coding":[{"system":"http://loinc.org",\n "code":"85354-9"}]},\n "component":[{"code":{"coding":[{"system":"http://loinc.org",\n "code":"8480-6"}]},\n "valueQuantity":{"value":125,"system":"http://unitsofmeasure.org","code":"mm[Hg]"}}]}',
            resource:"No qualifying Observation found. 0 records matched within Day 3\u201310."},
           {id:"hedis",title:"HEDIS Postpartum Care Visit",subtitle:"Days 7\u201384 quality window",
-           sub:"No qualifying postpartum visit with an approved follow-up code by Day 45. Deadline approaching.",
-           pill:"DAY 45 \u00b7 APPROACHING",pillClass:"approaching",
+           sub:"No qualifying postpartum visit by Day 45 of the 84-day window \u2014 39 days remain to close the gap.",
+           pill:"DAY 45 \u00b7 APPROACHING",pillClass:"approaching",win:{pct:49,cls:"approaching"},
            ruleId:"check_hedis_postpartum_window",
            rationale:"The engine searched for a postpartum follow-up encounter with ICD-10-CM Z39.2 within Day 7 to Day 84. No qualifying visit by Day 45. Approaching threshold reached, 84-day window still open.",
            action:"Encourage the patient to schedule a postpartum follow-up before Day 84.",
@@ -54,12 +54,12 @@
         ]}
       },
       "SYN-002":{
-        ribbon:[["Cohort","1 delivery"],["Source","complete, attested"],["Cutoff","Day +52"],["Profile","outpatient_clinic"],["Ruleset","postpartum-v1 (1.0.0)"]],
+        ribbon:[["Patient","#SYN-002 \u00b7 Day 52 postpartum"],["Reviewed","1 delivery"],["Source","complete and attested"],["Ruleset","postpartum-v1"]],
         safety:[["green","0 EHR Pop-Up Alerts"],["green","0 Chart Write-Backs"],["green","All Quality Goals Met"]],
         findings:[
           {id:"bp",title:"Postpartum Blood Pressure Recheck",subtitle:"Days 3\u201310 post-delivery",
-           sub:"Valid blood pressure panel (118/76 mmHg) recorded on Day 6. Window satisfied.",
-           pill:"WINDOW SATISFIED \u00b7 PASS",pillClass:"pass",
+           sub:"Blood pressure 118/76 mmHg recorded on Day 6 \u2014 inside the Day 3\u201310 window. Recheck satisfied.",
+           pill:"WINDOW SATISFIED \u00b7 PASS",pillClass:"pass",win:{pct:43,cls:"pass"},
            ruleId:"check_72hr_bp_rechecks",
            rationale:"A complete blood pressure panel (systolic 118, diastolic 76 in mmHg) was recorded on Day 6, within the 72-hour to 10-day postpartum window. Values are within physiological bounds (40\u2013350 / 20\u2013250 mmHg).",
            action:"No action required. Blood pressure recheck documented and valid.",
@@ -67,8 +67,8 @@
            fhir:'{"resourceType":"Observation","status":"final",\n "effectiveDateTime":"2024-01-07T00:00:00Z",\n "code":{"coding":[{"system":"http://loinc.org","code":"85354-9"}]},\n "component":[{"code":{"coding":[{"system":"http://loinc.org","code":"8480-6"}]},\n "valueQuantity":{"value":118,"system":"http://unitsofmeasure.org","code":"mm[Hg]"}},\n {"code":{"coding":[{"system":"http://loinc.org","code":"8462-4"}]},\n "valueQuantity":{"value":76,"system":"http://unitsofmeasure.org","code":"mm[Hg]"}}]}',
            resource:"Observation bp-1: systolic 118 mmHg, diastolic 76 mmHg at Day 6."},
           {id:"hedis",title:"HEDIS Postpartum Care Visit",subtitle:"Days 7\u201384 quality window",
-           sub:"Qualifying postpartum visit with ICD-10-CM Z39.2 verified on Day 38. Quality goal met.",
-           pill:"COMPLETED \u00b7 PASS",pillClass:"pass",
+           sub:"Postpartum visit with ICD-10-CM Z39.2 documented on Day 38 \u2014 inside the Day 7\u201384 window. Goal met.",
+           pill:"COMPLETED \u00b7 PASS",pillClass:"pass",win:{pct:40,cls:"pass"},
            ruleId:"check_hedis_postpartum_window",
            rationale:"A postpartum follow-up encounter with ICD-10-CM Z39.2 was documented on Day 38, within the Day 7 to Day 84 quality window. The qualifies_for_hedis flag is true.",
            action:"No action required. Postpartum care visit documented and qualified.",
@@ -107,12 +107,12 @@
         ]}
       },
       "SYN-003":{
-        ribbon:[["Cohort","1 delivery"],["Source","incomplete \u2014 missing discharge timestamp"],["Cutoff","N/A (held)"],["Profile","outpatient_clinic"],["Ruleset","postpartum-v1 (1.0.0)"]],
+        ribbon:[["Patient","#SYN-003 \u00b7 chart incomplete"],["Reviewed","1 delivery (held)"],["Source","incomplete"],["Ruleset","postpartum-v1"]],
         safety:[["green","0 EHR Pop-Up Alerts"],["green","0 Chart Write-Backs"],["amber","Source Incomplete \u2014 Safely Held"]],
         findings:[
           {id:"bp",title:"Postpartum Blood Pressure Recheck",subtitle:"Days 3\u201310 post-delivery",
            sub:"Missing delivery discharge timestamp prevents window evaluation. Metric withheld.",
-           pill:"FAIL-CLOSED \u00b7 HELD",pillClass:"hold",
+           pill:"FAIL-CLOSED \u00b7 HELD",pillClass:"hold",win:{pct:0,cls:"held",held:true},
            ruleId:"check_72hr_bp_rechecks",
            rationale:"The source completeness flag is false. The delivery encounter lacks a valid period.start timestamp. The window boundary cannot be calculated, so the metric is withheld.",
            action:"Verify the delivery encounter has a valid discharge timestamp. Re-run the audit once the source is complete.",
@@ -121,7 +121,7 @@
            resource:"Delivery encounter missing period.start. Source cannot be safely normalized."},
           {id:"hedis",title:"HEDIS Postpartum Care Visit",subtitle:"Days 7\u201384 quality window",
            sub:"Upstream source incomplete. HEDIS evaluation withheld.",
-           pill:"FAIL-CLOSED \u00b7 HELD",pillClass:"hold",
+           pill:"FAIL-CLOSED \u00b7 HELD",pillClass:"hold",win:{pct:0,cls:"held",held:true},
            ruleId:"check_hedis_postpartum_window",
            rationale:"The source completeness flag is false. The postpartum encounter source is incomplete, so the HEDIS window evaluation cannot proceed.",
            action:"Verify all source records are complete and attested. Re-run the audit once validated.",
@@ -167,11 +167,13 @@
       var c=cohorts[activeCohort],list=document.getElementById("finding-list"),h="";
       for(var i=0;i<c.findings.length;i++){
         var f=c.findings[i];
-        h+='<div class="fcard'+(selectedFinding===f.id?" selected":"")+'" data-fid="'+f.id+'">';
+        h+='<div class="' + 'fcard st-'+f.pillClass+(selectedFinding===f.id?" selected":"")+'" data-fid="'+f.id+'">';
         h+='<div class="fcard-head"><div><div class="fcard-title">'+esc(f.title)+'</div>';
         h+='<div class="fcard-sub">'+esc(f.subtitle)+'</div></div>';
         h+='<span class="fpill '+f.pillClass+'">'+esc(f.pill)+'</span></div>';
-        h+='<div class="fcard-sub">'+esc(f.sub)+'</div></div>';
+        h+='<div class="fcard-sub">'+esc(f.sub)+'</div>';
+        if(f.win) h+='<div class="wbar"><div class="wbar-fill "'+f.win.cls+'" style="width:'+f.win.pct+'%"></div></div>';
+        h+='</div>';
       }
       h+='<div class="safety-strip">';
       for(var i=0;i<c.safety.length;i++){
@@ -250,6 +252,12 @@
       document.getElementById("trace-content").innerHTML=h;
       document.getElementById("trace-label").textContent="Digest Generator Log \u00b7 "+activeCohort+" \u00b7 cutoff: "+lastRunTime;
     }
+    function flashFresh(){
+      var fl=document.getElementById("finding-list");
+      if(!fl)return;
+      fl.classList.remove("fresh");void fl.offsetWidth;fl.classList.add("fresh");
+      setTimeout(function(){fl.classList.remove("fresh");},450);
+    }
     function renderAll(){renderRibbon();renderFindings();renderFhir();renderRuleset();renderTrace();}
     /* ── View switching ── */
     var items=document.querySelectorAll(".pivot-item");
@@ -265,6 +273,7 @@
       lastRunTime=this.value==="SYN-001"?"Day +45":this.value==="SYN-002"?"Day +52":"N/A (held)";
       renderAll();
       if(cohorts[activeCohort].findings.length) selectFinding(cohorts[activeCohort].findings[0].id);
+      flashFresh();
     });
     /* ── Maximize toggle ── */
     var maximized=false;
@@ -327,9 +336,9 @@
     });
     /* ── Command Palette ── */
     var cmdActions=[
-      {label:"Switch to #SYN-001",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll();selectFinding("bp");}},
-      {label:"Switch to #SYN-002",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll();selectFinding("bp");}},
-      {label:"Switch to #SYN-003",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll();selectFinding("bp");}},
+      {label:"Switch to #SYN-001",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll();selectFinding("bp");flashFresh();}},
+      {label:"Switch to #SYN-002",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll();selectFinding("bp");flashFresh();}},
+      {label:"Switch to #SYN-003",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll();selectFinding("bp");flashFresh();}},
       {label:"Re-run Deterministic Audit",kbd:"R",fn:function(){document.getElementById("btn-rerun").click();}},
       {label:"Inspect FHIR R4 Bundle",kbd:"F",fn:function(){switchView("fhir");}},
       {label:"View Athenahealth Scopes",kbd:"S",fn:function(){switchView("scopes");}},
@@ -359,6 +368,7 @@
     function init(){
       renderAll();
       selectFinding("bp");
+      flashFresh();
     }
     if(document.readyState!=="loading"){init();}
     else{document.addEventListener("DOMContentLoaded",init);}

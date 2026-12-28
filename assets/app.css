@@ -198,3 +198,24 @@
       .fcard{padding:12px 13px}
     }
     @media(min-width:641px){.ps{display:none}.ti{display:none}.tbar-pill{display:none}}
+    /* ═══ Clinical clarity pass ═══ */
+    .intro-copy{margin:0 0 1.25rem;color:var(--site-muted);font-size:.95rem;line-height:1.7}
+    .intro-copy strong{color:var(--site-ink);font-weight:600}
+    .fcard.st-missed{border-left:3px solid rgba(248,81,73,.55)}
+    .fcard.st-approaching{border-left:3px solid rgba(245,158,11,.55)}
+    .fcard.st-pass,.fcard.st-ok{border-left:3px solid rgba(45,212,191,.5)}
+    .fcard.st-hold{border-left:3px solid rgba(139,148,158,.4)}
+    .wbar{height:4px;border-radius:2px;background:rgba(148,163,184,.14);margin-top:9px;overflow:hidden}
+    .wbar-fill{height:100%;border-radius:2px}
+    .wbar-fill.missed{background:linear-gradient(90deg,rgba(248,81,73,.8),rgba(248,81,73,.45))}
+    .wbar-fill.approaching{background:linear-gradient(90deg,rgba(245,158,11,.85),rgba(245,158,11,.45))}
+    .wbar-fill.pass{background:linear-gradient(90deg,rgba(45,212,191,.8),rgba(45,212,191,.45))}
+    .wbar-fill.held{background:rgba(139,148,158,.25)}
+    .fresh .fcard,.fresh .safety-strip{animation:fadeUp .22s ease both}
+    .fresh .fcard:nth-child(2){animation-delay:.05s}
+    .fresh .fcard:nth-child(3){animation-delay:.1s}
+    .fresh .safety-strip{animation-delay:.14s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.fresh .fcard,.fresh .safety-strip{animation:none}}
+    .view-note{padding:8px 14px;font:11px/1.5 "Segoe UI Variable","Segoe UI",-apple-system,sans-serif;color:#64748b;border-bottom:1px solid rgba(148,163,184,.12);background:#11161f}
+    @media(max-width:768px){.fpill{font-size:11px}}

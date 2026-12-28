@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Read-only engine. Deterministic. Fail-closed. Inspect the logic.">
   <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
   <link rel="stylesheet" href="/assets/site.css?v=9cb05e1">
-  <link rel="stylesheet" href="/assets/app.css?v=ios1">
+  <link rel="stylesheet" href="/assets/app.css?v=clr1">
   </style>
 </head>
 <body class="site-body">
@@ -49,6 +49,8 @@
       <h1>Your EHR records diagnoses, vitals, and orders in separate stores. <span>Nobody cross-checks them. This engine does.</span></h1>
       <p>Read-only. Deterministic. Open source. No alerts, no write-back, no guessing.</p>
     </section>
+    <p class="site-eyebrow" style="margin:0 0 .4rem">LIVE REVIEW // POSTPARTUM CARE-GAP PANEL</p>
+    <p class="intro-copy">Watch Pallas review a synthetic postpartum panel the way it would run in your clinic. Pick a patient: <strong>#SYN-001 needs action</strong>, #SYN-002 met every goal, and #SYN-003 shows how incomplete records are safely held instead of guessed.</p>
     <div class="app" id="app">
       <!-- ═══ Windows 11 Title Bar ═══ -->
       <div class="tbar">
@@ -88,23 +90,24 @@
       <div class="content">
         <div class="view active" id="v-review">
           <div class="ribbon" id="review-ribbon">
-            <span>Cohort: <strong>1 delivery</strong></span>
-            <span>Source: <strong>complete, attested</strong></span>
-            <span>Cutoff: <strong>Day +45</strong></span>
-            <span>Profile: <strong>outpatient_clinic</strong></span>
-            <span>Ruleset: <strong>postpartum-v1 (1.0.0)</strong></span>
+            <span>Patient: <strong>#SYN-001 &#183; Day 45 postpartum</strong></span>
+            <span>Reviewed: <strong>1 delivery</strong></span>
+            <span>Source: <strong>complete and attested</strong></span>
+            <span>Ruleset: <strong>postpartum-v1</strong></span>
           </div>
           <div class="master-detail">
             <div class="md-left" id="finding-list">
-              <div class="fcard selected" data-fid="bp">
+              <div class="fcard selected st-missed" data-fid="bp">
                 <div class="fcard-head"><div><div class="fcard-title">Postpartum Blood Pressure Recheck</div><div class="fcard-sub">Days 3&#8211;10 post-delivery</div></div><span class="fpill missed">WINDOW CLOSED &#183; MISSED</span></div>
-                <div class="fcard-sub">No valid blood pressure panel was recorded within the 72-hour to 10-day postpartum window.</div>
+                <div class="fcard-sub">No valid blood pressure panel was recorded inside the Day 3&#8211;10 recheck window &#8212; the window has closed, so the recheck is counted as missed.</div>
+                <div class="wbar"><div class="wbar-fill missed" style="width:100%"></div></div>
               </div>
-              <div class="fcard" data-fid="hedis">
+              <div class="fcard st-approaching" data-fid="hedis">
                 <div class="fcard-head"><div><div class="fcard-title">HEDIS Postpartum Care Visit</div><div class="fcard-sub">Days 7&#8211;84 quality window</div></div><span class="fpill approaching">DAY 45 &#183; APPROACHING</span></div>
-                <div class="fcard-sub">No qualifying postpartum visit with an approved follow-up code by Day 45. Deadline approaching.</div>
+                <div class="fcard-sub">No qualifying postpartum visit by Day 45 of the 84-day window &#8212; 39 days remain to close the gap.</div>
+                <div class="wbar"><div class="wbar-fill approaching" style="width:49%"></div></div>
               </div>
-              <div class="fcard" data-fid="dq">
+              <div class="fcard st-ok" data-fid="dq">
                 <div class="fcard-head"><div><div class="fcard-title">Record Completeness &amp; Safety Check</div><div class="fcard-sub">Source attestation &amp; quarantine</div></div><span class="fpill ok">VERIFIED &#183; SAFE</span></div>
                 <div class="fcard-sub">All source records passed validation. Zero malformed. Zero quarantined. Attestation verified.</div>
               </div>
@@ -141,9 +144,11 @@
             <span id="fhir-label">FHIR R4 Bundle &#183; Synthetic</span>
             <button class="copy-btn" id="btn-copy-bundle">Copy Bundle</button>
           </div>
+          <div class="view-note">The exact synthetic FHIR R4 bundle the engine parsed &#8212; for technical verification.</div>
           <div class="fhir-json" id="fhir-content"></div>
         </div>
         <div class="view" id="v-scopes">
+          <div class="view-note">What the engine is allowed to read &#8212; and what it refuses to touch.</div>
           <table class="scope-table">
             <thead><tr><th>Athenahealth SMART Scope</th><th>Status</th></tr></thead>
             <tbody>
@@ -165,6 +170,7 @@
             <span id="trace-label">Digest Generator Log &#183; postpartum-v1</span>
             <button class="copy-btn" id="btn-copy-trace">Copy Trace JSON</button>
           </div>
+          <div class="view-note">Deterministic batch log &#8212; every step timestamped and reproducible.</div>
           <div class="trace-lines" id="trace-content"></div>
         </div>
       </div>
@@ -193,6 +199,6 @@
     <div class="site-shell">
       <p class="site-copy">Guardian Clinical Informatics, LLC &#183; Lancaster, CA &#183; <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> &#183; <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> &#183; <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> &#183; Retrospective documentation review under 21st Century Cures Act &#167; 3060.</p>
     </div>
-  <script src="/assets/app.js?v=b808873"></script>
+  <script src="/assets/app.js?v=clr1"></script>
 </body>
 </html>
