@@ -24,91 +24,139 @@
   <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
   <link rel="stylesheet" href="/assets/site.css?v=9cb05e1">
   <style>
-    :root{--bg:#0b0f14;--surface:#11161e;--border:#1c2533;--text:#dfe6ee;--muted:#6b7a8d;--label:#4a5568;--red:#e05252;--amber:#d4900a;--green:#2a9d6e;--accent:#4ba3c7}
-    *{box-sizing:border-box}
-    html{background:var(--bg)}
-    body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-    a{color:var(--accent);text-decoration:none}
-    a:hover{text-decoration:underline;text-underline-offset:3px}
-    .bar{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.5rem;border-bottom:1px solid var(--border)}
-    .bar-brand{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-    .bar-links{display:flex;gap:1.25rem;font-size:12px}
-    .main{flex:1;max-width:640px;width:100%;margin:0 auto;padding:3rem 1.5rem 4rem}
-    .context{margin-bottom:2.5rem;color:var(--muted);font-size:13px;line-height:1.7}
-    .finding{padding:1.5rem 0;border-bottom:1px solid var(--border)}
-    .finding:first-of-type{border-top:1px solid var(--border)}
-    .finding-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.5rem}
-    .finding-title{font-size:15px;font-weight:600;color:var(--text)}
-    .finding-status{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-    .finding-status.missed{color:var(--red)}
-    .finding-status.approaching{color:var(--amber)}
-    .finding-status.clean{color:var(--green)}
-    .finding-body{color:var(--muted);font-size:13px;line-height:1.7}
-    .meth-toggle{background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;padding:0;margin-top:.6rem;font-family:inherit}
-    .meth-toggle:hover{text-decoration:underline;text-underline-offset:2px}
-    .meth-content{display:none;margin-top:.75rem;padding:.75rem 1rem;border-left:2px solid var(--border);color:var(--muted);font-size:12.5px;line-height:1.7;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-    .meth-content.open{display:block}
-    .bottom{padding:.6rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--label);letter-spacing:.03em;flex-wrap:wrap;gap:.5rem}
-    .bottom a{color:var(--muted);font-size:11px}
-    @media(max-width:600px){
-      .main{padding:2rem 1rem 3rem}
-      .bar{padding:.6rem 1rem}
-      .bottom{padding:.5rem 1rem;flex-direction:column;align-items:flex-start}
+    .doc{padding-bottom:3rem}
+    .summary-panel{margin-top:2rem;border:1px solid var(--site-line);background:linear-gradient(145deg,rgba(9,26,46,.94),rgba(2,7,13,.97));overflow:hidden}
+    .summary-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--site-line);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+    .summary-title{margin:0;color:var(--site-ink);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .summary-badge{padding:.3rem .6rem;border:1px solid rgba(16,185,129,.4);color:var(--site-green);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+    .summary-body{padding:1.5rem}
+    .summary-row{padding:.85rem 0;border-bottom:1px solid rgba(30,41,59,.5)}
+    .summary-row:last-of-type{border-bottom:0}
+    .summary-row-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+    .summary-label{color:var(--site-ink);font-size:.88rem;font-weight:500}
+    .summary-label span{display:block;margin-top:.2rem;color:var(--site-muted);font-size:.78rem;font-weight:400}
+    .summary-status{display:flex;align-items:center;gap:.6rem}
+    .status-dot{width:8px;height:8px;border-radius:50%;flex:none}
+    .status-dot.missed{background:var(--site-red)}
+    .status-dot.approaching{background:var(--site-amber)}
+    .status-dot.ok{background:var(--site-green)}
+    .status-text{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+    .status-text.missed{color:var(--site-red)}
+    .status-text.approaching{color:var(--site-amber)}
+    .status-text.ok{color:var(--site-green)}
+    .how-trigger{background:none;border:none;color:#7dd3fc;font-size:.75rem;cursor:pointer;padding:.2rem .4rem;text-decoration:underline;text-underline-offset:2px;font-family:inherit}
+    .how-trigger:hover{color:var(--site-cyan)}
+    .how-content{display:none;padding:.75rem 0 .25rem;margin-top:.5rem;border-top:1px solid rgba(30,41,59,.4);color:var(--site-muted);font-size:.82rem;line-height:1.7}
+    .how-content.open{display:block}
+    .summary-footer{padding:1rem 1.5rem;border-top:1px solid var(--site-line);color:var(--site-green);font-size:.82rem;font-weight:500}
+    .summary-meta{padding:1rem 1.5rem;border-top:1px solid var(--site-line);color:var(--site-muted);font-size:.78rem;display:flex;gap:1.5rem;flex-wrap:wrap}
+    .prop-line{margin-top:2rem;color:var(--site-muted);font-size:.85rem;line-height:1.7}
+    .prop-line strong{color:var(--site-ink);font-weight:600}
+    .cta-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+    .cta-link{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.2rem;border:1px solid rgba(56,189,248,.4);color:var(--site-cyan);font-size:.85rem;text-decoration:none;transition:border-color .2s ease,background .2s ease}
+    .cta-link:hover{border-color:var(--site-cyan);background:rgba(56,189,248,.08)}
+    .cta-link.primary{border-color:rgba(245,158,11,.5);color:var(--site-amber);background:rgba(245,158,11,.04)}
+    .cta-link.primary:hover{border-color:var(--site-amber);background:rgba(245,158,11,.1)}
+    @media(max-width:760px){
+      .summary-body{padding:1rem}
+      .summary-row-top{flex-direction:column;align-items:flex-start;gap:.4rem}
+      .summary-header{padding:1rem}
+      .summary-footer,.summary-meta{padding:.75rem 1rem}
     }
   </style>
 </head>
-<body>
-  <header class="bar">
-    <span class="bar-brand">Pallas Engine</span>
-    <nav class="bar-links">
-      <a href="/engine/">Docs</a>
-      <a href="https://github.com/mensahdevv/maternal_fusion_engine">GitHub</a>
-      <a href="/contact/">Contact</a>
-    </nav>
+<body class="site-body">
+  <a class="site-skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-shell site-header-inner">
+      <a class="site-brand" href="/" aria-label="Pallas Engine home">
+        <img class="site-brand-mark" src="/assets/favicon.svg?v=8794543" alt="" aria-hidden="true">
+        <span>THE <span class="site-brand-accent">PALLAS</span> ENGINE</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/" aria-current="page">Overview</a>
+        <a href="/engine/">Engine</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Reach Us</a>
+        <a href="/compliance-security/">Compliance &amp; Security</a>
+      </nav>
+    </div>
   </header>
-  <main class="main">
-    <p class="context">Postpartum care-gap review. Cross-checks diagnoses, vitals, and orders from your EHR. Synthetic example below &#8212; same logic runs on your de-identified export.</p>
-    <div class="finding">
-      <div class="finding-head">
-        <span class="finding-title">BP Recheck (Day 3&#8211;10)</span>
-        <span class="finding-status missed">Missed</span>
+  <main class="site-shell site-main doc" id="main-content">
+    <section class="site-hero">
+      <p class="site-eyebrow">THE PROBLEM</p>
+      <h1>Your EHR records diagnoses, vitals, and orders in separate stores. <span>Nobody cross-checks them. This engine does.</span></h1>
+      <p>Read-only. Deterministic. Open source. No alerts, no write-back, no guessing.</p>
+    </section>
+    <section aria-label="Care-gap summary example">
+      <div class="summary-panel">
+        <div class="summary-header">
+          <h3 class="summary-title">Postpartum Care-Gap Summary</h3>
+          <span class="summary-badge">Synthetic Example</span>
+        </div>
+        <div class="summary-body">
+          <div class="summary-row">
+            <div class="summary-row-top">
+              <div class="summary-label">Deliveries reviewed<span>Source: complete, attested, no malformed records</span></div>
+              <div class="summary-status"><span class="status-dot ok"></span><span class="status-text ok">1 delivery</span></div>
+            </div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row-top">
+              <div class="summary-label">BP Recheck (Day 3&#8211;10)<span>72h&#8211;240h postpartum window</span></div>
+              <div class="summary-status">
+                <span class="status-dot missed"></span><span class="status-text missed">MISSED</span>
+                <button class="how-trigger" aria-expanded="false" data-target="how-bp">how?</button>
+              </div>
+            </div>
+            <div class="how-content" id="how-bp">Searched for a valid BP panel (LOINC 8480-6 + 8462-4, UCUM mm[Hg]) between Day 3 and Day 10 after delivery. Result: 0 valid panels found in the source set. Window closed: yes &#8212; cutoff is strictly after Day 10. Absence inside a closed window is counted as a missed recheck.</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row-top">
+              <div class="summary-label">HEDIS Follow-Up (Day 7&#8211;84)<span>Clinic-approved code allowlist required</span></div>
+              <div class="summary-status">
+                <span class="status-dot approaching"></span><span class="status-text approaching">APPROACHING</span>
+                <button class="how-trigger" aria-expanded="false" data-target="how-hedis">how?</button>
+              </div>
+            </div>
+            <div class="how-content" id="how-hedis">Searched for an allowlist-qualified postpartum visit by Day 45. Result: no qualifying visit found. Not overdue &#8212; Day 84 has not passed. Reported for awareness so your team can act before the window closes. An empty allowlist fails closed: metrics unavailable, never zero gaps.</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-row-top">
+              <div class="summary-label">Data Quality</div>
+              <div class="summary-status"><span class="status-dot ok"></span><span class="status-text ok">Clean</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="summary-meta">
+          <span>Malformed records: 0</span>
+          <span>Quarantined: 0</span>
+          <span>Source attestation: verified</span>
+        </div>
+        <div class="summary-footer">No alert sent. No order created. No EHR modified.</div>
       </div>
-      <div class="finding-body">
-        0 valid BP panels found in the 72h&#8211;240h window. Window closed.
-        <br><button class="meth-toggle" aria-expanded="false" data-target="m1">methodology</button>
+      <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown &#8212; never guessed.</p>
+    </section>
+    <section class="doc-section site-callout" aria-labelledby="cta-heading">
+      <h2 class="doc-heading" id="cta-heading" style="color:var(--site-amber)">The logic is open. Read it.</h2>
+      <p class="doc-copy">Every classification is reproducible. The window definitions, code allowlists, validation logic, and report format &#8212; all in the repository. Run the tests. Verify the results yourself.</p>
+      <div class="cta-links">
+        <a class="cta-link primary" href="https://github.com/mensahdevv/maternal_fusion_engine">Read the code on GitHub &#8594;</a>
+        <a class="cta-link" href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Email us about your practice &#8594;</a>
       </div>
-      <div class="meth-content" id="m1">LOINC 8480-6 + 8462-4, UCUM mm[Hg]. Searched between Day 3 and Day 10 after delivery. 0 results. Cutoff strictly after Day 10 &#8594; window closed &#8594; counted as missed. Open windows contribute zero &#8212; never guessed.</div>
-    </div>
-    <div class="finding">
-      <div class="finding-head">
-        <span class="finding-title">HEDIS Follow-Up (Day 7&#8211;84)</span>
-        <span class="finding-status approaching">Approaching</span>
-      </div>
-      <div class="finding-body">
-        No allowlist-qualified visit by Day 45. Not overdue.
-        <br><button class="meth-toggle" aria-expanded="false" data-target="m2">methodology</button>
-      </div>
-      <div class="meth-content" id="m2">Matched against clinic-approved code allowlist (e.g. ICD-10-CM Z39.2). No qualifying encounter by Day 45. Day 84 not yet passed &#8594; approaching, not overdue. Empty allowlist fails closed: metrics unavailable, never zero.</div>
-    </div>
-    <div class="finding">
-      <div class="finding-head">
-        <span class="finding-title">Data Quality</span>
-        <span class="finding-status clean">Clean</span>
-      </div>
-      <div class="finding-body">0 malformed records. 0 quarantined. Source attestation verified.</div>
-    </div>
+    </section>
   </main>
-  <footer class="bottom">
-    <span>Deterministic &#183; Read-only &#183; Open source &#183; Fail-closed</span>
-    <span>Synthetic data &#183; <a href="https://github.com/mensahdevv/maternal_fusion_engine">Read the code</a> &#183; <a href="mailto:mensah@theclinicalengine.com?subject=Pallas%20Engine%20Contact%20Inquiry">Contact</a></span>
+  <footer class="site-footer">
+    <div class="site-shell">
+      <p class="site-copy">Guardian Clinical Informatics, LLC &#183; Lancaster, CA &#183; <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> &#183; <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> &#183; <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> &#183; Retrospective documentation review under 21st Century Cures Act &#167; 3060.</p>
+    </div>
   </footer>
   <script>
-    document.querySelectorAll('.meth-toggle').forEach(function(btn){
+    document.querySelectorAll('.how-trigger').forEach(function(btn){
       btn.addEventListener('click',function(){
         var el=document.getElementById(this.dataset.target);
         var open=el.classList.toggle('open');
         this.setAttribute('aria-expanded',open);
-        this.textContent=open?'hide methodology':'methodology';
       });
     });
   </script>
