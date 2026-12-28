@@ -270,6 +270,10 @@ body.site-body::after {
   background: var(--site-line);
 }
 
+.site-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .site-card {
   position: relative;
   min-width: 0;
@@ -485,6 +489,12 @@ body.site-body::after {
   background: rgba(16, 51, 72, 0.65);
 }
 
+@media (max-width: 900px) {
+  .site-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doc-flow { grid-template-columns: repeat(2, 1fr); }
+  .doc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 760px) {
   .site-shell {
     width: min(calc(100% - 2rem), var(--site-width));
@@ -504,6 +514,7 @@ body.site-body::after {
     font-size: 10px;
   }
 
+  .site-grid.four,
   .site-grid,
   .site-contact-grid {
     grid-template-columns: 1fr;

@@ -56,27 +56,27 @@ permalink: /engine/
       <p class="doc-kicker">02 // THE PIPELINE</p>
       <h2 class="doc-heading" id="pipeline-heading">From documentation to care-gap summary.</h2>
       <p class="doc-copy">The review runs in four deterministic stages — whether the data comes from a read-only athenahealth FHIR connection or a Safe Harbor CSV pilot export. No machine-learning inference, no autonomous action.</p>
-      <div class="doc-flow" aria-label="Four-stage review pipeline">
-        <div class="doc-flow-step">
-          <span class="doc-flow-tag">STAGE 1</span>
+      <div class="site-grid four" aria-label="Four-stage review pipeline">
+        <article class="site-card">
+          <span class="site-card-value">STAGE 1</span>
           <h3>Ingest</h3>
           <p>Read from athenahealth FHIR (read-only) or parse a Safe Harbor CSV export. Every record is validated against a strict schema: resource type, patient ID, delivery link, code system, and value format.</p>
-        </div>
-        <div class="doc-flow-step">
-          <span class="doc-flow-tag">STAGE 2</span>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">STAGE 2</span>
           <h3>Validate</h3>
           <p>Malformed rows are rejected before evaluation — not silently dropped, not guessed at. BP readings require UCUM <code>mm[Hg]</code>; conditions and procedures must link to an encounter.</p>
-        </div>
-        <div class="doc-flow-step">
-          <span class="doc-flow-tag">STAGE 3</span>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">STAGE 3</span>
           <h3>Evaluate</h3>
           <p>Each delivery is checked against both care-gap windows using your clinic's approved code allowlist. An empty allowlist fails closed — no postpartum metrics are reported, never zero gaps.</p>
-        </div>
-        <div class="doc-flow-step">
-          <span class="doc-flow-tag">STAGE 4</span>
+        </article>
+        <article class="site-card">
+          <span class="site-card-value">STAGE 4</span>
           <h3>Report</h3>
           <p>Aggregate counts, data-quality status, and per-window results are rendered as a summary PDF — with a ruleset version and SHA-256 config fingerprints for traceability.</p>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -100,31 +100,31 @@ permalink: /engine/
       <p class="doc-kicker">04 // FAIL-CLOSED DESIGN</p>
       <h2 class="doc-heading" id="failclosed-heading">Unknown is never absent. Absent is never normal.</h2>
       <p class="doc-copy">The engine's core safety property: it cannot produce a confident-looking wrong answer. Every failure mode resolves to an explicit "unknown" state that stays visible in the output — it never becomes a zero, a normal, or a silent drop.</p>
-      <div class="doc-grid">
-        <div class="doc-cell">
+      <div class="site-grid">
+        <article class="site-card">
           <h3>Schema validation</h3>
           <p>Rows missing required fields, wrong code systems, or malformed values are rejected with an explicit error. A rejected export stops the run — it does not produce partial results.</p>
-        </div>
-        <div class="doc-cell">
+        </article>
+        <article class="site-card">
           <h3>Empty allowlists</h3>
           <p>The default code allowlist is empty. An empty allowlist means "unconfigured" — the engine reports metrics unavailable rather than assuming no gaps exist.</p>
-        </div>
-        <div class="doc-cell">
+        </article>
+        <article class="site-card">
           <h3>Open windows</h3>
           <p>A care-gap window that has not yet closed contributes zero missed records. The engine never counts a patient as missed while they still have time to complete the visit.</p>
-        </div>
-        <div class="doc-cell">
+        </article>
+        <article class="site-card">
           <h3>Unlinked records</h3>
           <p>Conditions and procedures must link to a delivery encounter and patient. Orphaned records are quarantined, not attributed by guesswork.</p>
-        </div>
-        <div class="doc-cell">
+        </article>
+        <article class="site-card">
           <h3>Completeness attestation</h3>
           <p>Postpartum metrics require an explicit <code>--source-complete</code> attestation that the export covers the relevant records. Without it, metrics remain unavailable.</p>
-        </div>
-        <div class="doc-cell">
+        </article>
+        <article class="site-card">
           <h3>Deterministic output</h3>
           <p>Same input, same output — every run. No randomness, no model drift, no network dependency. The seeded cohort reproduces identical results on every run.</p>
-        </div>
+        </article>
       </div>
     </section>
 
