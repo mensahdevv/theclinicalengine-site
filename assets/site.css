@@ -546,6 +546,20 @@ body.site-body::after {
     justify-content: flex-start;
   }
 }
+  /* Executive Report KPI Strip mobile stacking */
+  .digest-kpi-strip {
+    grid-template-columns: 1fr !important;
+  }
+  .digest-kpi-strip > div {
+    border-right: none !important;
+    border-bottom: 1px solid var(--site-line);
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  .digest-kpi-strip > div:last-child {
+    border-bottom: none;
+  }
 
 @media (prefers-reduced-motion: reduce) {
   html {
