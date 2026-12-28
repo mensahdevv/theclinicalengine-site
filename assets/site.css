@@ -653,4 +653,39 @@ body.site-body::after {
   .doc-flow { grid-template-columns: 1fr; }
   .doc-grid { grid-template-columns: 1fr; }
   .doc-grid.two { grid-template-columns: 1fr; }
+
+@media (max-width: 768px) {
+  .doc-grid.two.clinical-profiles-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .clinical-profile-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .clinical-profile-title,
+  .doc-status,
+  .clinical-param-label {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: normal !important;
+  }
+  .clinical-profile-card {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+}
+@media (min-width: 769px) {
+  .doc-grid.two.clinical-profiles-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+.clinical-profile-title,
+.doc-status,
+.clinical-param-label {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 }

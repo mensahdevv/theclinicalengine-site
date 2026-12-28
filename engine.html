@@ -158,59 +158,59 @@ permalink: /engine/
       <p class="doc-kicker">06 // CLINICAL PROFILES</p>
       <h2 class="doc-heading" id="profiles-heading">Configurable thresholds. Honest about what's calibrated.</h2>
       <p class="doc-copy">The engine ships with two clinical profiles. One is the inpatient acute-care path used for the original divergence-detection research. The other is the outpatient OB/GYN clinic path used for the postpartum audit — and its timing parameters are <strong>explicitly marked as placeholders pending clinical advisor review</strong>.</p>
-      <div class="doc-grid two" style="grid-template-columns:repeat(2,1fr);gap:16px;margin-top:1.5rem">
-        <div class="doc-cell" style="border-top:3px solid rgba(148,163,184,.35)">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-            <h3 style="margin:0;font-size:1.05rem;color:var(--site-ink)">Inpatient Acute</h3>
+      <div class="doc-grid two clinical-profiles-grid" style="grid-template-columns:repeat(2,1fr);gap:16px;margin-top:1.5rem">
+        <div class="doc-cell clinical-profile-card" style="border-top:3px solid rgba(148,163,184,.35)">
+          <div class="clinical-profile-header">
+            <h3 class="clinical-profile-title">Inpatient Acute</h3>
             <span class="doc-status" style="font-size:10px;padding:2px 8px;border-radius:4px;background:#1e293b;border:1px solid rgba(148,163,184,.2);color:#94a3b8;font-weight:600">RESEARCH BASELINE</span>
           </div>
           <div style="display:grid;gap:0.75rem;font-size:0.88rem">
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">BP recheck window</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">BP recheck window</span>
               <strong style="color:var(--site-ink);text-align:right">72h–Day 10 (L&amp;D timeline)</strong>
             </div>
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">HEDIS follow-up</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">HEDIS follow-up</span>
               <strong style="color:var(--site-ink);text-align:right">N/A (acute care)</strong>
             </div>
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">Confirmation window</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">Confirmation window</span>
               <strong style="color:var(--site-ink);text-align:right">15 min</strong>
             </div>
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">Vitals persistence</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">Vitals persistence</span>
               <strong style="color:var(--site-ink);text-align:right">30 min</strong>
             </div>
             <div style="display:flex;justify-content:space-between">
-              <span style="color:var(--site-muted)">Target medications</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">Target medications</span>
               <strong style="color:var(--site-ink);text-align:right">IV magnesium sulfate, labetalol</strong>
             </div>
           </div>
         </div>
-        <div class="doc-cell" style="border-top:3px solid #38bdf8">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-            <h3 style="margin:0;font-size:1.05rem;color:var(--site-ink)">Outpatient Clinic</h3>
+        <div class="doc-cell clinical-profile-card" style="border-top:3px solid #38bdf8">
+          <div class="clinical-profile-header">
+            <h3 class="clinical-profile-title">Outpatient Clinic</h3>
             <span class="doc-status amber" style="font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#f59e0b;font-weight:600">PENDING OB/GYN CALIBRATION</span>
           </div>
           <div style="display:grid;gap:0.75rem;font-size:0.88rem">
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">BP recheck window</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">BP recheck window</span>
               <strong style="color:var(--site-ink);text-align:right">72h–Day 10 postpartum</strong>
             </div>
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">HEDIS follow-up</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">HEDIS follow-up</span>
               <strong style="color:var(--site-ink);text-align:right">Day 7–84 postpartum</strong>
             </div>
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">Confirmation window</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">Confirmation window</span>
               <strong style="color:var(--site-amber);text-align:right">240 min — placeholder</strong>
             </div>
             <div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,.12)">
-              <span style="color:var(--site-muted)">Vitals persistence</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">Vitals persistence</span>
               <strong style="color:var(--site-amber);text-align:right">480 min — placeholder</strong>
             </div>
             <div style="display:flex;justify-content:space-between">
-              <span style="color:var(--site-muted)">Target medications</span>
+              <span class="clinical-param-label" style="color:var(--site-muted)">Target medications</span>
               <strong style="color:var(--site-ink);text-align:right">Oral labetalol &amp; nifedipine (verified RxNorm SCD codes)</strong>
             </div>
           </div>
