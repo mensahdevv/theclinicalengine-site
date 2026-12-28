@@ -79,18 +79,18 @@ permalink: /about/
       <div class="site-grid">
         <article class="site-card">
           <span class="site-card-value">PHASE 1</span>
-          <h3>Safe Harbor Baseline Audit</h3>
-          <p>Start with a one-time de-identified CSV export (18 HIPAA identifiers removed). Your office keeps a local <code>patient_id</code> crosswalk file on your own workstation so staff can match flagged rows back to charts locally without sending PHI to Pallas.</p>
+          <h3>Phase 1: Safe Harbor Baseline Audit</h3>
+          <p>Anchors delivery dates from outpatient global OB billing codes (<code>CPT</code>), postpartum diagnoses, or structured delivery fields inside your clinic EHR—no hospital inpatient feed required. Your office keeps a local <code>patient_id</code> crosswalk file on your own workstation so staff can match flagged rows locally without sending PHI to Pallas.</p>
         </article>
         <article class="site-card">
           <span class="site-card-value">PHASE 2</span>
-          <h3>Daily Scheduled Read-Only Sync</h3>
-          <p>Once approved under a clinic BAA, the same deterministic rules run automatically on a daily scheduled read-only Athenahealth FHIR pull—surfacing Day 4–7 blood pressure gaps while the Day 10 window is still open.</p>
+          <h3>Phase 2: Daily 5-Minute Outreach Queue</h3>
+          <p>Once approved under a clinic BAA, Pallas runs on a daily scheduled read-only Athenahealth FHIR sync and delivers a prioritized morning call queue (urgent Day 3–10 BP checks first, approaching Day 84 HEDIS visits second)—giving care coordinators an actionable daily list without EHR pop-ups or write-backs.</p>
         </article>
         <article class="site-card">
           <span class="site-card-value">OB/GYN</span>
-          <h3>Built for Independent Practices</h3>
-          <p>Unlike generic EHR quality trackers that only check whether an encounter occurred, Pallas enforces strict temporal windows (72h–240h), paired systolic/diastolic LOINC validation (<code>mm[Hg]</code>), and fail-closed quarantine diagnostics without requiring an enterprise informatics team.</p>
+          <h3>Why Independent Clinics Use Pallas</h3>
+          <p>Health plan HEDIS spreadsheets arrive 30–60 days late on claims data—long after the Day 3–10 blood pressure window closes—while enterprise registries require hospital IT teams. Pallas enforces strict paired <code>mm[Hg]</code> vital checks and flags unlinked charting gaps specifically for independent OB/GYN practices.</p>
         </article>
       </div>
     </section>

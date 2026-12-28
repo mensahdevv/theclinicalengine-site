@@ -78,6 +78,10 @@ permalink: /engine/
           <p>Aggregate counts, data-quality status, and per-window results are rendered as a summary PDF — with a ruleset version and SHA-256 config fingerprints for traceability.</p>
         </article>
       </div>
+      <div class="doc-cell" style="margin-top:1.5rem;border-left:3px solid #38bdf8;padding:1rem 1.25rem;background:rgba(56,189,248,0.03)">
+        <h3 style="margin:0 0 0.5Rem;font-size:1rem;color:var(--site-ink)">Outpatient Delivery Anchoring Note</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--site-muted)">The postpartum care-gap audit anchors Day 0 from outpatient global OB/delivery encounters already in the clinic's EHR (without requiring an inpatient hospital feed) and flags encounters lacking discrete structured vitals in its quarantine diagnostics.</p>
+      </div>
     </section>
 
     <section class="doc-section" aria-labelledby="windows-heading">
@@ -125,6 +129,10 @@ permalink: /engine/
           <h3>Deterministic output</h3>
           <p>Same input, same output — every run. No randomness, no model drift, no network dependency. The seeded cohort reproduces identical results on every run.</p>
         </article>
+      </div>
+      <div class="doc-cell" style="margin-top:1.5rem;border-left:3px solid #38bdf8;padding:1rem 1.25rem;background:rgba(56,189,248,0.03)">
+        <h3 style="margin:0 0 0.5rem;font-size:1rem;color:var(--site-ink)">Deterministic Text Evaluation (<code>src/note_severity.py</code>)</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--site-muted)">Where unstructured triage or symptom notes are evaluated in the acute divergence module, Pallas never uses generative AI or LLMs—it uses deterministic whole-word cue matching (<code>CRIT_CUES</code> / <code>MILD_CUES</code>), 3-token negation scoping (<code>_is_negated</code>), and contrastive conjunction handling (<code>"but"</code>, <code>"however"</code>, <code>"although"</code>).</p>
       </div>
     </section>
 
