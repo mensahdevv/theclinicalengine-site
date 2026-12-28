@@ -145,6 +145,8 @@
       .app{border-radius:0;margin:1rem -.5rem 0}
       .tbar-ws{display:none}
       .pivot-item{padding:0 8px;font-size:11px}
+      #cmd-trigger{display:none}
+      .stbar-right{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     }
     @media(max-width:480px){
       .pivot-item{font-size:11px;padding:10px 6px;letter-spacing:-.01em}
