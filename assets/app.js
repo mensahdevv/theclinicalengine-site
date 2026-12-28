@@ -1,7 +1,7 @@
   (function(){
     var cohorts={
       "SYN-001":{
-        ribbon:[["Patient","#SYN-001 \u00b7 Day 45 postpartum"],["Reviewed","1 delivery"],["Source","complete and attested"],["Ruleset","postpartum-v1"]],
+        ribbon:[["Patient","Chart #PT-4812 (Sample) \u00b7 Day 45 postpartum"],["Reviewed","1 delivery"],["Source","complete and attested"],["Ruleset","postpartum-v1"]],
         safety:[["green","0 EHR Pop-Up Alerts"],["green","0 Chart Write-Backs"],["amber","Human Review Required"]],
         findings:[
           {id:"bp",title:"Postpartum Blood Pressure Recheck",subtitle:"Days 3\u201310 post-delivery",
@@ -54,7 +54,7 @@
         ]}
       },
       "SYN-002":{
-        ribbon:[["Patient","#SYN-002 \u00b7 Day 52 postpartum"],["Reviewed","1 delivery"],["Source","complete and attested"],["Ruleset","postpartum-v1"]],
+        ribbon:[["Patient","Chart #PT-4819 (Sample) \u00b7 Day 52 postpartum"],["Reviewed","1 delivery"],["Source","complete and attested"],["Ruleset","postpartum-v1"]],
         safety:[["green","0 EHR Pop-Up Alerts"],["green","0 Chart Write-Backs"],["green","All Quality Goals Met"]],
         findings:[
           {id:"bp",title:"Postpartum Blood Pressure Recheck",subtitle:"Days 3\u201310 post-delivery",
@@ -107,7 +107,7 @@
         ]}
       },
       "SYN-003":{
-        ribbon:[["Patient","#SYN-003 \u00b7 chart incomplete"],["Reviewed","1 delivery (held)"],["Source","incomplete"],["Ruleset","postpartum-v1"]],
+        ribbon:[["Patient","Chart #PT-4824 (Synthetic Sample) \u00b7 chart incomplete"],["Reviewed","1 delivery (held)"],["Source","incomplete"],["Ruleset","postpartum-v1"]],
         safety:[["green","0 EHR Pop-Up Alerts"],["green","0 Chart Write-Backs"],["amber","Source Incomplete \u2014 Safely Held"]],
         findings:[
           {id:"bp",title:"Postpartum Blood Pressure Recheck",subtitle:"Days 3\u201310 post-delivery",
@@ -349,9 +349,9 @@
     });
     /* ── Command Palette ── */
     var cmdActions=[
-      {label:"Switch to #SYN-001",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll();selectFinding("bp");flashFresh();}},
-      {label:"Switch to #SYN-002",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll();selectFinding("bp");flashFresh();}},
-      {label:"Switch to #SYN-003",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll();selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4812",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll();selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4819",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll();selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4824",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll();selectFinding("bp");flashFresh();}},
       {label:"Re-run Deterministic Audit",kbd:"R",fn:function(){document.getElementById("btn-rerun").click();}},
       {label:"Inspect FHIR R4 Bundle",kbd:"F",fn:function(){switchView("fhir");}},
       {label:"View Athenahealth Scopes",kbd:"S",fn:function(){switchView("scopes");}},
