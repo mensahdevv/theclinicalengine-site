@@ -172,10 +172,19 @@
         h+='<div class="fcard-sub">'+esc(f.subtitle)+'</div></div>';
         h+='<span class="fpill '+f.pillClass+'">'+esc(f.pill)+'</span></div>';
         h+='<div class="fcard-sub">'+esc(f.sub)+'</div>';
-        if(f.win) h+='<div class="wbar"><div class="wbar-fill "'+f.win.cls+'" style="width:'+f.win.pct+'%"></div></div>';
+        if(f.win) h+='<div class="wbar"><div class="wbar-fill '+f.win.cls+'" style="width:'+f.win.pct+'%"></div></div>';
+        h+='<div class="mobile-inline-drawer">';
+        h+='<div class="insp-label" style="margin-top:10px">Clinical Rationale</div><div class="insp-val" style="font-size:12.5px">'+esc(f.rationale)+'</div>';
+        h+='<div class="insp-label">Recommended Clinic Action</div><div class="insp-action" style="font-size:12px">'+esc(f.action)+'</div>';
+        h+='<details class="mobile-tech-proof"><summary>Technical &amp; FHIR Proof ▾</summary>';
+        h+='<div class="insp-label">Rule ID</div><div class="insp-code">'+esc(f.ruleId)+'</div>';
+        h+='<div class="insp-label">Code Match</div><div class="insp-code">'+esc(f.codes).replace(/\n/g,"<br>")+'</div>';
+        h+='<div class="insp-label">FHIR Resource Snippet</div><div class="insp-json">'+esc(f.fhir)+'</div>';
+        h+='</details>';
+        h+='</div>';
         h+='</div>';
       }
-      h+='<div class="safety-strip">';
+      h+='<div class="safety-strip" id="safety-strip">';
       for(var i=0;i<c.safety.length;i++){
         h+='<div class="safety-item"><span class="safety-dot '+c.safety[i][0]+'"></span><strong>'+esc(c.safety[i][1])+'</strong></div>';
       }
@@ -187,6 +196,7 @@
     }
     function selectFinding(fid){
       selectedFinding=fid;
+      renderFindings();
       var c=cohorts[activeCohort],f=null;
       for(var i=0;i<c.findings.length;i++) if(c.findings[i].id===fid) f=c.findings[i];
       if(!f)return;
