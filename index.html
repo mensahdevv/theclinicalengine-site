@@ -24,45 +24,60 @@
   <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
   <link rel="stylesheet" href="/assets/site.css?v=9cb05e1">
   <style>
+    .site-hero h1{font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.15;max-width:700px}
+    .site-hero{margin-bottom:clamp(2rem,4vw,3.5rem)}
+    .site-hero>p:not(.site-eyebrow){font-size:15px;line-height:1.7;margin-top:1.5rem}
     .doc{padding-bottom:3rem}
-    .summary-panel{margin-top:2rem;border:1px solid var(--site-line);background:linear-gradient(145deg,rgba(9,26,46,.94),rgba(2,7,13,.97));overflow:hidden}
-    .summary-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--site-line);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-    .summary-title{margin:0;color:var(--site-ink);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-    .summary-badge{padding:.3rem .6rem;border:1px solid rgba(16,185,129,.4);color:var(--site-green);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-    .summary-body{padding:1.5rem}
-    .summary-row{padding:.85rem 0;border-bottom:1px solid rgba(30,41,59,.5)}
-    .summary-row:last-of-type{border-bottom:0}
-    .summary-row-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
-    .summary-label{color:var(--site-ink);font-size:.88rem;font-weight:500}
-    .summary-label span{display:block;margin-top:.2rem;color:var(--site-muted);font-size:.78rem;font-weight:400}
-    .summary-status{display:flex;align-items:center;gap:.6rem}
-    .status-dot{width:8px;height:8px;border-radius:50%;flex:none}
-    .status-dot.missed{background:var(--site-red)}
-    .status-dot.approaching{background:var(--site-amber)}
-    .status-dot.ok{background:var(--site-green)}
-    .status-text{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-    .status-text.missed{color:var(--site-red)}
-    .status-text.approaching{color:var(--site-amber)}
-    .status-text.ok{color:var(--site-green)}
-    .how-trigger{background:none;border:none;color:#7dd3fc;font-size:.75rem;cursor:pointer;padding:.2rem .4rem;text-decoration:underline;text-underline-offset:2px;font-family:inherit}
-    .how-trigger:hover{color:var(--site-cyan)}
-    .how-content{display:none;padding:.75rem 0 .25rem;margin-top:.5rem;border-top:1px solid rgba(30,41,59,.4);color:var(--site-muted);font-size:.82rem;line-height:1.7}
-    .how-content.open{display:block}
-    .summary-footer{padding:1rem 1.5rem;border-top:1px solid var(--site-line);color:var(--site-green);font-size:.82rem;font-weight:500}
-    .summary-meta{padding:1rem 1.5rem;border-top:1px solid var(--site-line);color:var(--site-muted);font-size:.78rem;display:flex;gap:1.5rem;flex-wrap:wrap}
+    .app{max-width:1080px;margin:1.5rem auto 0;border-radius:10px;border:1px solid #21262d;background:#0d1117;box-shadow:0 4px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+    .tb{display:flex;align-items:center;height:40px;padding:0 14px;border-bottom:1px solid #21262d;background:#161b22;gap:12px}
+    .tb-dots{display:flex;gap:8px}.tb-dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+    .tb-dot.r{background:#ff5f57}.tb-dot.y{background:#febc2e}.tb-dot.g{background:#28c840}
+    .tb-path{flex:1;text-align:center;font:12px/1 ui-monospace,Menlo,monospace;color:#7d8590;font-variant-numeric:tabular-nums}
+    .tb-right{display:flex;align-items:center;gap:10px}
+    .tb-pill{display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:4px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);font-size:10px;font-weight:600;color:#3fb950;text-transform:uppercase}
+    .tb-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:#3fb950}
+    .tb-action{background:none;border:1px solid #30363d;border-radius:4px;color:#7d8590;font-size:11px;cursor:pointer;padding:3px 8px;font-family:inherit;text-decoration:none}
+    .tb-action:hover{border-color:#38bdf8;color:#38bdf8}
+    .app-body{display:flex;min-height:420px}
+    .rail{width:210px;border-right:1px solid #21262d;padding:12px 0;display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+    .rail-item{display:flex;align-items:center;gap:8px;padding:8px 14px;color:#7d8590;font-size:12px;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+    .rail-item:hover{background:rgba(56,189,248,.04);color:#c9d1d9}
+    .rail-item.active{background:rgba(56,189,248,.08);color:#e6edf3}
+    .rail-item kbd{margin-left:auto;font-size:10px;padding:1px 5px;border-radius:3px;border:1px solid #30363d;background:#161b22;color:#484f58;font-family:ui-monospace,monospace}
+    .rail-foot{margin-top:auto;padding:12px 14px;border-top:1px solid #21262d;color:#484f58;font-size:10px;line-height:1.5}
+    .content{flex:1;padding:16px 20px;overflow-y:auto}
+    .view{display:none}.view.active{display:block}
+    .ribbon{display:flex;gap:16px;flex-wrap:wrap;padding:8px 12px;border:1px solid #21262d;border-radius:6px;background:#161b22;margin-bottom:14px;font-size:11px;color:#7d8590}
+    .ribbon strong{color:#c9d1d9;font-weight:500}
+    .frow{border:1px solid #21262d;border-radius:6px;margin-bottom:8px;background:#161b22;overflow:hidden;transition:border-color .15s}
+    .frow:hover{border-color:#38bdf8}
+    .frow-head{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 14px;cursor:pointer}
+    .frow-title{color:#e6edf3;font-size:13px;font-weight:600}
+    .frow-sub{color:#7d8590;font-size:11px;margin-top:2px}
+    .frow-right{display:flex;align-items:center;gap:8px}
+    .fbadge{padding:2px 7px;border-radius:3px;font:600 10px/1.4 ui-monospace,monospace;text-transform:uppercase}
+    .fbadge.missed{background:rgba(248,81,73,.12);color:#f85149}
+    .fbadge.approaching{background:rgba(210,153,34,.12);color:#d29922}
+    .fbadge.ok{background:rgba(63,185,80,.1);color:#3fb950}
+    .frow-trace{display:none;padding:10px 14px;border-top:1px solid #21262d;font:11px/1.8 ui-monospace,monospace;color:#7d8590;background:#0d1117}
+    .frow-trace.open{display:block}
+    .scope-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:16px}
+    .scope-table th{text-align:left;padding:6px 10px;color:#484f58;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-bottom:1px solid #21262d}
+    .scope-table td{padding:6px 10px;border-bottom:1px solid #21262d;color:#c9d1d9;font-family:ui-monospace,monospace;font-size:11px}
+    .scope-table .allowed{color:#3fb950}.scope-table .blocked{color:#f85149}
+    .spec-block{padding:12px;border:1px solid #21262d;border-radius:6px;background:#161b22;font:11px/1.8 ui-monospace,monospace;color:#7d8590;margin-bottom:12px;white-space:pre-wrap}
+    .trace-log{font:11px/1.9 ui-monospace,monospace;color:#7d8590;padding:12px;border:1px solid #21262d;border-radius:6px;background:#161b22}
+    .trace-log .ts{color:#484f58}.trace-log .ok{color:#3fb950}.trace-log .warn{color:#d29922}
+    .copy-btn{margin-top:10px;background:none;border:1px solid #30363d;border-radius:4px;color:#7d8590;font-size:11px;cursor:pointer;padding:4px 10px;font-family:inherit}
+    .copy-btn:hover{border-color:#38bdf8;color:#38bdf8}
     .prop-line{margin-top:2rem;color:var(--site-muted);font-size:.85rem;line-height:1.7}
     .prop-line strong{color:var(--site-ink);font-weight:600}
     .cta-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
-    .cta-link{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.2rem;border:1px solid rgba(56,189,248,.4);color:var(--site-cyan);font-size:.85rem;text-decoration:none;transition:border-color .2s ease,background .2s ease}
+    .cta-link{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.2rem;border:1px solid rgba(56,189,248,.4);color:var(--site-cyan);font-size:.85rem;text-decoration:none}
     .cta-link:hover{border-color:var(--site-cyan);background:rgba(56,189,248,.08)}
     .cta-link.primary{border-color:rgba(245,158,11,.5);color:var(--site-amber);background:rgba(245,158,11,.04)}
     .cta-link.primary:hover{border-color:var(--site-amber);background:rgba(245,158,11,.1)}
-    @media(max-width:760px){
-      .summary-body{padding:1rem}
-      .summary-row-top{flex-direction:column;align-items:flex-start;gap:.4rem}
-      .summary-header{padding:1rem}
-      .summary-footer,.summary-meta{padding:.75rem 1rem}
-    }
+    @media(max-width:768px){.app-body{flex-direction:column}.rail{width:100%;flex-direction:row;border-right:0;border-bottom:1px solid #21262d;padding:0;overflow-x:auto}.rail-item{padding:8px 12px;white-space:nowrap}.rail-item kbd,.rail-foot{display:none}.content{padding:12px}.tb-path{font-size:10px}.tb-right{display:none}}
   </style>
 </head>
 <body class="site-body">
@@ -88,55 +103,92 @@
       <h1>Your EHR records diagnoses, vitals, and orders in separate stores. <span>Nobody cross-checks them. This engine does.</span></h1>
       <p>Read-only. Deterministic. Open source. No alerts, no write-back, no guessing.</p>
     </section>
-    <section aria-label="Care-gap summary example">
-      <div class="summary-panel">
-        <div class="summary-header">
-          <h3 class="summary-title">Postpartum Care-Gap Summary</h3>
-          <span class="summary-badge">Synthetic Example</span>
+    <div class="app" id="app">
+      <div class="tb">
+        <div class="tb-dots"><span class="tb-dot r"></span><span class="tb-dot y"></span><span class="tb-dot g"></span></div>
+        <span class="tb-path">pallas-engine / outpatient_clinic / postpartum-v1</span>
+        <div class="tb-right">
+          <span class="tb-pill">READ-ONLY &#183; ZERO-EGRESS</span>
+          <a class="tb-action" href="/engine/">Open Pallas Engine &#8599;</a>
         </div>
-        <div class="summary-body">
-          <div class="summary-row">
-            <div class="summary-row-top">
-              <div class="summary-label">Deliveries reviewed<span>Source: complete, attested, no malformed records</span></div>
-              <div class="summary-status"><span class="status-dot ok"></span><span class="status-text ok">1 delivery</span></div>
-            </div>
-          </div>
-          <div class="summary-row">
-            <div class="summary-row-top">
-              <div class="summary-label">BP Recheck (Day 3&#8211;10)<span>72h&#8211;240h postpartum window</span></div>
-              <div class="summary-status">
-                <span class="status-dot missed"></span><span class="status-text missed">MISSED</span>
-                <button class="how-trigger" aria-expanded="false" data-target="how-bp">how?</button>
-              </div>
-            </div>
-            <div class="how-content" id="how-bp">Searched for a valid BP panel (LOINC 8480-6 + 8462-4, UCUM mm[Hg]) between Day 3 and Day 10 after delivery. Result: 0 valid panels found in the source set. Window closed: yes &#8212; cutoff is strictly after Day 10. Absence inside a closed window is counted as a missed recheck.</div>
-          </div>
-          <div class="summary-row">
-            <div class="summary-row-top">
-              <div class="summary-label">HEDIS Follow-Up (Day 7&#8211;84)<span>Clinic-approved code allowlist required</span></div>
-              <div class="summary-status">
-                <span class="status-dot approaching"></span><span class="status-text approaching">APPROACHING</span>
-                <button class="how-trigger" aria-expanded="false" data-target="how-hedis">how?</button>
-              </div>
-            </div>
-            <div class="how-content" id="how-hedis">Searched for an allowlist-qualified postpartum visit by Day 45. Result: no qualifying visit found. Not overdue &#8212; Day 84 has not passed. Reported for awareness so your team can act before the window closes. An empty allowlist fails closed: metrics unavailable, never zero gaps.</div>
-          </div>
-          <div class="summary-row">
-            <div class="summary-row-top">
-              <div class="summary-label">Data Quality</div>
-              <div class="summary-status"><span class="status-dot ok"></span><span class="status-text ok">Clean</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="summary-meta">
-          <span>Malformed records: 0</span>
-          <span>Quarantined: 0</span>
-          <span>Source attestation: verified</span>
-        </div>
-        <div class="summary-footer">No alert sent. No order created. No EHR modified.</div>
       </div>
-      <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown &#8212; never guessed.</p>
-    </section>
+      <div class="app-body">
+        <nav class="rail" id="rail">
+          <button class="rail-item active" data-view="review">Care-Gap Review <kbd>1</kbd></button>
+          <button class="rail-item" data-view="scopes">Scopes &amp; Ruleset <kbd>2</kbd></button>
+          <button class="rail-item" data-view="trace">Execution Trace <kbd>3</kbd></button>
+          <div class="rail-foot">No alerts. No writes. No orders.<br>Verify in EHR.</div>
+        </nav>
+        <div class="content">
+          <div class="view active" id="v-review">
+            <div class="ribbon">
+              <span>Cohort: <strong>1 delivery</strong></span>
+              <span>Source: <strong>complete</strong></span>
+              <span>Cutoff: <strong>Day +45</strong></span>
+              <span>Profile: <strong>outpatient_clinic</strong></span>
+              <span>Engine: <strong>postpartum-v1</strong></span>
+            </div>
+            <div class="frow" data-trace="t1">
+              <div class="frow-head">
+                <div><div class="frow-title">BP Recheck (Day 3&#8211;10)</div><div class="frow-sub">0 valid panels found. Window closed.</div></div>
+                <div class="frow-right"><span class="fbadge missed">WINDOW CLOSED &#183; MISSED</span></div>
+              </div>
+              <div class="frow-trace" id="t1">LOINC 8480-6 (systolic) + 8462-4 (diastolic), UCUM mm[Hg]. Searched between Day 3 and Day 10 after delivery. 0 results. Cutoff strictly after Day 10 &#8594; window closed &#8594; counted as missed. Open windows contribute zero &#8212; never guessed.</div>
+            </div>
+            <div class="frow" data-trace="t2">
+              <div class="frow-head">
+                <div><div class="frow-title">HEDIS Follow-Up (Day 7&#8211;84)</div><div class="frow-sub">No allowlist-qualified visit by Day 45. Not overdue.</div></div>
+                <div class="frow-right"><span class="fbadge approaching">DAY 45 &#183; APPROACHING</span></div>
+              </div>
+              <div class="frow-trace" id="t2">Matched against clinic-approved code allowlist (ICD-10-CM Z39.2). No qualifying encounter by Day 45. Day 84 not yet passed &#8594; approaching, not overdue. Empty allowlist fails closed: metrics unavailable, never zero.</div>
+            </div>
+            <div class="frow">
+              <div class="frow-head">
+                <div><div class="frow-title">Data Quality</div><div class="frow-sub">0 malformed. 0 quarantined. Attestation verified.</div></div>
+                <div class="frow-right"><span class="fbadge ok">0 MALFORMED &#183; VERIFIED</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="view" id="v-scopes">
+            <table class="scope-table">
+              <thead><tr><th>FHIR R4 Scope</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>patient/Condition.read</td><td class="allowed">ALLOWED</td></tr>
+                <tr><td>patient/Observation.read</td><td class="allowed">ALLOWED</td></tr>
+                <tr><td>patient/Encounter.read</td><td class="allowed">ALLOWED</td></tr>
+                <tr><td>patient/MedicationRequest.read</td><td class="allowed">ALLOWED</td></tr>
+                <tr><td>patient/Condition.write</td><td class="blocked">FAIL-CLOSED &#183; BLOCKED</td></tr>
+                <tr><td>patient/Observation.write</td><td class="blocked">FAIL-CLOSED &#183; BLOCKED</td></tr>
+                <tr><td>order/*</td><td class="blocked">FAIL-CLOSED &#183; BLOCKED</td></tr>
+              </tbody>
+            </table>
+            <div class="spec-block">RULESET: postpartum-v1
+BP_WINDOW: Day 3 &#8211; Day 10 (72h&#8211;240h)
+HEDIS_WINDOW: Day 7 &#8211; Day 84
+ALLOWLIST: clinic-approved codes only (e.g. Z39.2)
+FAIL_MODE: empty allowlist &#8594; metrics unavailable
+OPEN_WINDOW: contributes zero (never guessed)
+ATTESTATION: required before metrics reported</div>
+          </div>
+          <div class="view" id="v-trace">
+            <div class="trace-log" id="trace-content">
+<span class="ts">[00:00.012]</span> GET /v1/review/postpartum &#8212; <span class="ok">200 OK</span>
+<span class="ts">[00:00.018]</span> Schema validation: 4 resource types &#8212; <span class="ok">PASS</span>
+<span class="ts">[00:00.024]</span> Source attestation verified &#8212; <span class="ok">complete</span>
+<span class="ts">[00:00.031]</span> FHIR R4 Observation query (LOINC 8480-6, 8462-4) &#8594; <span class="warn">0 records</span>
+<span class="ts">[00:00.038]</span> BP window evaluation: Day 3&#8211;10, cutoff passed &#8594; <span class="warn">MISSED</span>
+<span class="ts">[00:00.045]</span> HEDIS allowlist query (Z39.2) &#8594; <span class="warn">0 qualifying visits</span>
+<span class="ts">[00:00.052]</span> Window eval: Day 7&#8211;84, Day 45 cutoff &#8594; <span class="warn">APPROACHING</span>
+<span class="ts">[00:00.058]</span> Data quality: 0 malformed, 0 quarantined &#8212; <span class="ok">CLEAN</span>
+<span class="ts">[00:00.061]</span> Summary generated &#8212; <span class="ok">0 write-backs</span> &#183; Synthetic cohort
+<span class="ts">[00:00.061]</span> Mode: <span class="ok">passive_cds</span> &#183; requires_human_verification: true
+            </div>
+            <button class="copy-btn" id="copy-trace">Copy Trace JSON</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="prop-line"><strong>Deterministic.</strong> Same input, same output. <strong>Read-only.</strong> Never writes back. <strong>Open source.</strong> Every result reproducible from the repository. <strong>Fail-closed.</strong> Unknown stays unknown &#8212; never guessed.</p>
     <section class="doc-section site-callout" aria-labelledby="cta-heading">
       <h2 class="doc-heading" id="cta-heading" style="color:var(--site-amber)">The logic is open. Read it.</h2>
       <p class="doc-copy">Every classification is reproducible. The window definitions, code allowlists, validation logic, and report format &#8212; all in the repository. Run the tests. Verify the results yourself.</p>
@@ -152,13 +204,34 @@
     </div>
   </footer>
   <script>
-    document.querySelectorAll('.how-trigger').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var el=document.getElementById(this.dataset.target);
-        var open=el.classList.toggle('open');
-        this.setAttribute('aria-expanded',open);
+  (function(){
+    var items=document.querySelectorAll('.rail-item');
+    var views=document.querySelectorAll('.view');
+    function switchView(name){
+      items.forEach(function(it){it.classList.toggle('active',it.dataset.view===name);});
+      views.forEach(function(v){v.classList.toggle('active',v.id==='v-'+name);});
+    }
+    items.forEach(function(it){it.addEventListener('click',function(){switchView(this.dataset.view);});});
+    document.addEventListener('keydown',function(e){
+      if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+      if(e.key==='1')switchView('review');
+      if(e.key==='2')switchView('scopes');
+      if(e.key==='3')switchView('trace');
+    });
+    document.querySelectorAll('.frow[data-trace]').forEach(function(row){
+      row.querySelector('.frow-head').addEventListener('click',function(){
+        document.getElementById(row.dataset.trace).classList.toggle('open');
       });
     });
+    document.getElementById('copy-trace').addEventListener('click',function(){
+      var text=document.getElementById('trace-content').innerText;
+      var btn=this;
+      navigator.clipboard.writeText(text).then(function(){
+        btn.textContent='Copied';
+        setTimeout(function(){btn.textContent='Copy Trace JSON';},1500);
+      });
+    });
+  })();
   </script>
 </body>
 </html>
