@@ -168,51 +168,62 @@
       .statusbar{font-size:9.5px}
     }
     @media(max-width:640px){
-      /* Authentic modern iPhone chassis */
-      .app{border:3px solid #2b3240;border-radius:42px;margin:1rem auto 0;box-shadow:0 24px 60px rgba(0,0,0,0.8),inset 0 0 0 1px rgba(255,255,255,0.12);background:#0b0e14;padding:0;overflow:hidden}
-      .ios-dynamic-island{width:88px;height:22px;background:#000000;border-radius:999px;margin:10px auto 4px;border:1px solid rgba(255,255,255,0.06)}
-      .ios-home-indicator{width:110px;height:4px;background:rgba(255,255,255,0.28);border-radius:999px;margin:10px auto 8px}
-      .tbar{height:auto;padding:12px 14px;background:rgba(20,25,35,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+      /* Flagship iOS Pro hardware bezel */
+      .app{border:4px solid #262c38;outline:1px solid rgba(255,255,255,.16);border-radius:46px;margin:1rem auto 0;box-shadow:0 32px 80px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.08);background:#090c12;padding:0;overflow:hidden}
+      /* Authentic iOS Status Bar (36px height) */
+      .ios-status-bar{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 20px;background:#090c12;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;user-select:none;position:relative}
+      .ios-time{font-size:12px;font-weight:600;letter-spacing:-.01em}
+      .ios-dynamic-island{width:84px;height:22px;background:#000000;border-radius:999px;border:1px solid rgba(255,255,255,.06);position:absolute;left:50%;transform:translateX(-50%)}
+      .ios-sys-icons{display:flex;align-items:center;gap:6px;color:#f8fafc}
+      /* Navigation Header */
+      .tbar{height:auto;padding:8px 16px 12px;background:rgba(15,20,30,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(148,163,184,.1)}
       .tbar-left{padding-left:0}
       .tbar-right{display:none}
       .tbar-ws{display:none}
-      .tbar-icon{width:20px;height:20px;border-radius:5px}
+      .tbar-icon{width:20px;height:20px;border-radius:5px;box-shadow:0 2px 8px rgba(56,189,248,.25)}
       .tbar-title{font-size:15px;font-weight:700;letter-spacing:-.01em;color:#f8fafc}
       .tw{display:none}
       .ti{display:inline}
       .tbar-pill{display:inline-flex;align-items:center;background:rgba(45,212,191,.12);color:#2dd4bf;border:1px solid rgba(45,212,191,.22);border-radius:999px;padding:3px 9px;font:600 9px/1.2 "Segoe UI Variable","Segoe UI",sans-serif;letter-spacing:.05em}
-      /* iOS cohort row + pill action buttons */
-      .cohort-sel{border-radius:10px;background:#1a212e;font-size:13px;padding:10px 30px 10px 12px;text-overflow:ellipsis}
-      .stbar-btn{border-radius:10px;padding:9px 12px;font-weight:600}
-      /* iOS segmented control */
-      .pivot{display:grid;grid-template-columns:repeat(4,1fr);height:auto;margin:8px 12px;padding:3px;background:#0b0e14;border:1px solid rgba(148,163,184,.12);border-radius:10px}
-      .pivot-item{padding:7px 4px;font-size:12px;border-radius:7px;letter-spacing:-.01em}
-      .pivot-item.active{background:#1e2636;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+      /* Custom iOS Cohort Picker */
+      .cohort-sel{appearance:none;-webkit-appearance:none;background-color:#151b26;border:1px solid rgba(148,163,184,.18);border-radius:12px;font-size:13px;font-weight:500;padding:11px 34px 11px 14px;color:#fff;width:100%;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg width='12' height='7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+      /* Tactile Action Buttons */
+      .stbar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px}
+      .stbar-right{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:0}
+      .stbar-btn{border-radius:12px;padding:11px 12px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .stbar-primary{background:linear-gradient(180deg,#38bdf8 0%,#0ea5e9 100%);color:#09131c;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(14,165,233,.25);border:none}
+      .stbar-secondary{background:#18202e;border:1px solid rgba(148,163,184,.2);color:#f3f3f3}
+      /* iOS Segmented Control */
+      .pivot{display:grid;grid-template-columns:repeat(4,1fr);height:auto;margin:8px 14px;padding:3px;background:#090c12;border:1px solid rgba(148,163,184,.12);border-radius:12px}
+      .pivot-item{padding:8px 4px;font-size:12px;border-radius:9px;letter-spacing:-.01em;color:#94a3b8}
+      .pivot-item.active{background:#1d2636;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
       .pivot-item.active::after{display:none}
       .pl{display:none}
       .ps{display:inline}
       #cmd-trigger{display:none}
-      .stbar-right{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-      /* iOS grouped inset cards */
-      .fcard{border-radius:14px;margin:8px 12px}
+      /* Elevated iOS Grouped Inset Finding Cards */
+      .fcard{border-radius:16px;margin:8px 14px;padding:14px 16px;background:#131822;border:1px solid rgba(148,163,184,.12)}
+      .fcard.selected{background:#192130;border:1px solid rgba(56,189,248,.45);box-shadow:0 8px 24px rgba(0,0,0,.4)}
       .fcard-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:6px}
-      .fcard.selected::before{height:22px}
-      .insp-card{border-radius:14px}
+      .fcard.selected::before{height:24px;border-radius:2px}
+      .insp-card{border-radius:16px}
       /* Mobile Accordion Drawer & Safety Strip & Tab Constraints */
       #inspector{display:none !important;}
       .fcard.selected .mobile-inline-drawer{display:block;padding-top:10px;margin-top:10px;border-top:1px solid rgba(148,163,184,.12)}
-      .safety-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:10px 12px}
+      .safety-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:10px 14px;background:#11161f;border-top:1px solid rgba(148,163,184,.12)}
       .safety-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;border-right:none;padding:0}
       .view#v-fhir .fhir-json,
       .view#v-scopes,
       .view#v-trace .trace-lines{max-height:340px;overflow-y:auto}
+      /* iOS Home Indicator Bar */
+      .ios-home-indicator{width:120px;height:4px;background:rgba(255,255,255,.32);border-radius:999px;margin:8px auto 10px}
     }
     @media(max-width:480px){
       .statusbar{height:auto;min-height:26px;flex-wrap:wrap;gap:3px 10px;padding:5px 10px;font-size:9px;text-align:center}
       .ribbon span{padding:5px 8px;font-size:10px}
       .fcard{padding:12px 13px}
     }
-    @media(min-width:641px){.ps{display:none}.ti{display:none}.tbar-pill{display:none}.ios-dynamic-island{display:none}.ios-home-indicator{display:none}}
+    @media(min-width:641px){.ps{display:none}.ti{display:none}.tbar-pill{display:none}.ios-status-bar{display:none}.ios-home-indicator{display:none}}
     /* ═══ Clinical clarity pass ═══ */
     .intro-copy{margin:0 0 1.25rem;color:var(--site-muted);font-size:.95rem;line-height:1.7}
     .intro-copy strong{color:var(--site-ink);font-weight:600}
