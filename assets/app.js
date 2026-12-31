@@ -377,6 +377,16 @@
       if(e.target===this){this.classList.remove("open");cmdOpen=false;}
     });
     document.getElementById("cmd-input").addEventListener("input",function(){renderCmdList(this.value);});
+    var phone=document.getElementById("app");
+    var pallasLaunch=document.getElementById("ios-launch-pallas");
+    var homeButton=document.getElementById("ios-home-button");
+    pallasLaunch.addEventListener("click",function(){phone.classList.add("app-open");});
+    homeButton.addEventListener("click",function(){
+      if(phone.classList.contains("app-open")){
+        phone.classList.remove("app-open");
+        pallasLaunch.focus();
+      }
+    });
     /* ── Initialization ── */
     function init(){
       renderAll();
