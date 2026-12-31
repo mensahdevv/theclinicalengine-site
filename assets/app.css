@@ -253,7 +253,7 @@
     .iphone-hardware{display:contents}
     .iphone-side-button{display:none}
     @media(max-width:640px){
-      .iphone-hardware{--site-panel:#0c111a;--site-panel-raised:#151e2a;--site-line:#273345;--site-ink:#f5f7fa;--site-muted:#abb4c0;--site-subtle:#c7cfd8;position:relative;display:block;width:100%;margin:1rem auto 0;padding:7px;border:1px solid #68717d;border-radius:56px;background:linear-gradient(110deg,#090b0e 0%,#555d68 2%,#171b21 5%,#080a0d 48%,#252a31 94%,#737c87 98%,#111419 100%);box-shadow:0 40px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.08),inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.85)}
+      .iphone-hardware{--site-panel:#0c111a;--site-panel-raised:#151e2a;--site-line:#273345;--site-ink:#f5f7fa;--site-muted:#abb4c0;--site-subtle:#c7cfd8;position:relative;display:block;width:100%;margin:1rem auto 0;padding:7px;border:1px solid rgba(117,132,152,.58);border-radius:56px;background:linear-gradient(115deg,#07090c 0%,#303844 2%,#11161d 6%,#090b0e 48%,#171d25 94%,#3a424e 98%,#080a0d 100%);box-shadow:0 40px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.06),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.85)}
       .iphone-side-button{position:absolute;z-index:2;display:block;width:5px;border:1px solid #111419;border-radius:3px;background:linear-gradient(90deg,#090b0e 0%,#6a737e 38%,#252a31 72%,#080a0c 100%);box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 0 1px rgba(255,255,255,.3);pointer-events:none}
       .iphone-action-button{top:17%;left:1px;height:22px}
       .iphone-volume-up{top:25%;left:1px;height:38px}
@@ -270,11 +270,11 @@
       .ios-app-screen>.content>.view.active{display:block;min-height:0}
       .ios-app-screen *{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
       .ios-app-screen .insp-code,.ios-app-screen .insp-json,.ios-app-screen .fhir-json,.ios-app-screen .trace-lines,.ios-app-screen .scope-table,.ios-app-screen .spec-block{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-      .ios-app-screen .tbar{position:relative;display:flex;align-items:center;justify-content:center;height:54px;min-height:54px;padding:0 12px;border-bottom:1px solid rgba(148,163,184,.12);background:linear-gradient(180deg,rgba(8,11,18,.98),rgba(12,17,26,.95));-webkit-backdrop-filter:none;backdrop-filter:none}
-      .ios-app-screen .tbar-left{position:absolute;left:50%;gap:8px;max-width:calc(100% - 84px);padding:0;transform:translateX(-50%)}
-      .ios-app-screen .tbar-icon{display:block;width:25px;height:25px;flex:0 0 25px;border:1px solid rgba(56,189,248,.45);border-radius:8px;background:#080e18;box-shadow:0 0 14px rgba(56,189,248,.18),inset 0 1px rgba(255,255,255,.12);object-fit:contain}
-      .ios-app-screen .tbar-title{color:var(--site-ink);font-size:16px;font-weight:650;letter-spacing:-.025em}
-      .ios-app-screen .tbar-pill{position:absolute;right:12px;border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.12);color:var(--site-green)}
+      .ios-app-screen .tbar{position:relative;display:flex;align-items:center;justify-content:space-between;height:54px;min-height:54px;padding:0 12px;border-bottom:1px solid rgba(148,163,184,.12);background:linear-gradient(180deg,rgba(8,11,18,.98),rgba(12,17,26,.95));-webkit-backdrop-filter:none;backdrop-filter:none}
+      .ios-app-screen .tbar-left{position:static;gap:8px;min-width:0;max-width:calc(100% - 76px);padding:0;transform:none}
+      .ios-app-screen .tbar-icon{display:block;width:28px;height:28px;flex:0 0 28px;border:0;border-radius:9px;box-shadow:0 2px 12px rgba(56,189,248,.2);object-fit:contain}
+      .ios-app-screen .tbar-title{overflow:hidden;color:var(--site-ink);font-size:16px;font-weight:650;letter-spacing:-.025em;text-overflow:ellipsis}
+      .ios-app-screen .tbar-pill{position:static;flex:0 0 auto;margin-left:auto;border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.12);color:var(--site-green)}
       .ios-app-screen .stbar{display:flex;flex-wrap:nowrap;align-items:center;height:auto;padding:8px 12px;gap:8px;background:var(--site-panel);border-bottom:1px solid var(--site-line)}
       .ios-app-screen .cohort-sel{flex:1;width:auto;min-width:0;height:44px;border-color:var(--site-line);border-radius:13px;background-color:var(--site-panel-raised);color:var(--site-ink);font-size:12px;padding:0 30px 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
       .ios-app-screen #btn-export{display:none}
