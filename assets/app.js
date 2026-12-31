@@ -160,7 +160,7 @@
     function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
     function renderRibbon(){
       var c=cohorts[activeCohort],h="";
-      for(var i=0;i<c.ribbon.length;i++) h+='<span>'+esc(c.ribbon[i][0])+': <strong>'+esc(c.ribbon[i][1])+'</strong></span>';
+      for(var i=0;i<c.ribbon.length;i++) h+='<span><small class="ribbon-key">'+esc(c.ribbon[i][0])+':</small> <strong>'+esc(c.ribbon[i][1])+'</strong></span>';
       document.getElementById("review-ribbon").innerHTML=h;
     }
     function renderFindings(){
@@ -174,8 +174,9 @@
         h+='<div class="fcard-sub">'+esc(f.sub)+'</div>';
         if(f.win) h+='<div class="wbar"><div class="wbar-fill '+f.win.cls+'" style="width:'+f.win.pct+'%"></div></div>';
         h+='<div class="mobile-inline-drawer">';
-        h+='<div class="insp-label" style="margin-top:10px">Clinical Rationale</div><div class="insp-val" style="font-size:12.5px">'+esc(f.rationale)+'</div>';
         h+='<div class="insp-label">Recommended Clinic Action</div><div class="insp-action" style="font-size:12px">'+esc(f.action)+'</div>';
+        h+='<details class="mobile-rationale" onclick="event.stopPropagation()"><summary>Why this was flagged</summary>';
+        h+='<div class="insp-val">'+esc(f.rationale)+'</div></details>';
         h+='<details class="mobile-tech-proof" onclick="event.stopPropagation()"><summary onclick="event.stopPropagation()">Technical &amp; FHIR Proof ▾</summary>';
         h+='<div class="insp-label">Rule ID</div><div class="insp-code">'+esc(f.ruleId)+'</div>';
         h+='<div class="insp-label">Code Match</div><div class="insp-code">'+esc(f.codes).replace(/\n/g,"<br>")+'</div>';
@@ -377,16 +378,6 @@
       if(e.target===this){this.classList.remove("open");cmdOpen=false;}
     });
     document.getElementById("cmd-input").addEventListener("input",function(){renderCmdList(this.value);});
-    var phone=document.getElementById("app");
-    var pallasLaunch=document.getElementById("ios-launch-pallas");
-    var homeButton=document.getElementById("ios-home-button");
-    pallasLaunch.addEventListener("click",function(){phone.classList.add("app-open");});
-    homeButton.addEventListener("click",function(){
-      if(phone.classList.contains("app-open")){
-        phone.classList.remove("app-open");
-        pallasLaunch.focus();
-      }
-    });
     /* ── Initialization ── */
     function init(){
       renderAll();

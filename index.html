@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Read-only engine. Deterministic. Fail-closed. Inspect the logic.">
   <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
   <link rel="stylesheet" href="/assets/site.css?v=20261227v11">
-  <link rel="stylesheet" href="/assets/app.css?v=20261231v13">
+  <link rel="stylesheet" href="/assets/app.css?v=20261231v16">
   </style>
 </head>
 <body class="site-body">
@@ -54,10 +54,14 @@
       </div>
     </section>
     <div id="pallas-app-window"></div>
-    <p class="site-eyebrow" style="margin:0 0 .4rem">LIVE REVIEW // POSTPARTUM CARE-GAP PANEL</p>
-    <p class="intro-copy">Click through three sample postpartum charts below to see how Pallas surfaces missed Day 3–10 blood pressure checks and approaching Day 84 HEDIS deadlines.</p>
-    <p class="ios-tap-hint">Tap the iPhone home indicator to view the Home Screen.</p>
-    <div class="app app-open" id="app">
+    <p class="site-eyebrow" style="margin:0 0 .4rem">INTERACTIVE DEMO // POSTPARTUM CARE-GAP REVIEW</p>
+    <p class="intro-copy">Review three sample postpartum scenarios and quickly see what needs follow-up, what can wait, and why—including blood-pressure and HEDIS windows.</p>
+    <div class="iphone-hardware" role="group" aria-label="iPhone preview of the Pallas clinic app">
+      <span class="iphone-side-button iphone-action-button" aria-hidden="true"></span>
+      <span class="iphone-side-button iphone-volume-up" aria-hidden="true"></span>
+      <span class="iphone-side-button iphone-volume-down" aria-hidden="true"></span>
+      <span class="iphone-side-button iphone-power-button" aria-hidden="true"></span>
+    <div class="app" id="app">
       <!-- ═══ iOS Pro Status Bar & Dynamic Island ═══ -->
       <div class="ios-status-bar" aria-hidden="true">
         <span class="ios-time">9:41</span>
@@ -65,45 +69,6 @@
         <div class="ios-sys-icons">
           <svg width="16" height="12" viewBox="0 0 18 13" fill="none" aria-hidden="true"><path d="M1.6 4.7C5.8 1.0 12.2 1.0 16.4 4.7" stroke="#ffffff" stroke-width="2.35" stroke-linecap="round"/><path d="M4.7 7.8C7.2 5.5 10.8 5.5 13.3 7.8" stroke="#ffffff" stroke-width="2.35" stroke-linecap="round"/><path d="M7.5 10.5C8.4 9.7 9.6 9.7 10.5 10.5L9 12.0L7.5 10.5Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
           <svg width="25" height="12" viewBox="0 0 26 13" fill="none" aria-hidden="true"><defs><clipPath id="ios-batt-clip"><rect x="0" y="0.5" width="23" height="12" rx="3.8"/></clipPath></defs><g clip-path="url(#ios-batt-clip)"><rect x="0" y="0.5" width="23" height="12" fill="rgba(255, 255, 255, 0.35)"/><rect x="0" y="0.5" width="18.5" height="12" fill="#ffffff"/></g><path d="M24.2 4.4V8.6C25.1 8.3 25.6 7.5 25.6 6.5C25.6 5.5 25.1 4.7 24.2 4.4Z" fill="rgba(255, 255, 255, 0.42)"/></svg>
-        </div>
-      </div>
-      <div class="ios-home-screen" id="ios-home-screen" aria-label="iPhone Home Screen">
-        <div class="ios-home-widgets">
-          <div class="ios-home-widget pallas-widget">
-            <span class="ios-widget-eyebrow">PALLAS TODAY <span>DEMO</span></span>
-            <strong>1 chart to review</strong>
-            <span class="ios-widget-detail">3 sample charts checked</span>
-            <span class="ios-widget-bar"><span></span></span>
-          </div>
-          <div class="ios-home-widget calendar-widget">
-            <span class="calendar-day">THURSDAY</span>
-            <strong>15</strong>
-            <span class="calendar-detail">Clinic day</span>
-          </div>
-        </div>
-        <div class="ios-home-app-grid" aria-label="Sample iPhone apps">
-          <div class="ios-home-app"><span class="ios-app-icon calendar-icon"><span>15</span></span><span>Calendar</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon photos-icon" aria-hidden="true">✿</span><span>Photos</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon notes-icon" aria-hidden="true">☷</span><span>Notes</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon news-icon" aria-hidden="true">N</span><span>News</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon maps-icon" aria-hidden="true">⌖</span><span>Maps</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon health-icon" aria-hidden="true">♥</span><span>Health</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon reminders-icon" aria-hidden="true">☷</span><span>Reminders</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon settings-icon" aria-hidden="true">⚙</span><span>Settings</span></div>
-          <button class="ios-home-app ios-pallas-launch" id="ios-launch-pallas" type="button" aria-label="Open Pallas Engine clinic demo">
-            <span class="ios-app-icon pallas-icon"><img src="/assets/favicon.svg?v=8794543" alt=""></span>
-            <span>Pallas</span>
-          </button>
-          <div class="ios-home-app"><span class="ios-app-icon mail-icon" aria-hidden="true">✉</span><span>Mail</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon files-icon" aria-hidden="true">▤</span><span>Files</span></div>
-          <div class="ios-home-app"><span class="ios-app-icon contacts-icon" aria-hidden="true">●</span><span>Contacts</span></div>
-        </div>
-        <div class="ios-home-search" aria-hidden="true"><span>⌕</span> Search</div>
-        <div class="ios-home-dock" aria-hidden="true">
-          <span class="ios-app-icon safari-icon">◉</span>
-          <span class="ios-app-icon phone-icon">⌕</span>
-          <span class="ios-app-icon messages-icon">●</span>
-          <span class="ios-app-icon mail-icon">✉</span>
         </div>
       </div>
       <div class="ios-app-screen" id="ios-app-screen">
@@ -122,7 +87,7 @@
       </div>
       <!-- ═══ Command Toolbar ═══ -->
       <div class="stbar">
-        <select class="cohort-sel" id="cohort-select" aria-label="Switch patient cohort">
+        <select class="cohort-sel" id="cohort-select" aria-label="Select sample chart">
           <option value="SYN-001">Chart #PT-4812 (Sample) &#183; Day 45 Postpartum (Action Needed)</option>
           <option value="SYN-002">Chart #PT-4819 (Sample) &#183; Day 52 Postpartum (All Goals Met)</option>
           <option value="SYN-003">Chart #PT-4824 (Synthetic Sample) &#183; Incomplete Chart (Safely Held)</option>
@@ -238,11 +203,12 @@
         </div>
       </div>
       <div class="statusbar">
-        <div class="statusbar-left"><span class="pulse-dot"></span> Athenahealth EHR Connected &#183; Read-Only Mode</div>
-        <div>Zero Data Leaves Clinic &#183; v1.0</div>
+        <div class="statusbar-left"><span class="pulse-dot"></span> Sample data &#183; Read-only demo</div>
+        <div>No EHR connection</div>
       </div>
       </div>
-      <button class="ios-home-indicator" id="ios-home-button" type="button" aria-label="Return to iPhone Home Screen"><span></span></button>
+      <div class="ios-home-indicator" aria-hidden="true"><span></span></div>
+    </div>
     </div>
     <p class="prop-line"><strong>Zero alert fatigue.</strong> Retrospective review only—never interrupts clinic visits. <strong>Zero chart changes.</strong> Strictly read-only access; clinicians verify every finding. <strong>Auditable &amp; deterministic.</strong> Every window boundary and clinical rule is documented for your IT team.</p>
 
@@ -348,6 +314,6 @@
     <div class="site-shell">
       <p class="site-copy">Guardian Clinical Informatics, LLC &#183; Lancaster, CA &#183; <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> &#183; <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> &#183; <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> &#183; Retrospective documentation review under 21st Century Cures Act &#167; 3060.</p>
     </div>
-  <script src="/assets/app.js?v=20261231v11"></script>
+  <script src="/assets/app.js?v=20261231v14"></script>
 </body>
 </html>
