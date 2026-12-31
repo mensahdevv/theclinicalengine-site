@@ -192,10 +192,10 @@
       h+='</div>';
       list.innerHTML=h;
       list.querySelectorAll(".fcard").forEach(function(row){
-        row.addEventListener("click",function(){selectFinding(this.dataset.fid);});
+        row.addEventListener("click",function(){selectFinding(this.dataset.fid,true);});
       });
     }
-    function selectFinding(fid){
+    function selectFinding(fid,withFeedback){
       selectedFinding=fid;
       renderFindings();
       var c=cohorts[activeCohort],f=null;
@@ -223,6 +223,15 @@
         });
       });
       renderFindings();
+      if(withFeedback){
+        var selectedCard=document.querySelector("#finding-list .fcard.selected");
+        if(selectedCard){
+          selectedCard.classList.remove("selection-feedback");
+          void selectedCard.offsetWidth;
+          selectedCard.classList.add("selection-feedback");
+          setTimeout(function(){selectedCard.classList.remove("selection-feedback");},400);
+        }
+      }
     }
     function renderFhir(){
       var c=cohorts[activeCohort],json=JSON.stringify(c.bundle,null,2);
@@ -318,10 +327,38 @@
     });
     /* ── Re-run Audit ── */
     document.getElementById("btn-rerun").addEventListener("click",function(){
-      var btn=this,bar=document.getElementById("rerun-progress");
-      btn.classList.add("running");bar.style.width="0%";
-      var steps=[15,35,55,75,90,100],i=0;
-      function tick(){if(i>=steps.length){btn.classList.remove("running");bar.style.width="0%";return;}bar.style.width=steps[i]+"%";i++;setTimeout(tick,60);}
+      var btn=this,bar=document.getElementById("rerun-progress"),icon=btn.querySelector("svg"),labelNode=null,status=document.getElementById("rerun-status");
+      for(var n=0;n<btn.childNodes.length;n++) if(btn.childNodes[n].nodeType===3&&btn.childNodes[n].nodeValue.trim()){labelNode=btn.childNodes[n];break;}
+      if(!status){
+        status=document.createElement("span");
+        status.id="rerun-status";
+        status.className="a11y-status";
+        status.setAttribute("aria-live","polite");
+        status.setAttribute("aria-atomic","true");
+        btn.parentNode.insertBefore(status,btn.nextSibling);
+      }
+      var originalIcon=icon.innerHTML,reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      btn.classList.add("running");btn.disabled=true;btn.setAttribute("aria-label","Refreshing sample review");
+      labelNode.nodeValue=" Refreshing";status.textContent="Refreshing the sample review.";
+      bar.style.width="0%";
+      var steps=reducedMotion?[100]:[15,35,55,75,90,100],i=0;
+      function tick(){
+        if(i>=steps.length){
+          btn.classList.remove("running");btn.classList.add("complete");
+          icon.innerHTML='<path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+          labelNode.nodeValue=" Updated";btn.setAttribute("aria-label","Sample review refreshed");
+          status.textContent="Sample review refreshed. This is demo data; no EHR was connected.";
+          bar.style.width="0%";flashFresh();
+          setTimeout(function(){
+            btn.classList.remove("complete");btn.disabled=false;
+            icon.innerHTML=originalIcon;labelNode.nodeValue=" Re-run Audit";
+            btn.setAttribute("aria-label","Re-run sample audit");
+          },1000);
+          return;
+        }
+        bar.style.width=steps[i]+"%";i++;
+        setTimeout(tick,reducedMotion?0:90);
+      }
       tick();
     });
     /* ── Export / Copy ── */
