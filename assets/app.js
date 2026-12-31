@@ -156,7 +156,7 @@
         ]}
       }
     };
-    var activeCohort="SYN-001",selectedFinding=null,lastRunTime="Day +45";
+    var activeCohort="SYN-001",selectedFinding=null,lastRunTime="Day +45",freshFrame=0,freshTimer=0;
     function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
     function renderRibbon(){
       var c=cohorts[activeCohort],h="";
@@ -196,11 +196,11 @@
       });
     }
     function selectFinding(fid,withFeedback){
-      selectedFinding=fid;
-      renderFindings();
+      if(selectedFinding===fid)return;
       var c=cohorts[activeCohort],f=null;
       for(var i=0;i<c.findings.length;i++) if(c.findings[i].id===fid) f=c.findings[i];
       if(!f)return;
+      selectedFinding=fid;
       var h='<div class="insp-card" id="insp-content">';
       h+='<div class="insp-heading">Clinical Summary</div>';
       h+='<div class="insp-label">Clinical Rationale</div><div class="insp-val">'+esc(f.rationale)+'</div>';
@@ -226,9 +226,9 @@
       if(withFeedback){
         var selectedCard=document.querySelector("#finding-list .fcard.selected");
         if(selectedCard){
-          selectedCard.classList.remove("selection-feedback");
-          void selectedCard.offsetWidth;
-          selectedCard.classList.add("selection-feedback");
+          requestAnimationFrame(function(){
+            if(selectedCard.isConnected)selectedCard.classList.add("selection-feedback");
+          });
           setTimeout(function(){selectedCard.classList.remove("selection-feedback");},400);
         }
       }
@@ -278,10 +278,16 @@
     function flashFresh(){
       var fl=document.getElementById("finding-list");
       if(!fl)return;
-      fl.classList.remove("fresh");void fl.offsetWidth;fl.classList.add("fresh");
-      setTimeout(function(){fl.classList.remove("fresh");},450);
+      if(freshFrame)cancelAnimationFrame(freshFrame);
+      if(freshTimer)clearTimeout(freshTimer);
+      fl.classList.remove("fresh");
+      freshFrame=requestAnimationFrame(function(){
+        freshFrame=0;
+        fl.classList.add("fresh");
+        freshTimer=setTimeout(function(){fl.classList.remove("fresh");freshTimer=0;},450);
+      });
     }
-    function renderAll(){renderRibbon();renderFindings();renderFhir();renderRuleset();renderTrace();}
+    function renderAll(skipFindings){renderRibbon();if(!skipFindings)renderFindings();renderFhir();renderRuleset();renderTrace();}
     /* ── View switching ── */
     var items=document.querySelectorAll(".pivot-item");
     var views=document.querySelectorAll(".view");
@@ -294,8 +300,9 @@
     document.getElementById("cohort-select").addEventListener("change",function(){
       activeCohort=this.value;selectedFinding=null;
       lastRunTime=this.value==="SYN-001"?"Day +45":this.value==="SYN-002"?"Day +52":"N/A (held)";
-      renderAll();
+      renderAll(true);
       if(cohorts[activeCohort].findings.length) selectFinding(cohorts[activeCohort].findings[0].id);
+      else renderFindings();
       flashFresh();
     });
     /* ── Maximize toggle ── */
@@ -387,9 +394,9 @@
     });
     /* ── Command Palette ── */
     var cmdActions=[
-      {label:"Switch to Chart #PT-4812",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll();selectFinding("bp");flashFresh();}},
-      {label:"Switch to Chart #PT-4819",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll();selectFinding("bp");flashFresh();}},
-      {label:"Switch to Chart #PT-4824",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll();selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4812",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll(true);selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4819",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll(true);selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4824",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll(true);selectFinding("bp");flashFresh();}},
       {label:"Re-run Deterministic Audit",kbd:"R",fn:function(){document.getElementById("btn-rerun").click();}},
       {label:"Inspect FHIR R4 Bundle",kbd:"F",fn:function(){switchView("fhir");}},
       {label:"View Athenahealth Scopes",kbd:"S",fn:function(){switchView("scopes");}},
@@ -417,7 +424,7 @@
     document.getElementById("cmd-input").addEventListener("input",function(){renderCmdList(this.value);});
     /* ── Initialization ── */
     function init(){
-      renderAll();
+      renderAll(true);
       selectFinding("bp");
       flashFresh();
     }

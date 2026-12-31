@@ -240,17 +240,17 @@
     .wbar-fill.approaching{background:linear-gradient(90deg,rgba(245,158,11,.85),rgba(245,158,11,.45))}
     .wbar-fill.pass{background:linear-gradient(90deg,rgba(45,212,191,.8),rgba(45,212,191,.45))}
     .wbar-fill.held{background:rgba(139,148,158,.25)}
-    .fresh .fcard,.fresh .safety-strip{animation:fadeUp .22s ease both}
-    .fresh .fcard:nth-child(2){animation-delay:.05s}
-    .fresh .fcard:nth-child(3){animation-delay:.1s}
-    .fresh .safety-strip{animation-delay:.14s}
-    .fcard.selected.selection-feedback{animation:selectionFeedback .34s ease-out}
-    .mobile-inline-drawer{animation:drawerReveal .22s ease-out both}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-    @keyframes selectionFeedback{0%{transform:scale(.992);filter:brightness(.96)}55%{transform:scale(1);filter:brightness(1.06)}100%{transform:none;filter:none}}
-    @keyframes drawerReveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    .fresh .fcard,.fresh .safety-strip{animation:fadeUp .18s ease-out both}
+    .fresh .fcard:nth-child(2){animation-delay:.035s}
+    .fresh .fcard:nth-child(3){animation-delay:.07s}
+    .fresh .safety-strip{animation-delay:.1s}
+    .fcard.selected.selection-feedback::before{animation:selectedMarker .24s ease-out}
+    .mobile-inline-drawer{animation:drawerReveal .16s ease-out both}
+    @keyframes fadeUp{from{opacity:.72}to{opacity:1}}
+    @keyframes selectedMarker{0%{opacity:.6;transform:translateY(-50%) scaleY(.65)}60%{opacity:1;transform:translateY(-50%) scaleY(1.06)}100%{opacity:1;transform:translateY(-50%) scaleY(1)}}
+    @keyframes drawerReveal{from{opacity:.72}to{opacity:1}}
     @keyframes refreshSpin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){.fresh .fcard,.fresh .safety-strip,.fcard.selected.selection-feedback,.mobile-inline-drawer{animation:none!important}.fcard,.stbar-btn,.pivot-item,#rerun-progress{transition:none!important}.fcard:active,.stbar-btn:active,.pivot-item:active{transform:none!important}#btn-rerun svg{animation:none!important}}
+    @media(prefers-reduced-motion:reduce){.fresh .fcard,.fresh .safety-strip,.fcard.selected.selection-feedback::before,.mobile-inline-drawer{animation:none!important}.fcard,.stbar-btn,.pivot-item,#rerun-progress{transition:none!important}.fcard:active,.stbar-btn:active,.pivot-item:active{transform:none!important}#btn-rerun svg{animation:none!important}}
     .view-note{padding:8px 14px;font:11px/1.5 "Segoe UI Variable","Segoe UI",-apple-system,sans-serif;color:#64748b;border-bottom:1px solid rgba(148,163,184,.12);background:#11161f}
     @media(max-width:768px){.fpill{font-size:11px}}
 
