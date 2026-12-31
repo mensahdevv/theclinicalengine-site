@@ -167,7 +167,7 @@
       .cmd-item{padding:12px 14px;font-size:13px}
       .statusbar{font-size:9.5px}
     }
-    @media(max-width:640px){
+    @media screen{
       /* Flagship iOS Pro hardware bezel */
       .app{display:flex;flex-direction:column;width:100%;height:min(820px,88vh);height:min(820px,88svh);min-height:min(620px,calc(100vh - 120px));min-height:min(620px,calc(100svh - 120px));margin:1rem auto 0;border:6px solid #252b35;outline:1px solid rgba(255,255,255,.18);border-radius:46px;box-shadow:0 32px 80px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 3px rgba(255,255,255,.025);background:#090c12;padding:0;overflow:hidden}
       .app>.content{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -224,7 +224,6 @@
       .ribbon span{padding:5px 8px;font-size:10px}
       .fcard{padding:12px 13px}
     }
-    @media(min-width:641px){.ps{display:none}.ti{display:none}.tbar-pill{display:none}.ios-status-bar{display:none}.ios-home-indicator{display:none}}
     /* ═══ Clinical clarity pass ═══ */
     .intro-copy{margin:0 0 1.25rem;color:var(--site-muted);font-size:.95rem;line-height:1.7}
     .intro-copy strong{color:var(--site-ink);font-weight:600}
@@ -252,14 +251,14 @@
 
     .iphone-hardware{display:contents}
     .iphone-side-button{display:none}
-    @media(max-width:640px){
-      .iphone-hardware{--site-panel:#0c111a;--site-panel-raised:#151e2a;--site-line:#273345;--site-ink:#f5f7fa;--site-muted:#abb4c0;--site-subtle:#c7cfd8;position:relative;display:block;width:100%;margin:1rem auto 0;padding:7px;border:1px solid rgba(117,132,152,.58);border-radius:56px;background:linear-gradient(115deg,#07090c 0%,#303844 2%,#11161d 6%,#090b0e 48%,#171d25 94%,#3a424e 98%,#080a0d 100%);box-shadow:0 40px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.06),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.85)}
+    @media screen{
+      .iphone-hardware{--site-panel:#0c111a;--site-panel-raised:#151e2a;--site-line:#273345;--site-ink:#f5f7fa;--site-muted:#abb4c0;--site-subtle:#c7cfd8;position:relative;display:block;width:min(100%,390px);margin:1rem auto 0;padding:7px;border:1px solid rgba(117,132,152,.58);border-radius:56px;background:linear-gradient(115deg,#07090c 0%,#303844 2%,#11161d 6%,#090b0e 48%,#171d25 94%,#3a424e 98%,#080a0d 100%);box-shadow:0 40px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.06),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -2px 3px rgba(0,0,0,.85)}
       .iphone-side-button{position:absolute;z-index:2;display:block;width:5px;border:1px solid #111419;border-radius:3px;background:linear-gradient(90deg,#090b0e 0%,#6a737e 38%,#252a31 72%,#080a0c 100%);box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 0 1px rgba(255,255,255,.3);pointer-events:none}
       .iphone-action-button{top:17%;left:1px;height:22px}
       .iphone-volume-up{top:25%;left:1px;height:38px}
       .iphone-volume-down{top:33%;left:1px;height:38px}
       .iphone-power-button{top:29%;right:1px;height:64px}
-      .app{height:min(820px,88vh);height:min(820px,88svh);min-height:min(620px,calc(100vh - 120px));min-height:min(620px,calc(100svh - 120px));margin:0;border:2px solid #050609;outline:0;border-radius:47px;background:var(--site-panel);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 0 0 3px rgba(0,0,0,.12);overflow:hidden}
+      .app{width:100%;height:auto;min-height:0;aspect-ratio:9/19.5;margin:0;border:2px solid #050609;outline:0;border-radius:47px;background:var(--site-panel);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 0 0 3px rgba(0,0,0,.12);overflow:hidden}
       .app::after{position:absolute;z-index:4;inset:1px;pointer-events:none;content:"";border:1px solid rgba(255,255,255,.1);border-radius:inherit}
       .app>.ios-status-bar{position:relative;z-index:2;padding:11px 22px 8px;background:linear-gradient(180deg,#07090f 0%,#0b1018 100%);color:var(--site-ink)}
       .ios-time{color:var(--site-ink)}
