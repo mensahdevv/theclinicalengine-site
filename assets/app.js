@@ -297,7 +297,19 @@
     }
     items.forEach(function(it){it.addEventListener("click",function(){switchView(this.dataset.view);});});
     /* ── Cohort switching ── */
+    var cohortPicker=document.querySelector(".cohort-picker");
+    var cohortFeedbackFrame=0;
+    function flashCohortPicker(){
+      if(!cohortPicker)return;
+      cohortPicker.classList.remove("selection-feedback");
+      if(cohortFeedbackFrame)cancelAnimationFrame(cohortFeedbackFrame);
+      cohortFeedbackFrame=requestAnimationFrame(function(){
+        cohortPicker.classList.add("selection-feedback");
+        cohortFeedbackFrame=0;
+      });
+    }
     document.getElementById("cohort-select").addEventListener("change",function(){
+      flashCohortPicker();
       activeCohort=this.value;selectedFinding=null;
       lastRunTime=this.value==="SYN-001"?"Day +45":this.value==="SYN-002"?"Day +52":"N/A (held)";
       renderAll(true);
@@ -394,9 +406,9 @@
     });
     /* ── Command Palette ── */
     var cmdActions=[
-      {label:"Switch to Chart #PT-4812",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";renderAll(true);selectFinding("bp");flashFresh();}},
-      {label:"Switch to Chart #PT-4819",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";renderAll(true);selectFinding("bp");flashFresh();}},
-      {label:"Switch to Chart #PT-4824",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";renderAll(true);selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4812",kbd:"1",fn:function(){activeCohort="SYN-001";selectedFinding=null;lastRunTime="Day +45";document.getElementById("cohort-select").value="SYN-001";flashCohortPicker();renderAll(true);selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4819",kbd:"2",fn:function(){activeCohort="SYN-002";selectedFinding=null;lastRunTime="Day +52";document.getElementById("cohort-select").value="SYN-002";flashCohortPicker();renderAll(true);selectFinding("bp");flashFresh();}},
+      {label:"Switch to Chart #PT-4824",kbd:"3",fn:function(){activeCohort="SYN-003";selectedFinding=null;lastRunTime="N/A (held)";document.getElementById("cohort-select").value="SYN-003";flashCohortPicker();renderAll(true);selectFinding("bp");flashFresh();}},
       {label:"Re-run Deterministic Audit",kbd:"R",fn:function(){document.getElementById("btn-rerun").click();}},
       {label:"Inspect FHIR R4 Bundle",kbd:"F",fn:function(){switchView("fhir");}},
       {label:"View Athenahealth Scopes",kbd:"S",fn:function(){switchView("scopes");}},

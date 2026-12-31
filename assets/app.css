@@ -19,8 +19,15 @@
     .tbar-btn svg{stroke:#94a3b8;stroke-width:1}
     /* ── Command Toolbar (44px) ── */
     .stbar{display:flex;align-items:center;height:44px;padding:0 12px;background:#141923;border-bottom:1px solid rgba(148,163,184,.12);gap:8px}
-    .cohort-sel{background:#1a2130;border:1px solid rgba(148,163,184,.18);border-radius:5px;color:#fff;font:12.5px/1 "Segoe UI Variable","Segoe UI",sans-serif;padding:5px 28px 5px 10px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;transition:background-color .16s,border-color .16s,box-shadow .16s,transform .18s cubic-bezier(.2,.8,.2,1)}
+    .cohort-picker{position:relative;flex:1;min-width:0}
+    .cohort-sel{width:100%;box-sizing:border-box;background:#1a2130;border:1px solid rgba(148,163,184,.18);border-radius:5px;color:#fff;font:12.5px/1 "Segoe UI Variable","Segoe UI",sans-serif;padding:5px 30px 5px 10px;cursor:pointer;appearance:none;-webkit-appearance:none;transition:background-color .16s,border-color .16s,box-shadow .16s,transform .18s cubic-bezier(.2,.8,.2,1)}
     .cohort-sel:focus{outline:none;border-color:#38bdf8}
+    .cohort-chevron{position:absolute;top:50%;right:12px;transform:translateY(-50%);color:#94a3b8;pointer-events:none;transition:color .18s,transform .22s cubic-bezier(.2,.8,.2,1)}
+    .cohort-picker:focus-within .cohort-sel{border-color:rgba(56,189,248,.58);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+    .cohort-picker:focus-within .cohort-chevron{color:#38bdf8;transform:translateY(-50%) scale(1.12)}
+    .cohort-sel:active+.cohort-chevron{color:#38bdf8;transform:translateY(-50%) scale(.88)}
+    .cohort-picker.selection-feedback .cohort-sel{animation:cohortPickerSettle .38s cubic-bezier(.2,.8,.2,1)}
+    .cohort-picker.selection-feedback .cohort-chevron{animation:cohortChevronSettle .38s cubic-bezier(.2,.8,.2,1)}
     .stbar-right{margin-left:auto;display:flex;align-items:center;gap:6px}
     .stbar-btn{border-radius:5px;font:12.5px/1 "Segoe UI Variable","Segoe UI",sans-serif;cursor:pointer;padding:5px 12px;display:inline-flex;align-items:center;gap:4px;position:relative;overflow:hidden;white-space:nowrap;flex-shrink:0;border:none;transition:background .16s,box-shadow .18s,transform .18s cubic-bezier(.2,.8,.2,1)}
     .stbar-primary{background:#38bdf8;color:#09131c;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(56,189,248,.22)}
@@ -145,7 +152,8 @@
       .md-left{width:100%;min-width:0;border-right:0;border-bottom:1px solid rgba(148,163,184,.12)}
       .md-right{width:100%;padding:12px;height:auto;min-height:0}
       .stbar{flex-wrap:wrap;height:auto;padding:10px 12px;gap:8px}
-      .cohort-sel{width:100%;order:1;font-size:16px;padding:10px 32px 10px 12px;border-radius:6px}
+      .cohort-picker{width:100%;order:1}
+      .cohort-sel{font-size:16px;padding:10px 32px 10px 12px;border-radius:6px}
       .stbar-right{width:100%;order:2;margin-left:0}
       .stbar-btn{flex:1;justify-content:center;padding:11px 12px;font-size:13px;border-radius:6px}
       .safety-strip{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -195,7 +203,7 @@
       .ti{display:inline}
       .tbar-pill{display:inline-flex;align-items:center;background:rgba(45,212,191,.12);color:#2dd4bf;border:1px solid rgba(45,212,191,.22);border-radius:999px;padding:3px 9px;font:600 9px/1.2 "Segoe UI Variable","Segoe UI",sans-serif;letter-spacing:.05em}
       /* Custom iOS Cohort Picker */
-      .cohort-sel{appearance:none;-webkit-appearance:none;background-color:#151b26;border:1px solid rgba(148,163,184,.18);border-radius:12px;font-size:13px;font-weight:500;padding:11px 34px 11px 14px;color:#fff;width:100%;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg width='12' height='7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+      .cohort-sel{appearance:none;-webkit-appearance:none;background-color:#151b26;border:1px solid rgba(148,163,184,.18);border-radius:12px;font-size:13px;font-weight:500;padding:11px 34px 11px 14px;color:#fff;width:100%;text-overflow:ellipsis}
       /* Tactile Action Buttons */
       .stbar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px}
       .stbar-right{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:0}
@@ -250,11 +258,13 @@
     .fcard.selected.selection-feedback::before{animation:selectedMarker .24s ease-out}
     .mobile-inline-drawer{animation:drawerReveal .16s ease-out both}
     @keyframes fadeUp{from{opacity:.72}to{opacity:1}}
+    @keyframes cohortPickerSettle{0%{transform:scale(.985);box-shadow:0 0 0 0 rgba(56,189,248,0)}45%{transform:scale(1.012);box-shadow:0 0 0 3px rgba(56,189,248,.16)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+    @keyframes cohortChevronSettle{0%,100%{transform:translateY(-50%) scale(1)}42%{transform:translateY(-50%) scale(.84)}68%{transform:translateY(-50%) scale(1.14)}}
     @keyframes cardSettle{from{transform:scale(.99)}to{transform:scale(1)}}
     @keyframes selectedMarker{0%{opacity:.6;transform:translateY(-50%) scaleY(.65)}60%{opacity:1;transform:translateY(-50%) scaleY(1.06)}100%{opacity:1;transform:translateY(-50%) scaleY(1)}}
     @keyframes drawerReveal{from{opacity:.72}to{opacity:1}}
     @keyframes refreshSpin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){.fresh .fcard,.fresh .safety-strip,.fcard.selected.selection-feedback,.fcard.selected.selection-feedback::before,.mobile-inline-drawer{animation:none!important}.fcard,.stbar-btn,.pivot-item,.tbar-btn,.cohort-sel,.copy-btn,.insp-copy-btn,.cmd-item,.app summary,#rerun-progress{transition:none!important}.app .fcard:active,.app .stbar-btn:active,.app .pivot-item:active,.app .tbar-btn:active,.app .cohort-sel:active,.app .copy-btn:active,.app .insp-copy-btn:active,.app .cmd-item:active,.app summary:active{transform:none!important}#btn-rerun svg{animation:none!important}}
+    @media(prefers-reduced-motion:reduce){.fresh .fcard,.fresh .safety-strip,.fcard.selected.selection-feedback,.fcard.selected.selection-feedback::before,.mobile-inline-drawer,.cohort-picker.selection-feedback .cohort-sel,.cohort-picker.selection-feedback .cohort-chevron{animation:none!important}.fcard,.stbar-btn,.pivot-item,.tbar-btn,.cohort-sel,.cohort-chevron,.copy-btn,.insp-copy-btn,.cmd-item,.app summary,#rerun-progress{transition:none!important}.app .fcard:active,.app .stbar-btn:active,.app .pivot-item:active,.app .tbar-btn:active,.app .cohort-sel:active,.app .copy-btn:active,.app .insp-copy-btn:active,.app .cmd-item:active,.app summary:active{transform:none!important}#btn-rerun svg{animation:none!important}}
     .view-note{padding:8px 14px;font:11px/1.5 "Segoe UI Variable","Segoe UI",-apple-system,sans-serif;color:#64748b;border-bottom:1px solid rgba(148,163,184,.12);background:#11161f}
     @media(max-width:768px){.fpill{font-size:11px}}
 
@@ -287,6 +297,7 @@
       .ios-app-screen .tbar-title{overflow:hidden;color:var(--site-ink);font-size:16px;font-weight:650;letter-spacing:-.025em;text-overflow:ellipsis}
       .ios-app-screen .tbar-pill{position:static;flex:0 0 auto;margin-left:auto;border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.12);color:var(--site-green)}
       .ios-app-screen .stbar{display:flex;flex-wrap:nowrap;align-items:center;height:auto;padding:8px 12px;gap:8px;background:var(--site-panel);border-bottom:1px solid var(--site-line)}
+      .ios-app-screen .cohort-picker{flex:1;width:auto;min-width:0;order:0}
       .ios-app-screen .cohort-sel{flex:1;width:auto;min-width:0;height:44px;border-color:var(--site-line);border-radius:13px;background-color:var(--site-panel-raised);color:var(--site-ink);font-size:12px;padding:0 30px 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
       .ios-app-screen #btn-export{display:none}
       .ios-app-screen .stbar-right{display:flex;flex:0 0 auto;grid-template-columns:none;width:auto;margin-left:0}

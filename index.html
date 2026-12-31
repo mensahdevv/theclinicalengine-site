@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Read-only engine. Deterministic. Fail-closed. Inspect the logic.">
   <meta name="twitter:image" content="https://theclinicalengine.com/assets/pallas-page-preview.png?v=index-screenshot-20261220">
   <link rel="stylesheet" href="/assets/site.css?v=20261231v12">
-  <link rel="stylesheet" href="/assets/app.css?v=20261231v28">
+  <link rel="stylesheet" href="/assets/app.css?v=20261231v29">
   </style>
 </head>
 <body class="site-body">
@@ -88,11 +88,14 @@
       </div>
       <!-- ═══ Command Toolbar ═══ -->
       <div class="stbar">
-        <select class="cohort-sel" id="cohort-select" aria-label="Select sample chart">
-          <option value="SYN-001">Chart #PT-4812 (Sample) &#183; Day 45 Postpartum (Action Needed)</option>
-          <option value="SYN-002">Chart #PT-4819 (Sample) &#183; Day 52 Postpartum (All Goals Met)</option>
-          <option value="SYN-003">Chart #PT-4824 (Synthetic Sample) &#183; Incomplete Chart (Safely Held)</option>
-        </select>
+        <div class="cohort-picker">
+          <select class="cohort-sel" id="cohort-select" aria-label="Select sample chart">
+            <option value="SYN-001">Chart #PT-4812 (Sample) &#183; Day 45 Postpartum (Action Needed)</option>
+            <option value="SYN-002">Chart #PT-4819 (Sample) &#183; Day 52 Postpartum (All Goals Met)</option>
+            <option value="SYN-003">Chart #PT-4824 (Synthetic Sample) &#183; Incomplete Chart (Safely Held)</option>
+          </select>
+          <svg class="cohort-chevron" width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
         <div class="stbar-right">
           <button class="stbar-btn stbar-secondary" id="cmd-trigger"><kbd style="font:10px/1 ui-monospace,monospace;padding:1px 4px;border-radius:3px;border:1px solid rgba(148,163,184,.15);background:#0f131a;color:#64748b;margin-right:4px">Ctrl+K</kbd> Commands</button>
           <button class="stbar-btn stbar-primary" id="btn-rerun"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg> Re-run Audit<span class="progress-bar" id="rerun-progress"></span></button>
@@ -316,6 +319,6 @@
     <div class="site-shell">
       <p class="site-copy">Guardian Clinical Informatics, LLC &#183; Lancaster, CA &#183; <a href="mailto:support@theclinicalengine.com">support@theclinicalengine.com</a> &#183; <a href="mailto:security@theclinicalengine.com">security@theclinicalengine.com</a> &#183; <a href="mailto:mensah@theclinicalengine.com">mensah@theclinicalengine.com</a> &#183; Retrospective documentation review under 21st Century Cures Act &#167; 3060.</p>
     </div>
-  <script src="/assets/app.js?v=20261231v18"></script>
+  <script src="/assets/app.js?v=20261231v19"></script>
 </body>
 </html>
