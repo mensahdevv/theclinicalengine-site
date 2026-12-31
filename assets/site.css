@@ -852,8 +852,8 @@ body.site-body::after {
 .doc-flow-step {
   position: relative;
   padding: 1.4rem;
-  background: #141923;
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: linear-gradient(145deg, rgba(9, 26, 46, 0.92), rgba(2, 7, 13, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.18);
   border-radius: 6px;
 }
 .doc-flow-step::before {
@@ -896,8 +896,8 @@ body.site-body::after {
 .doc-cell {
   position: relative;
   padding: 1.4rem;
-  background: #141923;
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: linear-gradient(145deg, rgba(9, 26, 46, 0.92), rgba(2, 7, 13, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.18);
   border-radius: 6px;
 }
 .doc-cell::before {
@@ -920,6 +920,24 @@ body.site-body::after {
   font-size: 0.85rem;
   line-height: 1.55;
 }
+.clinical-profiles-grid {
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.clinical-profile-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.clinical-profile-header h3 {
+  margin: 0;
+}
+.clinical-profile-card::before {
+  display: none;
+}
 @media (max-width: 900px) {
   .doc-flow { grid-template-columns: repeat(2, 1fr); }
   .doc-grid { grid-template-columns: repeat(2, 1fr); }
@@ -928,39 +946,21 @@ body.site-body::after {
   .doc-flow { grid-template-columns: 1fr; }
   .doc-grid { grid-template-columns: 1fr; }
   .doc-grid.two { grid-template-columns: 1fr; }
-
+}
 @media (max-width: 768px) {
-  .doc-grid.two.clinical-profiles-grid {
-    grid-template-columns: 1fr !important;
-  }
+  .doc-grid.two.clinical-profiles-grid { grid-template-columns: 1fr; }
   .clinical-profile-header {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 0.5rem !important;
-    margin-bottom: 1rem !important;
-  }
-  .clinical-profile-title,
-  .doc-status,
-  .clinical-param-label {
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    white-space: normal !important;
-  }
-  .clinical-profile-card {
-    word-break: normal !important;
-    overflow-wrap: normal !important;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 }
 @media (min-width: 769px) {
-  .doc-grid.two.clinical-profiles-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
+  .doc-grid.two.clinical-profiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .clinical-profile-title,
 .doc-status,
 .clinical-param-label {
   word-break: normal;
   overflow-wrap: normal;
-}
-
 }
