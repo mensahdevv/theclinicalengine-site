@@ -252,14 +252,14 @@
     .iphone-hardware{display:contents}
     .iphone-side-button{display:none}
     @media(max-width:640px){
-      .iphone-hardware{position:relative;display:block;width:100%;margin:1rem auto 0;padding:7px;border:1px solid rgba(232,237,243,.7);border-radius:54px;background:linear-gradient(145deg,#77818d 0%,#e0e4e8 8%,#858e99 17%,#414b57 50%,#b4bbc3 87%,#69737f 100%);box-shadow:0 40px 90px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.16),inset 0 1px 2px rgba(255,255,255,.68)}
-      .iphone-side-button{position:absolute;z-index:2;display:block;width:5px;border:1px solid rgba(23,30,39,.65);border-radius:3px;background:linear-gradient(90deg,#56616e,#cbd0d5 48%,#64707c);box-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none}
+      .iphone-hardware{position:relative;display:block;width:100%;margin:1rem auto 0;padding:7px;border:1px solid #68717d;border-radius:56px;background:linear-gradient(110deg,#090b0e 0%,#555d68 2%,#171b21 5%,#080a0d 48%,#252a31 94%,#737c87 98%,#111419 100%);box-shadow:0 40px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.08),inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.85)}
+      .iphone-side-button{position:absolute;z-index:2;display:block;width:5px;border:1px solid #111419;border-radius:3px;background:linear-gradient(90deg,#090b0e 0%,#6a737e 38%,#252a31 72%,#080a0c 100%);box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 0 1px rgba(255,255,255,.3);pointer-events:none}
       .iphone-action-button{top:17%;left:1px;height:22px}
       .iphone-volume-up{top:25%;left:1px;height:38px}
       .iphone-volume-down{top:33%;left:1px;height:38px}
       .iphone-power-button{top:29%;right:1px;height:64px}
-      .app{height:min(820px,88vh);height:min(820px,88svh);min-height:min(620px,calc(100vh - 120px));min-height:min(620px,calc(100svh - 120px));margin:0;border:1px solid #080b10;outline:0;border-radius:45px;background:#f2f2f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 3px rgba(0,0,0,.08);overflow:hidden}
-      .app::after{position:absolute;z-index:4;inset:1px;pointer-events:none;content:"";border:1px solid rgba(255,255,255,.08);border-radius:inherit}
+      .app{height:min(820px,88vh);height:min(820px,88svh);min-height:min(620px,calc(100vh - 120px));min-height:min(620px,calc(100svh - 120px));margin:0;border:2px solid #050609;outline:0;border-radius:47px;background:#f2f2f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 0 0 3px rgba(0,0,0,.12);overflow:hidden}
+      .app::after{position:absolute;z-index:4;inset:1px;pointer-events:none;content:"";border:1px solid rgba(255,255,255,.1);border-radius:inherit}
       .app>.ios-status-bar{position:relative;z-index:2;padding:11px 22px 8px;background:#f2f2f7;color:#1c1c1e}
       .ios-time{color:#1c1c1e}
       .ios-sys-icons svg{filter:brightness(0)}
